@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fengxian Su · Fracture simulations on fixed grids</title>
-<meta name="description" content="Cut-cell phase-field fracture simulations by Fengxian Su, visiting student researcher at UC Berkeley: supershear cracks in soft sheets, plates with pores, and hydraulic fracturing.">
+<title>Fengxian Su · Cut-cell phase-field fracture simulations</title>
+<meta name="description" content="Cut-cell phase-field fracture simulations by Fengxian Su, visiting student researcher at UC Berkeley: adaptive grid refinement checked against COMSOL, supershear cracks in soft sheets, plates with pores, and hydraulic fracturing.">
 <style>
   :root { --ink: #1d1d1f; --muted: #5f6368; --line: #e3e3e3; --accent: #003262; --card: #fafafa; }
   * { box-sizing: border-box; }
@@ -23,6 +23,8 @@
   @media (min-width: 760px) { .grid.two { grid-template-columns: 1fr 1fr; } }
   figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
   video { display: block; width: 100%; height: auto; background: #000; }
+  figure img { display: block; width: 100%; height: auto; }
+  sub { line-height: 0; }
   figcaption { padding: 12px 14px 14px; font-size: .93rem; }
   figcaption strong { display: block; margin-bottom: 2px; }
   footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
@@ -38,9 +40,36 @@
   </header>
 
   <p class="intro">These clips come from a cut-cell finite element method for phase-field fracture that I am developing at UC Berkeley.
-  Holes, notches, and the cracks themselves are cut through one fixed Cartesian grid, so complex geometries and evolving crack paths
-  need no remeshing, and explicit dynamics runs on a GPU. In quasi-static benchmarks the method matches body-fitted finite elements
-  with about a third of the degrees of freedom.</p>
+  Holes and notches are cut out of a Cartesian grid, so no mesh has to be fitted to the geometry. Under quasi-static loading the grid
+  refines itself around the crack tip and coarsens behind it: on the holed-plate example of COMSOL's Application Library, the
+  load&ndash;displacement curve agrees with COMSOL's to 0.22% at the same element size, with 14.5 times fewer unknowns on average.
+  In the dynamic simulations the crack itself is cut through one fixed grid as it grows, and the explicit dynamics run on a GPU.</p>
+
+  <h2>Adaptive refinement, checked against COMSOL</h2>
+  <p class="note">Brittle fracture of a holed plate, the phase-field example of COMSOL's Application Library: a crack runs from the
+  notch into the large hole, and a second crack later starts from the hole. The grid is refined where the damage is high
+  (to ℓ<sub>0</sub>/2 where <i>d</i>&nbsp;&gt;&nbsp;0.2, to ℓ<sub>0</sub>/4 where <i>d</i>&nbsp;&gt;&nbsp;0.5) and coarsened again behind the tip once the
+  damage there has stopped growing, except in the crack core (<i>d</i>&nbsp;&gt;&nbsp;0.9); neighbouring cells differ in size by at most a
+  factor of two. The reference is COMSOL with ℓ<sub>0</sub>/4 elements along both crack paths and the same model and solution
+  settings.</p>
+  <div class="grid">
+    <figure>
+      <video src="videos/adaptive_mesh.mp4" poster="images/adaptive_mesh.jpg" muted loop playsinline controls preload="none"
+             aria-label="Simulation: an adaptive cut-cell grid following two cracks in a holed plate, compared with COMSOL"></video>
+      <figcaption><strong>The grid following the cracks</strong>Left: the whole plate; right: a close-up of the running crack;
+      below: the load against COMSOL's, the difference at each displacement, and the number of unknowns. Over the whole curve the
+      loads differ by 0.22% (relative L<sub>2</sub>), the two peaks by 0.05% and 0.38%. The adaptive grid has 17,000 to 71,000
+      unknowns, 42,000 on average; COMSOL's mesh, refined in advance along the known crack paths, has 610,000, counted the same
+      way.</figcaption>
+    </figure>
+    <figure>
+      <a href="images/adaptive_strategy.png"><img src="images/adaptive_strategy.png" width="1920" height="1080" loading="lazy"
+         alt="The adaptive rule: the grid around a running crack tip with the reason for each rule, and a flow chart of one load step"></a>
+      <figcaption><strong>How the grid adapts</strong>Left: the grid around the running tip and the reason for each of the three
+      rules; right: one load step. The step is solved, refined and solved again until no cell needs refining; once it is accepted,
+      cells that are no longer needed are merged.</figcaption>
+    </figure>
+  </div>
 
   <h2>Supershear cracks in stretched soft sheets</h2>
   <p class="note">Problem setup after Tian &amp; Gong, <a href="https://doi.org/10.1016/j.jmps.2025.106191">J. Mech. Phys. Solids 202, 106191 (2025)</a>.
@@ -58,9 +87,9 @@
       <video src="videos/soft_oscillation_panels.mp4" poster="images/soft_oscillation_panels.jpg" muted loop playsinline controls preload="none"
              aria-label="The same simulation with the reference grid and the cut cells at the crack tip"></video>
       <figcaption><strong>The same run, seen through the grid</strong>Top: the deformed sheet; strip: the crack path in the reference
-      grid; bottom: the fixed grid at the crack tip with its cut cells, and the same cells deformed. The crack is cut through 683,520
-      cells instead of being meshed. On a finer grid the same input splits instead, so the pattern is still under a mesh-convergence
-      study.</figcaption>
+      grid; bottom: the fixed grid at the crack tip with its cut cells, and the same cells deformed. The grid has 683,520 cells, and
+      the crack is cut through it instead of being meshed. On a grid twice as fine the same input splits in two instead of
+      oscillating, so this pattern is not yet mesh-converged.</figcaption>
     </figure>
   </div>
 
@@ -100,7 +129,8 @@
   </div>
 
   <h2>Hydraulic fracturing</h2>
-  <p class="note">The fluid pressure acts directly on the cut crack faces. Each movie shows the sheet (displacement magnified; blue:
+  <p class="note">The fluid pressure acts on the cut crack faces and, weighted by the damage, in the damaged material around them.
+  Each movie shows the sheet (displacement magnified; blue:
   fluid), the pressures against the injected volume, the cut cells at a crack tip, and the distance of the crack tips from the
   borehole.</p>
   <div class="grid">
@@ -108,23 +138,23 @@
       <video src="videos/hydraulic_stress_ratio10.mp4" poster="images/hydraulic_stress_ratio10.jpg" muted loop playsinline controls preload="none"
              aria-label="Simulation: a hydraulic fracture turning under an in-situ stress ratio of 10"></video>
       <figcaption><strong>Crack turning under in-situ stress</strong>Benchmark of Zhou, Zhuang &amp; Rabczuk,
-      <a href="https://arxiv.org/abs/2309.08584">Theor. Appl. Fract. Mech. 107, 102523 (2020)</a>: under a stress ratio of 10, the
-      crack turns toward the larger compressive stress and both ends curve into an S, as in their simulations, and the peak injection
-      pressure agrees with theirs (14.2 MPa against about 14 MPa).</figcaption>
+      <a href="https://doi.org/10.1016/j.tafmec.2020.102523">Theor. Appl. Fract. Mech. 107, 102523 (2020)</a>: under a stress ratio
+      of 10, the crack turns to run along the direction of the larger compressive stress and its two wings curve into an S, as in
+      their simulations; the peak injection pressure agrees with theirs (14.2 MPa against about 14 MPa).</figcaption>
     </figure>
     <figure>
       <video src="videos/hydraulic_stiff_layers.mp4" poster="images/hydraulic_stiff_layers.jpg" muted loop playsinline controls preload="none"
              aria-label="Simulation: a hydraulic fracture meeting stiff layers"></video>
-      <figcaption><strong>Crack meeting stiff layers</strong>A soft layer between two stiff layers, after Test 5 of AlTammar &amp;
-      Sharma, <a href="https://doi.org/10.2118/184871-MS">SPE-184871-MS (2017)</a>, at a low far-field stress: each wing steepens
-      toward the interface, runs along it, and then crosses into the stiff layer.</figcaption>
+      <figcaption><strong>Crack meeting stiff layers</strong>A soft layer between two stiff layers, as in Test 5 of AlTammar &amp;
+      Sharma, <a href="https://doi.org/10.2118/184871-MS">SPE-184871-MS (2017)</a>, but at a far-field stress of 2 psi instead of the
+      test's 65 psi: each wing steepens toward the interface, runs along it, and then crosses into the stiff layer.</figcaption>
     </figure>
   </div>
 
   <footer>
-    Research in progress with Prof. Panayiotis Papadopoulos, UC Berkeley; a manuscript is in preparation. Mesh-convergence studies
-    are ongoing, and this page will be updated as the work develops.<br>
-    Last updated: November 2026.
+    Research in progress with Prof. Panayiotis Papadopoulos, UC Berkeley; a manuscript is in preparation. Mesh convergence of the
+    dynamic simulations is not yet established; this page will be updated as the work develops.<br>
+    Last updated: December 2026.
   </footer>
 </main>
 <script>
