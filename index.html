@@ -4,157 +4,142 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fengxian Su · Cut-cell phase-field fracture simulations</title>
-<meta name="description" content="Cut-cell phase-field fracture simulations by Fengxian Su, visiting student researcher at UC Berkeley: adaptive grid refinement checked against COMSOL, supershear cracks in soft sheets, plates with pores, and hydraulic fracturing.">
+<meta name="description" content="Phase-field fracture simulations by Fengxian Su, visiting student researcher at UC Berkeley: supershear cracks in soft sheets, plates with pores, hydraulic fracturing, and adaptive grid refinement checked against COMSOL.">
 <style>
-  :root { --ink: #1d1d1f; --muted: #5f6368; --line: #e3e3e3; --accent: #003262; --card: #fafafa; }
+  :root { --ink: #1d1d1f; --muted: #5f6368; --line: #e3e3e3; --accent: #003262; }
   * { box-sizing: border-box; }
   body { margin: 0; color: var(--ink); background: #fff;
-         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 1080px; margin: 0 auto; padding: 48px 24px 64px; }
-  header { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 28px; }
-  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 6px; }
-  .role { margin: 0; color: var(--muted); }
-  .contact { margin: 8px 0 0; }
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 36px 24px 48px; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 4px; }
+  .role { margin: 0; color: var(--muted); font-size: .95rem; }
+  .intro { margin: 12px 0 0; }
   a { color: var(--accent); }
-  .intro { font-size: 1.05rem; max-width: 860px; margin: 0; }
-  h2 { font-size: 1.25rem; margin: 48px 0 6px; }
-  .note { color: var(--muted); font-size: .92rem; margin: 0 0 16px; max-width: 900px; }
-  .grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
-  @media (min-width: 760px) { .grid.two { grid-template-columns: 1fr 1fr; } }
-  figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-  video { display: block; width: 100%; height: auto; background: #000; }
-  figure img { display: block; width: 100%; height: auto; }
-  sub { line-height: 0; }
-  figcaption { padding: 12px 14px 14px; font-size: .93rem; }
-  figcaption strong { display: block; margin-bottom: 2px; }
-  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  section { margin-top: 40px; }
+  h2 { font-size: 1.25rem; margin: 0 0 2px; }
+  .src { margin: 0 0 12px; color: var(--muted); font-size: .88rem; }
+  .row { display: flex; gap: 20px; }
+  .row + .row, section > figure + figure { margin-top: 24px; }
+  .row > figure { flex: var(--ar) 1 0; min-width: 0; }
+  figure { margin: 0; }
+  video { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+  figcaption { margin-top: 6px; font-size: .88rem; color: var(--muted); }
+  figcaption b { color: var(--ink); font-weight: 600; }
+  footer { margin-top: 44px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+  @media (max-width: 720px) {
+    main { padding-top: 24px; }
+    .row { flex-direction: column; }
+  }
 </style>
 </head>
 <body>
 <main>
   <header>
     <h1>Fengxian Su</h1>
-    <p class="role">Visiting Student Researcher, Department of Mechanical Engineering, UC Berkeley (advisor: Prof. Panayiotis Papadopoulos)<br>
-    B.Sc. candidate in Theoretical and Applied Mechanics, University of Science and Technology of China</p>
-    <p class="contact"><a href="mailto:fengxian@berkeley.edu">fengxian@berkeley.edu</a></p>
+    <p class="role">Visiting Student Researcher, Mechanical Engineering, UC Berkeley (advisor: Prof. Panayiotis Papadopoulos)<br>
+    B.Sc. candidate in Theoretical and Applied Mechanics, University of Science and Technology of China ·
+    <a href="mailto:fengxian@berkeley.edu">fengxian@berkeley.edu</a></p>
   </header>
+  <p class="intro">Phase-field fracture simulations from a cut-cell finite element method that I am developing at UC Berkeley:
+  holes and notches are cut out of a Cartesian grid instead of being meshed, and in the dynamic runs so is the growing crack.</p>
 
-  <p class="intro">These clips come from a cut-cell finite element method for phase-field fracture that I am developing at UC Berkeley.
-  Holes and notches are cut out of a Cartesian grid, so no mesh has to be fitted to the geometry. Under quasi-static loading the grid
-  refines itself around the crack tip and coarsens behind it: on the holed-plate example of COMSOL's Application Library, the
-  load&ndash;displacement curve agrees with COMSOL's to 0.22% at the same element size, with 14.5 times fewer unknowns on average.
-  In the dynamic simulations the crack itself is cut through one fixed grid as it grows, and the explicit dynamics run on a GPU.</p>
+  <section id="soft">
+    <h2>Supershear cracks in stretched soft sheets</h2>
+    <p class="src">Setup after Tian &amp; Gong, <a href="https://doi.org/10.1016/j.jmps.2025.106191">J. Mech. Phys. Solids (2025)</a>;
+    such cracks were observed in hydrogels by Wang, Shi &amp; Fineberg, <a href="https://doi.org/10.1126/science.adg7693">Science (2023)</a>.</p>
+    <div class="row">
+      <figure style="--ar:1.593">
+        <video src="videos/soft_oscillation_lab.mp4" poster="images/soft_oscillation_lab.jpg" width="1281" height="804"
+               muted loop playsinline controls preload="none"
+               aria-label="Simulation: an oscillating supershear crack in a stretched soft sheet"></video>
+        <figcaption><b>Oscillating supershear crack.</b> In a sheet stretched by 18%, the crack runs at 1.16&ndash;1.17 times the
+        shear-wave speed, then oscillates.</figcaption>
+      </figure>
+      <figure style="--ar:0.985">
+        <video src="videos/soft_oscillation_panels.mp4" poster="images/soft_oscillation_panels.jpg" width="1200" height="1218"
+               muted loop playsinline controls preload="none"
+               aria-label="The same simulation with the reference grid and the cut cells at the crack tip"></video>
+        <figcaption><b>The same run on the grid.</b> Bottom: the fixed grid at the crack tip, with the crack cut through its
+        cells.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-  <h2>Adaptive refinement, checked against COMSOL</h2>
-  <p class="note">Brittle fracture of a holed plate, the phase-field example of COMSOL's Application Library: a crack runs from the
-  notch into the large hole, and a second crack later starts from the hole. The grid is refined where the damage is high
-  (to ℓ<sub>0</sub>/2 where <i>d</i>&nbsp;&gt;&nbsp;0.2, to ℓ<sub>0</sub>/4 where <i>d</i>&nbsp;&gt;&nbsp;0.5) and coarsened again behind the tip once the
-  damage there has stopped growing, except in the crack core (<i>d</i>&nbsp;&gt;&nbsp;0.9); neighbouring cells differ in size by at most a
-  factor of two. The reference is COMSOL with ℓ<sub>0</sub>/4 elements along both crack paths and the same model and solution
-  settings.</p>
-  <div class="grid">
-    <figure>
-      <video src="videos/adaptive_mesh.mp4" poster="images/adaptive_mesh.jpg" muted loop playsinline controls preload="none"
-             aria-label="Simulation: an adaptive cut-cell grid following two cracks in a holed plate, compared with COMSOL"></video>
-      <figcaption><strong>The grid following the cracks</strong>Left: the whole plate; right: a close-up of the running crack;
-      below: the load against COMSOL's, the difference at each displacement, and the number of unknowns. Over the whole curve the
-      loads differ by 0.22% (relative L<sub>2</sub>), the two peaks by 0.05% and 0.38%. The adaptive grid has 17,000 to 71,000
-      unknowns, 42,000 on average; COMSOL's mesh, refined in advance along the known crack paths, has 610,000, counted the same
-      way.</figcaption>
-    </figure>
-    <figure>
-      <a href="images/adaptive_strategy.png"><img src="images/adaptive_strategy.png" width="1920" height="1080" loading="lazy"
-         alt="The adaptive rule: the grid around a running crack tip with the reason for each rule, and a flow chart of one load step"></a>
-      <figcaption><strong>How the grid adapts</strong>Left: the grid around the running tip and the reason for each of the three
-      rules; right: one load step. The step is solved, refined and solved again until no cell needs refining; once it is accepted,
-      cells that are no longer needed are merged.</figcaption>
-    </figure>
-  </div>
+  <section id="pores">
+    <h2>Brittle plates with pores</h2>
+    <p class="src">Pore layouts from the PMMA experiments of Carlsson &amp; Isaksson, Eng. Fract. Mech. (2019), as restated by
+    Peng, Chen &amp; Bobaru, <a href="https://doi.org/10.1007/s10704-023-00719-6">Int. J. Fract. (2023)</a>.</p>
+    <div class="row">
+      <figure style="--ar:0.877">
+        <video src="videos/pores_case_A.mp4" poster="images/pores_case_A.jpg" width="1200" height="1368"
+               muted loop playsinline controls preload="none"
+               aria-label="Simulation: a crack running through a row of pores on its line"></video>
+        <figcaption><b>Case A: pores on the crack line.</b> The crack runs through all eight pores, often as two cracks that rejoin
+        at the next pore: the lens shapes seen in the experiment.</figcaption>
+      </figure>
+      <figure style="--ar:0.877">
+        <video src="videos/pores_case_B.mp4" poster="images/pores_case_B.jpg" width="1200" height="1368"
+               muted loop playsinline controls preload="none"
+               aria-label="Simulation: a crack splitting beside a row of pores"></video>
+        <figcaption><b>Case B: one row beside the line.</b> The crack splits into a branch above the row and one below it; the
+        experiment shows the same, starting about 8&nbsp;mm further along.</figcaption>
+      </figure>
+    </div>
+    <div class="row">
+      <figure style="--ar:0.877">
+        <video src="videos/pores_case_C.mp4" poster="images/pores_case_C.jpg" width="1200" height="1368"
+               muted loop playsinline controls preload="none"
+               aria-label="Simulation: a crack splitting between two rows of pores"></video>
+        <figcaption><b>Case C: two rows.</b> The crack splits about 8&nbsp;mm from the edge (about 9&nbsp;mm in the experiment); one
+        branch follows its row to the far edge, the other leaves its row and stops, as in the experiment.</figcaption>
+      </figure>
+      <figure style="--ar:0.762">
+        <video src="videos/pores_random.mp4" poster="images/pores_random.jpg" width="1200" height="1574"
+               muted loop playsinline controls preload="none"
+               aria-label="Simulation: a crack hopping between randomly placed pores"></video>
+        <figcaption><b>Random pores.</b> 94 pores of different sizes (22% porosity), not from the experiments: the crack hops from
+        pore to pore.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-  <h2>Supershear cracks in stretched soft sheets</h2>
-  <p class="note">Problem setup after Tian &amp; Gong, <a href="https://doi.org/10.1016/j.jmps.2025.106191">J. Mech. Phys. Solids 202, 106191 (2025)</a>.
-  Cracks faster than the shear-wave speed, with oscillating paths, were observed in stretched hydrogels by Wang, Shi &amp; Fineberg,
-  <a href="https://doi.org/10.1126/science.adg7693">Science 381, 415 (2023)</a>.</p>
-  <div class="grid two">
+  <section id="hydraulic">
+    <h2>Hydraulic fracturing</h2>
+    <p class="src">After Zhou, Zhuang &amp; Rabczuk, <a href="https://doi.org/10.1016/j.tafmec.2020.102523">Theor. Appl. Fract. Mech.
+    (2020)</a>, and Test 5 of AlTammar &amp; Sharma, <a href="https://doi.org/10.2118/184871-MS">SPE-184871-MS (2017)</a>.</p>
     <figure>
-      <video src="videos/soft_oscillation_lab.mp4" poster="images/soft_oscillation_lab.jpg" muted loop playsinline controls preload="none"
-             aria-label="Simulation: an oscillating supershear crack in a stretched soft sheet"></video>
-      <figcaption><strong>Oscillating supershear crack</strong>A crack released in a sheet stretched by 18% runs at 1.16&ndash;1.17
-      times the shear-wave speed, then oscillates through five cycles. Grey: strain-energy density; thin lines: material lines that
-      formed a square grid before loading.</figcaption>
-    </figure>
-    <figure>
-      <video src="videos/soft_oscillation_panels.mp4" poster="images/soft_oscillation_panels.jpg" muted loop playsinline controls preload="none"
-             aria-label="The same simulation with the reference grid and the cut cells at the crack tip"></video>
-      <figcaption><strong>The same run, seen through the grid</strong>Top: the deformed sheet; strip: the crack path in the reference
-      grid; bottom: the fixed grid at the crack tip with its cut cells, and the same cells deformed. The grid has 683,520 cells, and
-      the crack is cut through it instead of being meshed. On a grid twice as fine the same input splits in two instead of
-      oscillating, so this pattern is not yet mesh-converged.</figcaption>
-    </figure>
-  </div>
-
-  <h2>Brittle plates with pores</h2>
-  <p class="note">Plates and pore layouts from the PMMA experiments of Carlsson &amp; Isaksson, Eng. Fract. Mech. 206, 526&ndash;540 (2019),
-  as restated by Peng, Chen &amp; Bobaru, <a href="https://doi.org/10.1007/s10704-023-00719-6">Int. J. Fract. (2023)</a>.
-  Each movie shows the plate colored by strain-energy density, the crack path in the reference grid, and the cut cells at the leading
-  tip. Cases A&ndash;C use the same load.</p>
-  <div class="grid two">
-    <figure>
-      <video src="videos/pores_case_A.mp4" poster="images/pores_case_A.jpg" muted loop playsinline controls preload="none"
-             aria-label="Simulation: a crack running through a row of pores on its line"></video>
-      <figcaption><strong>Case A: pores on the crack line</strong>The crack runs through all eight pores, often leaving a pore as two
-      cracks that rejoin at the next one: the lens shapes seen in the photograph of the experiment.</figcaption>
-    </figure>
-    <figure>
-      <video src="videos/pores_case_B.mp4" poster="images/pores_case_B.jpg" muted loop playsinline controls preload="none"
-             aria-label="Simulation: a crack splitting beside a row of pores"></video>
-      <figcaption><strong>Case B: one row beside the line</strong>The crack splits; one branch passes through a pore and continues
-      above the row, the other runs below the row to the far edge. The experiment shows the same pattern, starting about 8 mm further
-      along the plate.</figcaption>
-    </figure>
-    <figure>
-      <video src="videos/pores_case_C.mp4" poster="images/pores_case_C.jpg" muted loop playsinline controls preload="none"
-             aria-label="Simulation: a crack splitting between two rows of pores"></video>
-      <figcaption><strong>Case C: two rows</strong>The crack splits symmetrically about 8 mm from the edge (about 9 mm in the
-      experiment); one branch follows its row of pores to the far edge, while the other leaves its row and stops, as in the
-      experiment.</figcaption>
-    </figure>
-    <figure>
-      <video src="videos/pores_random.mp4" poster="images/pores_random.jpg" muted loop playsinline controls preload="none"
-             aria-label="Simulation: a crack hopping between randomly placed pores"></video>
-      <figcaption><strong>Random pores</strong>94 pores of different sizes (22% porosity), with the load raised slowly: the crack runs
-      to the first pore, then hops from pore to pore by breaking the short ligaments between them. There is no experiment to compare
-      with; the run shows the method on an arbitrary geometry.</figcaption>
-    </figure>
-  </div>
-
-  <h2>Hydraulic fracturing</h2>
-  <p class="note">The fluid pressure acts on the cut crack faces and, weighted by the damage, in the damaged material around them.
-  Each movie shows the sheet (displacement magnified; blue:
-  fluid), the pressures against the injected volume, the cut cells at a crack tip, and the distance of the crack tips from the
-  borehole.</p>
-  <div class="grid">
-    <figure>
-      <video src="videos/hydraulic_stress_ratio10.mp4" poster="images/hydraulic_stress_ratio10.jpg" muted loop playsinline controls preload="none"
+      <video src="videos/hydraulic_stress_ratio10.mp4" poster="images/hydraulic_stress_ratio10.jpg" width="1600" height="900"
+             muted loop playsinline controls preload="none"
              aria-label="Simulation: a hydraulic fracture turning under an in-situ stress ratio of 10"></video>
-      <figcaption><strong>Crack turning under in-situ stress</strong>Benchmark of Zhou, Zhuang &amp; Rabczuk,
-      <a href="https://doi.org/10.1016/j.tafmec.2020.102523">Theor. Appl. Fract. Mech. 107, 102523 (2020)</a>: under a stress ratio
-      of 10, the crack turns to run along the direction of the larger compressive stress and its two wings curve into an S, as in
-      their simulations; the peak injection pressure agrees with theirs (14.2 MPa against about 14 MPa).</figcaption>
+      <figcaption><b>Crack turning under in-situ stress.</b> At a stress ratio of 10, the crack turns to run along the larger
+      compressive stress and its two wings curve into an S, as in Zhou et al.; peak injection pressure 14.2&nbsp;MPa (theirs about
+      14&nbsp;MPa).</figcaption>
     </figure>
     <figure>
-      <video src="videos/hydraulic_stiff_layers.mp4" poster="images/hydraulic_stiff_layers.jpg" muted loop playsinline controls preload="none"
+      <video src="videos/hydraulic_stiff_layers.mp4" poster="images/hydraulic_stiff_layers.jpg" width="1600" height="900"
+             muted loop playsinline controls preload="none"
              aria-label="Simulation: a hydraulic fracture meeting stiff layers"></video>
-      <figcaption><strong>Crack meeting stiff layers</strong>A soft layer between two stiff layers, as in Test 5 of AlTammar &amp;
-      Sharma, <a href="https://doi.org/10.2118/184871-MS">SPE-184871-MS (2017)</a>, but at a far-field stress of 2 psi instead of the
-      test's 65 psi: each wing steepens toward the interface, runs along it, and then crosses into the stiff layer.</figcaption>
+      <figcaption><b>Crack meeting stiff layers.</b> A soft layer between two stiff layers, at a far-field stress of 2&nbsp;psi
+      instead of the test's 65&nbsp;psi: each wing runs along an interface, then crosses into the stiff layer.</figcaption>
     </figure>
-  </div>
+  </section>
+
+  <section id="adaptive">
+    <h2>Adaptive refinement, checked against COMSOL</h2>
+    <p class="src">Quasi-static fracture of the holed plate from COMSOL's Application Library.</p>
+    <figure>
+      <video src="videos/adaptive_mesh.mp4" poster="images/adaptive_mesh.jpg" width="1920" height="1080"
+             muted loop playsinline controls preload="none"
+             aria-label="Simulation: an adaptive cut-cell grid following two cracks in a holed plate, compared with COMSOL"></video>
+      <figcaption><b>The grid following the cracks.</b> The grid refines around the crack tip and coarsens behind it. The
+      load&ndash;displacement curve agrees with COMSOL's to 0.22% at the same element size, with 14.5 times fewer unknowns on
+      average.</figcaption>
+    </figure>
+  </section>
 
   <footer>
-    Research in progress with Prof. Panayiotis Papadopoulos, UC Berkeley; a manuscript is in preparation. Mesh convergence of the
-    dynamic simulations is not yet established; this page will be updated as the work develops.<br>
-    Last updated: December 2026.
+    Research in progress with Prof. Panayiotis Papadopoulos at UC Berkeley; a manuscript is in preparation. Mesh convergence of
+    the dynamic simulations is not yet established. Last updated: December 2026.
   </footer>
 </main>
 <script>
