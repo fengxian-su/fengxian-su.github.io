@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="240" viewBox="0 0 544 240">
+<rect width="100%" height="100%" fill="#f6f8fa"/>
+<path d="M0 120H544" stroke="#a2aeba" stroke-width="1.5" stroke-dasharray="6 6"/>
+<path d="M366.5 137.7h3M364.5 136.7h7M361.5 135.7h10M358.5 134.7h14M355.5 133.7h16M352.5 132.7h19M348.5 131.7h23M342.5 130.7h28M336.5 129.7h33M328.5 128.7h40M318.5 127.7h49M292.5 126.7h74M56.5 125.7h309M-0.5 124.7h365M-0.5 123.7h365M-0.5 122.7h365M-0.5 121.7h365M-0.5 120.7h365M-0.5 119.7h366M-0.5 118.7h366M-0.5 117.7h367M-0.5 116.7h367M-0.5 115.7h367M-0.5 114.7h62M62.5 114.7h3M67.5 114.7h299M343.5 113.7h23M349.5 112.7h17M353.5 111.7h12M357.5 110.7h7" stroke="#f1c1a7" stroke-width="1.0" fill="none"/>
+<path d="M366.5 134.7h2M364.5 133.7h4M362.5 132.7h4M359.5 131.7h5M357.5 130.7h4M354.5 129.7h6M351.5 128.7h6M348.5 127.7h6M344.5 126.7h7M339.5 125.7h10M332.5 124.7h13M324.5 123.7h18M314.5 122.7h26M292.5 121.7h1M300.5 121.7h40M-0.5 120.7h344M-0.5 119.7h347M343.5 118.7h6M347.5 117.7h5M350.5 116.7h6M353.5 115.7h5M356.5 114.7h4" stroke="#a64018" stroke-width="1.0" fill="none"/>
+<circle cx="352" cy="124" r="26" stroke="#385166" stroke-width="1.6" fill="none"/>
+<path d="M22 206v12m0 -6h80m0 -6v12" fill="none" stroke="#374b5e" stroke-width="2.5"/>
+<text x="112" y="219" font-family="Arial,sans-serif" font-size="20" fill="#374b5e">10 ξ</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" width="300" height="236" fill="none">
+  <title>A notched sheet in tension</title>
+  <defs>
+    <path id="sheet" d="M67 36h164v164H67v-74l82-8-82-8Z"/>
+    <pattern id="grid" width="10.25" height="10.25" x="67" y="36" patternUnits="userSpaceOnUse">
+      <path d="M0 10.25V0h10.25" stroke="#adc8da" stroke-width="1"/>
+    </pattern>
+    <pattern id="fine" width="2.5625" height="2.5625" x="149" y="118" patternUnits="userSpaceOnUse">
+      <path d="M0 2.5625V0h2.5625" stroke="#6a99ba" stroke-width=".85"/>
+    </pattern>
+    <path id="arrow" d="M0 0v-20m-4.5 5 4.5-5 4.5 5" stroke="#185988" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="row"><use href="#arrow" x="80"/><use href="#arrow" x="114"/><use href="#arrow" x="149"/><use href="#arrow" x="184"/><use href="#arrow" x="218"/></g>
+  </defs>
+  <use href="#sheet" fill="#edf6fb"/>
+  <use href="#sheet" fill="url(#grid)" stroke="#386888" stroke-width="1.5"/>
+  <path d="M128.5 107.75H231v20.5H128.5v-8.25l20.5-2-20.5-2Z" fill="url(#fine)"/>
+  <path d="M67 36h164M67 200h164" stroke="#185988" stroke-width="4"/>
+  <use href="#row" y="29"/>
+  <use href="#row" transform="translate(0 207) scale(1 -1)"/>
+  <circle cx="149" cy="118" r="4" fill="#ab471b" stroke="#fff" stroke-width="1.6"/>
+  <path d="M152 115l38-39h55" stroke="#ab471b" stroke-width="1.4"/>
+  <g font-family="Arial,sans-serif" font-size="15">
+    <text x="251" y="81" fill="#943909">Tip</text>
+    <text x="8" y="123" fill="#185988">Notch</text>
+  </g>
+</svg>

@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Watch three small flames go out under ultrasound and trace a shrinking blue flame across 48 measured frames from one ethanol droplet experiment at USTC.">
+  <title>Flame extinction by ultrasound · Fengxian Su</title>
+  <link rel="icon" href="../../assets/fs.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="experiment.css">
+<link rel="stylesheet" href="../../assets/project-nav.css">
+<script src="../../assets/project-nav.js" defer></script>
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="tracking/track.css">
+  <script defer src="field.js"></script>
+  <script defer src="tracking/track.js"></script>
+</head>
+<body>
+<main class="case-study fire">
+  <nav class="home-link" aria-label="Page navigation">
+    <a href="../../#flames"><img src="../../assets/fs.svg" width="31" height="31" alt="">Fengxian Su</a>
+    <span class="field-links"><a href="#film">Experiments</a><a href="#tracking">Frame tracker</a><a href="#model">Model</a><a href="#paper">Paper &amp; talks</a></span>
+    <a href="../../files/Fengxian_Su_CV.pdf">CV</a>
+  </nav>
+  <header class="field">
+    <div class="field-intro">
+      <p class="field-kicker">Fire science <span></span> USTC</p>
+      <h1>Flame extinction<br>by <em>ultrasound</em></h1>
+      <p class="field-lead">At 38 kHz, a flame can go out while liquid fuel remains. We followed the last arc of blue light around a single drop of ethanol.</p>
+      <div class="field-actions">
+        <a class="watch" href="#film"><svg width="13" height="16" viewBox="0 0 13 16" aria-hidden="true"><path d="M1 1L12 8L1 15Z" fill="currentColor"/></svg>Watch the film <span>32 s</span></a>
+        <a href="#tracking">Trace the flame</a>
+      </div>
+    </div>
+    <figure class="field-figure">
+      <div class="field-stage">
+        <div id="illustration">
+          <img src="apparatus-detail.svg" alt="A transducer sends ultrasound toward a suspended droplet. The remaining flame curves around the side facing away from the source." width="1120" height="640" fetchpriority="high">
+          <svg class="pointers" aria-hidden="true" viewBox="0 0 1120 640">
+            <path d="M190 82V166 M941 82V219 M650 545L709 486L772 367" stroke="#aac5cf" stroke-width="1.7" fill="none"/>
+            <g fill="#e3f7ff"><circle cx="190" cy="166" r="4"/><circle cx="941" cy="219" r="4"/><circle cx="772" cy="367" r="4"/></g>
+          </svg>
+          <span class="label-source">Transducer</span><span class="label-cap">Flame cap</span>
+          <span class="label-drop">Ethanol droplet</span>
+        </div>
+        <div id="schlieren" hidden>
+          <img src="schlieren.webp" alt="Schlieren photograph of faint, regularly spaced bands in the air to the right of the dark transducer." width="640" height="480">
+        </div>
+      </div>
+      <figcaption>
+        <div class="field-switch" role="group" aria-label="View of the experiment" hidden>
+          <button aria-pressed="true" aria-controls="illustration">Schematic</button>
+          <button aria-pressed="false" aria-controls="schlieren">Schlieren photo</button>
+        </div>
+        <span class="field-explain" aria-live="polite">Droplet enlarged. Colors are illustrative.</span>
+      </figcaption>
+    </figure>
+  </header>
+
+  <div class="film-heading">
+    <h2>Three flames in a 38 kHz field</h2>
+    <p>State Key Laboratory of Fire Science, USTC<br>Fengxian Su with Prof. Xishi Wang</p>
+  </div>
+  <div class="tour" id="film">
+    <figure class="film">
+      <div class="player">
+        <div class="film-view">
+          <video preload="metadata" muted playsinline controls width="960" height="864" poster="../../videos/flames-scene-1.jpg" src="../../videos/flames-tour.mp4" aria-label="Four captioned experiments showing the sound field and three flames"></video>
+          <div class="film-preview" hidden></div>
+        </div>
+        <div class="transport" role="group" aria-label="Film controls" hidden>
+          <button class="play" type="button" aria-label="Play film" aria-keyshortcuts="K" title="Play or pause (K)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M6 3L21 12L6 21Z"/></svg>
+          </button>
+          <input type="range" aria-label="Time in film" min="0" max="32" value="0" step="0.05">
+          <span class="clock">0:00</span>
+          <button class="speed" type="button" aria-label="Change playback speed, currently 1×">1×</button>
+          <button class="frames-toggle" type="button" aria-expanded="false" aria-controls="frame-board">Frames</button>
+          <button class="expand" type="button" aria-label="Enter full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9V3H9M15 3H22V9M22 15V21H15M9 21H2V15" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+          </button>
+        </div>
+        <div id="frame-board" hidden>
+          <div class="stills" role="group" aria-label="Pause on a key frame. Use left and right arrows to explore all 12 stills." aria-keyshortcuts="ArrowLeft ArrowRight">
+            <button type="button"></button>
+            <button type="button"></button>
+            <button type="button"></button>
+          </div>
+          <div class="steps">
+            <button type="button" aria-label="Previous film frame" aria-keyshortcuts="," title="Previous film frame (,)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2v14H4zm16 0v14L8 12Z"/></svg>
+            </button>
+            <span class="frame-number" aria-live="off" aria-atomic="true"></span>
+            <button type="button" aria-label="Next film frame" aria-keyshortcuts="." title="Next film frame (.)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5h2v14h-2zM4 5l12 7-12 7Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <figcaption>
+        <span class="film-status" role="status" hidden>Video unavailable. Use the slider to review 12 stills or press Play to retry.</span>
+        <span class="film-note" id="film-note">32 s film · Playback speed varies by scene.</span>
+        <span class="film-links">
+          <a class="frame-link" hidden target="_blank" rel="noopener" aria-live="polite"></a>
+          <a href="../../videos/flames-tour.mp4" download>Download MP4 ↓</a>
+        </span>
+      </figcaption>
+    </figure>
+    <div class="scene-guide">
+      <div class="guide-head">
+        <span id="guide-label">Four scenes</span>
+        <button type="button" id="compare-frames" aria-controls="contact-sheet" aria-expanded="false" hidden>Compare stills</button>
+      </div>
+      <div class="chapters" id="film-scenes" role="group" aria-label="Choose a scene">
+        <button type="button" data-start="0" data-clip="sound" data-frame="68" data-poster="../../videos/flames-hold-sound.webp" aria-pressed="true" disabled>
+          <span><b>Sound field <time datetime="PT0S">0:00</time></b>Schlieren imaging shows changes in air density as faint bands. Watch them tilt with the source on the left.</span>
+        </button>
+        <button type="button" data-start="8" data-clip="candle" data-frame="276" data-poster="../../videos/flames-hold-candle.webp" aria-pressed="false" disabled>
+          <span><b>Paraffin candle <time datetime="PT8S">0:08</time></b>Follow the upright wick as we move the candle into the field. The flame bends away and goes out.</span>
+        </button>
+        <button type="button" data-start="16" data-clip="burner" data-frame="559" data-poster="../../videos/flames-hold-burner.webp" aria-pressed="false" disabled>
+          <span><b>Bunsen burner <time datetime="PT16S">0:16</time></b>The burner stays still. As the source approaches, the flame lifts off the rim and goes out.</span>
+        </button>
+        <button type="button" data-start="24" data-clip="droplet" data-frame="608" data-poster="../../videos/flames-hold-droplet.webp" aria-pressed="false" disabled>
+          <span><b>Ethanol droplet <time datetime="PT24S">0:24</time></b>Look just below the wire. The blue glow fades, but a drop of liquid fuel still hangs there.</span>
+        </button>
+      </div>
+      <div class="contact-sheet" id="contact-sheet" role="group" aria-label="Choose a still to inspect it in the player. Arrow keys move between frames and experiments." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Escape" hidden>
+        <div class="capture-row" role="group" aria-label="Sound field">
+          <span>Sound<br>field</span>
+          <button type="button"></button><button type="button"></button><button type="button"></button>
+        </div>
+        <div class="capture-row" role="group" aria-label="Paraffin candle">
+          <span>Candle</span>
+          <button type="button"></button><button type="button"></button><button type="button"></button>
+        </div>
+        <div class="capture-row" role="group" aria-label="Bunsen burner">
+          <span>Burner</span>
+          <button type="button"></button><button type="button"></button><button type="button"></button>
+        </div>
+        <div class="capture-row" role="group" aria-label="Ethanol droplet">
+          <span>Droplet</span>
+          <button type="button"></button><button type="button"></button><button type="button"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <noscript><nav class="inpage" aria-label="In this project">
+    <a href="#regimes">Compare the images ↓</a>
+    <a href="#model">Test the model ↓</a>
+    <a href="#paper">Paper &amp; talks ↓</a>
+  </nav></noscript>
+
+  <section id="regimes">
+    <h2>Where does the flame survive?</h2>
+    <p>The candle flame bends and the burner flame lifts away from its rim. With a droplet, we can see the fuel and flame together. Does the flame still surround the liquid as it goes out?</p>
+    <p>We suspended a fresh ethanol drop about 1.2 mm across on a wire loop and set its distance from the source before ignition. With the sound off, the flame surrounded the drop. At <strong>12–19 mm</strong>, only a blue cap survived on the far side.</p>
+    <div class="camera-label"><b>Select a top view to compare thermal images</b><span>Sound travels from left to right →</span></div>
+    <div class="regimes" role="group" aria-label="Choose an experiment to see its infrared sequence">
+      <button type="button" aria-pressed="false" aria-controls="ir-off" disabled>
+        <img src="top-off.webp" width="511" height="359" alt="A nearly circular blue flame surrounds the droplet.">
+        <b>Sound off</b><span>Baseline</span>
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="ir-near" disabled>
+        <img src="top-near.webp" width="511" height="333" alt="A small blue flash appears near the droplet.">
+        <b>Up to 11 mm</b><span>Ignition fails</span>
+      </button>
+      <button type="button" aria-pressed="true" aria-controls="ir-cap" disabled>
+        <img src="top-cap.webp" width="511" height="336" alt="The remaining flame forms a cap to the right.">
+        <b>12–19 mm</b><span>Partial cap</span>
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="ir-far" disabled>
+        <img src="top-far.webp" width="511" height="338" alt="The flame stretches downstream but wraps around the drop.">
+        <b>20 mm or more</b><span>Full wrap</span>
+      </button>
+    </div>
+    <div class="camera-label"><b>Infrared sequence</b><span id="regime-hint" hidden>Choose a top view, then select a time to enlarge the image.</span></div>
+    <div class="thermal" aria-live="polite">
+      <figure id="ir-off">
+        <div class="ir-times"><button disabled>0 s</button><button disabled>0.17 s</button><button disabled>0.33 s</button><button disabled>0.50 s</button><button disabled>0.67 s</button></div>
+        <img src="ir-off.webp" width="1601" height="313" alt="Five infrared frames showing the hot region above the droplet.">
+        <figcaption><b>Sound off.</b> The warm plume rises above the droplet and stays roughly symmetric until the end of the burn.</figcaption>
+      </figure>
+      <figure id="ir-near">
+        <div class="ir-times"><button disabled>0 s</button><button disabled>0.33 s</button><button disabled>0.67 s</button><button disabled>0.83 s</button><button disabled>1 s</button></div>
+        <img src="ir-near.webp" width="1601" height="202" alt="A brief hot spot at the drop fades rapidly.">
+        <figcaption><b>Ignition fails.</b> The spark produces a brief flash, but the hot spot fades before a flame can establish itself.</figcaption>
+      </figure>
+      <figure id="ir-cap">
+        <div class="ir-times"><button disabled>0 s</button><button disabled>0.67 s</button><button disabled>1.33 s</button><button disabled>2.00 s</button><button disabled>2.33 s</button></div>
+        <img src="ir-cap.webp" width="1601" height="203" alt="A slanted thermal tail shrinks and disappears, leaving a cooler spot.">
+        <figcaption><b>Partial cap.</b> Look at 1.33 s and 2.33 s. The warm tail disappears while the droplet remains.</figcaption>
+      </figure>
+      <figure id="ir-far">
+        <div class="ir-times"><button disabled>0 s</button><button disabled>0.33 s</button><button disabled>0.67 s</button><button disabled>0.83 s</button><button disabled>1 s</button></div>
+        <img src="ir-far.webp" width="1601" height="202" alt="A broad hot region extends around the droplet.">
+        <figcaption><b>Full wrap.</b> Here the flame surrounds the drop. At about 20–26 mm, a flame could start as a cap and spread around the drop during the same run.</figcaption>
+      </figure>
+    </div>
+    <div class="ir-closeup" id="ir-closeup" hidden>
+      <div class="ir-window"><img id="ir-frame" src="ir-cap.webp" width="1601" height="203" alt=""></div>
+      <div class="ir-controls" role="group" aria-label="Enlarged infrared frame">
+        <button type="button" id="ir-prev" aria-label="Earlier infrared frame">←</button>
+        <output id="ir-label" aria-live="polite"></output>
+        <button type="button" id="ir-next" aria-label="Later infrared frame">→</button>
+        <button type="button" id="ir-close">Close</button>
+      </div>
+    </div>
+    <p class="note">The top views and thermal sequences come from separate runs. Each infrared sequence has its own clock and color scale. The colors show where a hot region persists, without measuring gas temperature directly.</p>
+  </section>
+
+<section id="tracking" aria-labelledby="tracking-title">
+  <h2 id="tracking-title">How does the flame cap shrink?</h2>
+  <p class="tr-intro">In run S16, a blue arc narrows on one side of the ethanol droplet and disappears. We tracked the two ends of the arc and the edges of the droplet in 48 frames.</p>
+  <div class="tr-grid">
+    <div class="tr-left">
+      <div class="tr-images">
+        <img src="tracking/frames/96.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 96">
+        <img hidden src="tracking/frames/99.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 99">
+        <img hidden src="tracking/frames/102.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 102">
+        <img hidden src="tracking/frames/105.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 105">
+        <img hidden src="tracking/frames/108.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 108">
+        <img hidden src="tracking/frames/111.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 111">
+        <img hidden src="tracking/frames/114.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 114">
+        <img hidden src="tracking/frames/117.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 117">
+        <img hidden src="tracking/frames/120.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 120">
+        <img hidden src="tracking/frames/123.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 123">
+        <img hidden src="tracking/frames/126.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 126">
+        <img hidden src="tracking/frames/129.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 129">
+        <img hidden src="tracking/frames/132.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 132">
+        <img hidden src="tracking/frames/135.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 135">
+        <img hidden src="tracking/frames/138.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 138">
+        <img hidden src="tracking/frames/141.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 141">
+        <img hidden src="tracking/frames/144.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 144">
+        <img hidden src="tracking/frames/147.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 147">
+        <img hidden src="tracking/frames/150.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 150">
+        <img hidden src="tracking/frames/153.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 153">
+        <img hidden src="tracking/frames/156.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 156">
+        <img hidden src="tracking/frames/159.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 159">
+        <img hidden src="tracking/frames/162.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 162">
+        <img hidden src="tracking/frames/165.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 165">
+        <img hidden src="tracking/frames/168.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 168">
+        <img hidden src="tracking/frames/171.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 171">
+        <img hidden src="tracking/frames/174.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 174">
+        <img hidden src="tracking/frames/177.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 177">
+        <img hidden src="tracking/frames/180.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 180">
+        <img hidden src="tracking/frames/183.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 183">
+        <img hidden src="tracking/frames/186.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 186">
+        <img hidden src="tracking/frames/189.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 189">
+        <img hidden src="tracking/frames/192.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 192">
+        <img hidden src="tracking/frames/195.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 195">
+        <img hidden src="tracking/frames/198.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 198">
+        <img hidden src="tracking/frames/201.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 201">
+        <img hidden src="tracking/frames/204.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 204">
+        <img hidden src="tracking/frames/207.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 207">
+        <img hidden src="tracking/frames/210.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 210">
+        <img hidden src="tracking/frames/213.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 213">
+        <img hidden src="tracking/frames/216.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 216">
+        <img hidden src="tracking/frames/219.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 219">
+        <img hidden src="tracking/frames/222.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 222">
+        <img hidden src="tracking/frames/225.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 225">
+        <img hidden src="tracking/frames/228.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 228">
+        <img hidden src="tracking/frames/231.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 231">
+        <img hidden src="tracking/frames/234.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 234">
+        <img hidden src="tracking/frames/237.webp" width="440" height="440" alt="Blue flame cap beside the supported ethanol droplet in frame 237">
+        <img hidden src="tracking/frames/255.webp" width="440" height="440" alt="The blue arc has disappeared">
+        <svg class="tr-layer" viewBox="100 140 440 440" aria-hidden="true">
+          <g fill="none" stroke="white" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+            <path class="tr-angle" fill="#135ba5" fill-opacity=".32" d="M231 381 318 319 419 370Z"/>
+            <path class="tr-axis" stroke-dasharray="4 4"/>
+            <path class="tr-arc" stroke="#ffda82" stroke-width="2.5"/>
+            <circle class="tr-o" cx="318" cy="319" r="3" fill="white"/>
+            <circle class="tr-l" cx="231" cy="381" r="4" fill="#ffda82"/>
+            <circle class="tr-r" cx="419" cy="370" r="4" fill="#ffda82"/>
+          </g>
+        </svg>
+        <div class="tr-stamp">S16 &nbsp; / &nbsp; Frame <span class="tr-f">96</span></div>
+        <label class="tr-overlay"><input type="checkbox" checked> Measurement lines</label>
+      </div>
+    </div>
+    <div class="tr-right">
+      <div class="tr-stats">
+        <div>Projected half-angle <b class="tr-theta">59.0°</b></div>
+        <div>Projected radius ratio <b class="tr-ratio">1.95</b></div>
+      </div>
+      <svg class="tr-chart" viewBox="0 0 460 198" role="img" aria-label="Projected half-angle in degrees by frame. The measured angle declines from 59 degrees at frame 96 to 30 degrees at frame 237. Frame 255 has no visible cap.">
+        <g class="tr-gridlines"></g>
+        <path class="tr-line" fill="none" stroke="#135ba5" stroke-width="2.3" stroke-linejoin="round"/>
+        <g class="tr-samples" fill="#135ba5"></g>
+        <path class="tr-rule" stroke="#135ba5" stroke-dasharray="3 3"/>
+        <circle class="tr-point" r="5.5" fill="#135ba5" stroke="white" stroke-width="2"/>
+      </svg>
+      <div class="tr-controls">
+        <button type="button" class="tr-play" aria-label="Play frames" title="Play frames">
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M4 2 16 9 4 16Z"/></svg>
+        </button>
+        <input type="range" min="0" max="48" value="0" step="1" aria-label="Select a recorded frame">
+        <output class="tr-index">96 / 255</output>
+      </div>
+      <p class="tr-hint">Drag across the curve or use the slider to inspect a frame.</p>
+    </div>
+  </div>
+  <p class="tr-note">The half-angle measures how wide the arc appears from the droplet centre. The radius ratio gives its projected radius in droplet radii. Between the first and last 12 tracked frames, the mean half-angle fell from <strong>54.7° to 31.1°</strong> while the mean radius ratio changed from <strong>1.97 to 1.85</strong>.</p>
+</section>
+
+
+  <section id="measurements">
+    <h2>How fast does the droplet shrink?</h2>
+    <div class="movie-pair">
+      <figure>
+        <video controls playsinline muted loop preload="none" src="../../videos/flame-cap.mp4" width="960" height="720" poster="../../images/flame-cap.jpg" aria-label="Top view of a flame surviving on the far side of an ethanol droplet"></video>
+        <figcaption>Top view at 15 mm. The source is on the left.</figcaption>
+      </figure>
+      <div>
+        <p>We tracked the droplet’s outline in backlit video at 60 frames per second. During the steady part of each burn, we measured how fast the squared diameter <i>D</i>² fell. That rate is the burning constant <i>K</i>.</p>
+        <p>In five runs at <a href="?mode=rate&amp;gap=15#model" data-compare aria-label="15 mm, compare the measurement with the model">15 mm</a>, <i>K</i> averaged 14.8% of its value with the sound off. At <a href="?mode=rate&amp;gap=17#model" data-compare aria-label="17 mm, compare the measurement with the model">17 mm</a> the average was <strong>16.8%, about one sixth</strong>. The drop still held fuel when the flame went out.</p>
+        <p>Between <a href="#regime-map">19 and 20 mm</a>, the mean more than quadrupled, from 18.1% to 75.3% of the baseline. At 20 mm the flame could spread all the way around the drop.</p>
+      </div>
+    </div>
+    <details>
+      <summary>Experimental setup and burning-rate measurements</summary>
+      <p>In each frame we found the diameter <i>D</i> of a circle with the same area as the droplet’s silhouette. We fitted a line to <i>D</i>² versus time over the steady part of each burn.</p>
+      <p class="equation">D²(t) = D₀² − Kt</p>
+      <p>We divided the magnitude of the slope, <i>K</i>, by the baseline measured on the same support with sound off, <i>K</i>₀ = 0.827 mm²/s. From 12 to 19 mm the means ranged from 12.4% to 18.1% of that baseline.</p>
+      <figure id="regime-map">
+        <fieldset class="map-probe">
+          <legend>Burning constant as a percentage of the sound-off baseline</legend>
+          <input type="radio" name="map-gap" id="probe-19" checked><label for="probe-19">19 mm <b>18.1%</b></label>
+          <input type="radio" name="map-gap" id="probe-20"><label for="probe-20">20 mm <b>75.3%</b></label>
+          <input type="radio" name="map-gap" id="probe-40"><label for="probe-40">40 mm <b>100.6%</b></label>
+          <a href="regime-map.webp" class="map-image"><img src="regime-map.webp" width="1421" height="836" loading="lazy" alt="Measured burning constant from 1 to 40 mm. The average rose from 18.1% at 19 mm to 75.3% at 20 mm. Open the original graph."><span aria-hidden="true"></span></a>
+        </fieldset>
+        <figcaption>Each point averages five runs. Bars show one standard deviation. We plotted zero where ignition failed. Figure 2n of the manuscript.</figcaption>
+      </figure>
+      <figure id="apparatus">
+        <a href="apparatus.webp"><img src="apparatus.webp" width="1220" height="895" loading="lazy" alt="Diagram of the transducer and suspended droplet, cameras, and the separate schlieren apparatus."></a>
+        <figcaption>The droplet stage (B) and the separate schlieren setup (C and D) used to characterize the acoustic field. Figure 1 of the manuscript.</figcaption>
+      </figure>
+    </details>
+  </section>
+
+  <section id="model">
+    <h2>Can flame shape explain the slower burn?</h2>
+    <p>I tested one possible explanation. Ultrasound can drive a steady flow of air called <i>acoustic streaming</i>. In my model, the flame disappears where this flow stretches it too quickly. Faster heat and vapor transfer over the surviving cap only partly offsets the loss of flame area.</p>
+    <p>The chart uses the original manuscript’s averages at eight distances. These differ from the individual frames shown above. I used the values at <strong>16 mm</strong> to set two parameters, then compared the curve with the other seven distances.</p>
+
+    <figure class="experiment" id="cap-lab" hidden>
+      <div class="comparison-tools">
+        <div class="mode" role="group" aria-label="Quantity to compare">
+          <button type="button" data-mode="angle" aria-pressed="true">Cap half-angle</button>
+          <button type="button" data-mode="rate" aria-pressed="false">Burning constant</button>
+        </div>
+        <label><input id="show-tests" type="checkbox" checked> Show seven tests</label>
+      </div>
+      <div class="lab">
+        <div class="geometry">
+          <svg viewBox="0 0 288 176" role="img" aria-label="Top-view schematic showing the measured half-angle from the downstream axis to the edge of the flame cap">
+            <g fill="none" stroke="#8196a4" stroke-width="1.5">
+              <path d="M19 62V114H25V62ZM34 75Q39 88 34 101M42 68Q50 88 42 108M51 61Q62 88 51 115"/>
+              <path d="M13 134H67L62 130M67 134L62 138"/>
+              <circle cx="150" cy="88" r="68" stroke-dasharray="3 4" stroke="#a6b7c3"/>
+            </g>
+            <text x="12" y="153" fill="#536c7e">Sound</text>
+            <circle cx="150" cy="88" r="36.4" fill="#e6eef1" stroke="#8ea7b8"/>
+            <path id="fan" fill="#b3d9f7" fill-opacity=".65"/>
+            <path id="cap" stroke="#1569ac" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path id="rays" stroke="#44657a" stroke-width="1.2" fill="none"/>
+            <path d="M150 88H260" stroke="#536c7e" stroke-dasharray="3 2" fill="none"/>
+            <path id="angle-arc" stroke="#182531" stroke-width="1.6" fill="none"/>
+            <circle cx="150" cy="88" r="2.7" fill="#243c4d"/>
+            <text x="178" y="82" fill="#182531">θ</text>
+            <text id="angle-text" x="232" y="78" fill="#185988"></text>
+            <text x="150" y="173" id="cap-source" text-anchor="middle" fill="#536c7e">Measured cap</text>
+          </svg>
+        </div>
+        <div class="plot">
+          <svg id="chart" viewBox="0 0 392 224" role="img" aria-label="Comparison of measured and predicted cap angles and burning constants"></svg>
+          <div class="legend"><span id="measurement-key">Measured ± 1 SD</span><span>Model</span><span>Calibration</span></div>
+        </div>
+      </div>
+      <div class="distance">
+        <label for="gap">Source distance</label>
+        <input type="range" id="gap" min="12" max="19" value="16" step="1" aria-describedby="lab-hint">
+        <output for="gap" id="selected-gap">16 mm</output>
+      </div>
+      <div class="readout" aria-live="polite" aria-atomic="true">
+        <span>Measured <b id="reading"></b></span>
+        <span>Model <b id="estimate"></b></span>
+        <span id="test-type"></span>
+      </div>
+      <figcaption id="lab-hint">Drag the slider or choose a point. The model uses one calibration at 16 mm. Each measurement averages five runs.</figcaption>
+    </figure>
+    <noscript><figure><img src="flame-cap-angle.webp" width="995" height="789" alt="Cap half-angle rises from about 35° to 51° over the range of distances."><figcaption>Measured cap half-angles and model curve. The square marks the calibration point.</figcaption></figure></noscript>
+    <p>For this set of seven points, the root-mean-square difference in half-angle was <strong>0.9°</strong>. The largest difference in burning constant came at <a href="?mode=rate&amp;gap=19#model" data-compare>19 mm</a>. The model predicted 20.7% of the baseline. We measured 18.1%.</p>
+    <p>The comparison depends on the calibration and on how the flame edge is defined. Schlieren images reveal density gradients. We still need a direct measurement of airflow near the drop to test the proposed mechanism. These small laboratory flames cannot establish performance in a full-scale fire.</p>
+    <details>
+      <summary>Model equations and scope</summary>
+      <p>Schlieren images gave us an optical proxy for acoustic intensity, Φ(<i>S</i>) = 1284.7 / (<i>S</i> + 34.6)², with distance <i>S</i> in millimeters. We assumed that streaming speed scales with this proxy. The air velocity itself was not measured.</p>
+      <p class="equation">sin θ = 1 / [2.923 Φ(S)]</p>
+      <p>Here θ is the cap half-angle. The first factor below gives the fraction of a full spherical flame that remains. The second estimates how much the flow increases burning per unit area.</p>
+      <p class="equation">K / K₀ = ½ (1 − cos θ) (1 + 0.244 √Φ)</p>
+      <p>Ignition failure and flames that fully surround the drop fall outside this comparison.</p>
+      <figure>
+        <a href="flame-cap-angle.webp"><img src="flame-cap-angle.webp" width="995" height="789" loading="lazy" alt="Manuscript plot of half-angle against distance for eight standoffs."></a>
+        <figcaption>Original half-angle comparison from Figure 5. The interactive figure uses the same measurements and equations as Figures 5 and 6.</figcaption>
+      </figure>
+    </details>
+  </section>
+
+  <section id="paper">
+    <h2>Paper &amp; talks</h2>
+    <p>As first author, I helped design and carry out the experiments, analyzed the images, developed the model and wrote the first draft.</p>
+    <p class="paper-citation"><b>Fengxian Su</b>, Zhongping Wang, Hao Yu, Zengming Zhang and Xishi Wang. <a href="../../#pub-cnf">Extinction of small flames by high-frequency ultrasound: experiments and a reduced-order framework for single-droplet combustion.</a> Manuscript in revision.</p>
+    <div class="talk">
+      <figure>
+        <img src="../../honors/media/oral-presentation.webp" alt="Presenting my experiments in Fuzhou" width="599" height="355" loading="lazy">
+        <figcaption>ISFFST · Fuzhou, November 2025</figcaption>
+      </figure>
+      <div>
+        <p>I presented our early flame experiments at the first International Symposium on Frontiers of Fire Science and Technology. Our talk received an <a href="../../#award-isffst">Outstanding Oral Presentation Award</a>.</p>
+        <p>Our <a href="../../#pub-ecm">European Combustion Meeting 2027 abstract</a> describes experiments on candle, burner and droplet flames at 36–42 kHz.</p>
+        <p class="more"><a href="../../files/ISFFST-2025-abstract.pdf">Read the 2025 conference abstract ↗</a></p>
+      </div>
+    </div>
+  </section>
+  <footer class="article-nav">
+    <a href="../../#flames">Back to research</a>
+    <a href="../../design/scimeet/">SciMeet</a>
+    <a href="../walker/">Passive walking</a>
+  </footer>
+</main>
+<script src="experiment.js"></script>
+<script src="cap-model.js" defer></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
+
+

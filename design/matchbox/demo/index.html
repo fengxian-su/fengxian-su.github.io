@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try two MatchBox wristbands · Stanford ME310</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="demo.css">
+  <noscript><style>
+    main > div{display:none}
+    main > header.standalone[hidden]{display:block!important}
+    main img{display:block;max-width:100%;width:460px;height:auto;margin:12px auto}
+    main > noscript p{max-width:46ch;margin:12px auto;line-height:1.55}
+  </style></noscript>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+<main aria-label="MatchBox interactive demonstration">
+  <a class="standalone project-link" href="../" aria-label="MatchBox project overview" referrerpolicy="no-referrer" hidden>← Project<span>&nbsp;overview</span></a>
+  <header class="standalone" hidden>
+    <h1>MatchBox</h1>
+    <p>When do Alice and Bob get to see each other’s email?</p>
+  </header>
+  <noscript>
+    <p>Only after both people accept. The interactive example needs JavaScript, but you can see a real match below. The two wristbands suggest the same conversation topic.</p>
+    <img src="../matched-bands.webp" width="1440" height="816" alt="Two wristbands show different names and the same topic, Mechatronics.">
+    <a href="../index.html#demo">Watch the match on campus →</a>
+  </noscript>
+  <div class="topics" role="group" aria-label="Choose a shared interest">
+    <button type="button" data-topic="biking" aria-pressed="true">Cycling</button>
+    <button type="button" data-topic="robotics" aria-pressed="false">Robotics</button>
+    <button type="button" data-topic="chess" aria-pressed="false">Chess</button>
+  </div>
+  <div class="people">
+    <div class="person">
+      <div class="badge" role="img" aria-label="Alice’s badge. Match with Bob for cycling.">
+        <div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="screen" aria-hidden="true">
+          <div class="display">
+            <div class="header"><span>EXPE</span><span class="chat">CHAT</span></div>
+            <strong>Alice</strong>
+            <small>Match</small>
+            <span>Bob</span>
+            <span class="interest">cycling</span>
+            <img class="symbol" src="biking.png" alt="">
+            <span class="back chat">[A] Back</span>
+          </div>
+          <img class="original" hidden width="1184" height="512" src="chess-match.png" alt="">
+        </div>
+      </div>
+      <button type="button" class="accept" aria-keyshortcuts="A">
+        <span class="owner">Alice · Accept</span>
+        <span class="lcd" aria-hidden="true"><b>MATCH</b><span>Bob · cycling</span></span>
+      </button>
+    </div>
+    <div class="person">
+      <div class="badge" role="img" aria-label="Bob’s badge. Match with Alice for cycling.">
+        <div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="screen" aria-hidden="true">
+          <div class="display">
+            <div class="header"><span>EXPE</span><span class="chat">CHAT</span></div>
+            <strong>Bob</strong>
+            <small>Match</small>
+            <span>Alice</span>
+            <span class="interest">cycling</span>
+            <img class="symbol" src="biking.png" alt="">
+            <span class="back chat">[A] Back</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="accept" aria-keyshortcuts="B">
+        <span class="owner">Bob · Accept</span>
+        <span class="lcd" aria-hidden="true"><b>MATCH</b><span>Alice · cycling</span></span>
+      </button>
+    </div>
+  </div>
+  <div class="feedback">
+    <span role="status" aria-live="polite" aria-atomic="true" id="status">Tap either wristband to accept the suggestion.</span>
+    <div class="controls">
+      <button type="button" class="no-reply" hidden>No reply · +60 s</button>
+      <button type="button" class="view-match" aria-haspopup="dialog" hidden>View match →</button>
+      <button class="reset" type="button" aria-keyshortcuts="R">Reset</button>
+    </div>
+  </div>
+  <footer class="standalone" hidden>
+    <p>Sample profiles · No contact details are sent or saved.</p>
+    <p class="keys"><kbd>A</kbd> Alice &nbsp; <kbd>B</kbd> Bob &nbsp; <kbd>←</kbd> <kbd>→</kbd> Topic &nbsp; <kbd>R</kbd> Replay or reset</p>
+  </footer>
+</main>
+<dialog aria-labelledby="contact-title" aria-describedby="contact-reason contact-details">
+  <div class="bar">
+    <span>MatchBox <b>EXPE 2026</b></span>
+    <form method="dialog"><button autofocus type="submit" aria-label="Close example contact">×</button></form>
+  </div>
+  <div class="as" role="group" aria-label="View the confirmed match as">
+    <button type="button" aria-pressed="true">Alice’s view</button>
+    <button type="button" aria-pressed="false">Bob’s view</button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="contact-title"><i aria-hidden="true"></i><h2 id="contact-title"></h2></div>
+    <div class="contact-reason" id="contact-reason"><small>Why you matched</small><strong></strong></div>
+    <div class="contact-details" id="contact-details"><small>Shared email</small><span></span></div>
+  </div>
+  <p>Sample contact · No details are sent or saved.</p>
+</dialog>
+</body>
+</html>

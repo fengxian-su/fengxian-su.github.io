@@ -1,0 +1,36 @@
+/* Compact section navigation for long projects. */
+html.with-section-picker {scroll-padding-top:76px;}
+main .project-bar {position:sticky;top:0;z-index:12;display:flex;align-items:center;flex-wrap:nowrap;gap:22px;padding:5px 0;margin-top:-13px;border-bottom:1px solid var(--line);background:#fff;font:14px/1.5 var(--sans);}
+.project-bar>a {flex:none;white-space:nowrap;line-height:44px}
+.project-bar>details.section-picker {border:0;position:relative;margin:0 0 0 auto;padding:0;min-width:0;font:inherit}
+.project-bar .section-picker summary {display:flex;align-items:center;justify-content:flex-end;gap:9px;min-height:44px;padding:0;margin:0;color:var(--link);font:inherit;white-space:nowrap;}
+.project-bar .section-picker summary::before{display:none}
+.project-bar .section-picker summary::after{content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;width:6px;height:6px;flex:none;transform:rotate(45deg);margin:-4px 3px 0 0}
+.project-bar .section-picker[open] summary::after{content:"";transform:rotate(225deg);margin-top:3px}
+.project-bar .section-picker summary span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.project-bar .chapter-list{position:absolute;top:100%;right:0;min-width:228px;width:max-content;max-width:min(78vw,300px);max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior-y:contain;padding:6px;background:white;border:1px solid var(--line);border-radius:8px;box-shadow:0 9px 28px #132f471a;}
+.project-bar .chapter-list a{display:block;padding:8px 14px;color:var(--text);text-decoration:none;border-radius:4px;font:14px/1.5 var(--sans)}
+.project-bar .chapter-list a:first-child{color:var(--link);margin-bottom:4px;border-bottom:1px solid var(--line);border-radius:0}
+.project-bar .chapter-list a[aria-current=location],.project-bar .chapter-list a:hover,.project-bar .chapter-list a:focus-visible{color:var(--link);background:#edf4f8}
+html.with-section-picker .sims .pair-sync{top:54px}
+main.case-study[tabindex="-1"]:focus,main.case-study [tabindex="-1"]:focus,main.sims [tabindex="-1"]:focus{outline:none}
+@media (max-width:600px){
+ main .project-bar{font-size:13px;gap:12px;min-height:47px;padding:2px 0}
+ .project-bar .chapter-list{max-width:calc(100vw - 89px);min-width:min(222px,68vw)}
+ html.with-section-picker{scroll-padding-top:61px}
+ html.with-section-picker .sims .pair-sync{top:48px}
+ .sims .project-bar .long-label{display:none}
+ .sims .project-bar .chapter-list{max-width:calc(100vw - 115px);min-width:min(222px,62vw)}
+}
+@media(max-width:600px),(pointer:coarse){
+ .project-bar .chapter-list a{padding-block:11px;min-height:44px}
+}
+@media(max-height:470px){
+ main .project-bar{position:relative}
+ html.with-section-picker{scroll-padding-top:14px}
+ html.with-section-picker .sims .pair-sync{top:0}
+}
+@media print{
+ .section-picker{display:none}
+ main .project-bar{position:static}
+}

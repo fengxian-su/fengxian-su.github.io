@@ -1,0 +1,166 @@
+/* Product demos and photographs */
+.venture {
+  display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1fr);
+  grid-template-areas: 'demo story' 'demo album';
+  gap: 22px clamp(32px,4.4vw,57px);
+  align-items: center;
+}
+.venture-story { grid-area: story; align-self: end; }
+.venture .project-links { margin-top: 13px; }
+.mobile-product, .badge-product { grid-area: demo; min-width: 0; }
+.mobile-product { margin: 0 auto; width: min(100%,406px); }
+.phone {
+  padding: 7px;
+  background: #1b2631; border-radius: 36px; border: 1px solid #455563;
+  box-shadow: 0 14px 32px -13px #162d4147, inset 0 0 0 2px #707d86;
+}
+.mobile-product figure img { display:block; max-width:100%; height:auto; margin:auto; }
+.phone iframe, #badge-preview iframe { display: block; width: 100%; border: 0; }
+.phone iframe { border-radius: 28px; background: #f3f6fb; height: clamp(568px,calc(100svh - 108px),844px); }
+.try-it { text-align: center; font: 13px/1.65 var(--sans); margin-top: 14px; color: var(--muted); }
+.album { --photo-ratio: 1.67; grid-area: album; position: relative; align-self: start; }
+.album figure img { aspect-ratio: var(--photo-ratio); object-fit: cover; object-position: 50% 45%; }
+.album figure a { display: block; touch-action: pan-y pinch-zoom; }
+.album figcaption { margin-top: 12px; min-height: 4.5em; margin-right: 206px; font-size: 13px; color: var(--muted); }
+/* MatchBox: the team photograph sits under the campus film, level with the
+   album beside it, so neither column ends in empty space. */
+.venture-story .keep { white-space: nowrap; }
+.venture-photo { grid-area: team; min-width: 0; }
+.venture-photo a { display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
+.venture-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.venture-photo figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); }
+/* Two columns from 741 px, as for SciMeet. The team photograph is as tall as
+   the album photograph beside it: the columns are .95fr and 1fr above 880 px
+   (1.67 x .95 = 1.5865) and 45.5% and the rest from 741 to 880 px. */
+@media screen and (min-width: 741px) {
+  .venture.badges { grid-template-areas: 'demo story' 'team album'; }
+  .venture.badges .venture-story, .venture.badges .badge-product, .venture.badges .venture-photo { align-self: start; }
+  .venture.badges .venture-photo a { aspect-ratio: 1.5865; }
+  /* The wristband demo is much taller than the film: while it is open the
+     album follows the story and the team photograph waits for the film. */
+  .venture.badges:has(#campus-video[hidden]) { grid-template-areas: 'demo story' 'demo album'; }
+  .venture.badges:has(#campus-video[hidden]) .venture-photo { display: none; }
+}
+@media screen and (min-width: 741px) and (max-width: 880px) {
+  .venture.badges .venture-photo a { aspect-ratio: 1.36; }
+}
+@media screen and (max-width: 740px) {
+  .venture.badges { grid-template-areas: 'story' 'demo' 'team' 'album'; }
+}
+.album-nav { display: flex; align-items: center; gap: 4px; position: absolute; right: 0; bottom: 13px; font: 13px/1.4 var(--sans); color: var(--muted); }
+.album-nav output { font-variant-numeric: tabular-nums; min-width: 31px; text-align: center; }
+.album-nav button { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; }
+.album-nav button:hover { background: #eff4f7; }
+.album-nav button span { scale: .79; }
+.browse-photos::after {
+  content: ""; width: 6px; height: 6px; border-radius: 1px; background: currentColor;
+  box-shadow: 8px 0, 0 8px, 8px 8px; transform: translate(-4px,-4px);
+}
+.browse-photos[aria-expanded=true] { background: #e5eff7; }
+/* The contact sheet fits the existing image area. Keep both the caption
+   and controls stationary and leave the full-size photos in the viewer. */
+.album.browsing figure a { visibility: hidden; }
+.album-sheet {
+  position: absolute; inset: 0 0 auto; width: 100%; aspect-ratio: var(--photo-ratio);
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr));
+  gap: clamp(4px, .7vw, 9px); font: 13px/1.3 var(--sans);
+}
+.album-sheet button {
+  display: grid; grid-template-rows: minmax(0,1fr) auto; min-width: 0; min-height: 0;
+  padding: 3px; gap: 4px; color: var(--ink); text-align: center; border-radius: 5px;
+}
+.album-sheet button:last-child { display: flex; align-items: center; justify-content: center; color: var(--link); }
+.album-sheet img { display: block; width: 100%; height: 100%; min-height: 0; border-radius: 3px; object-fit: contain; }
+.album-sheet button:hover { background: #f1f5f8; }
+.album-sheet button[aria-current=true] { color: var(--link); background: #edf5fb; box-shadow: inset 0 0 0 1px var(--link); }
+.album-sheet button:focus-visible { outline-offset: 0; }
+.album-sheet span { overflow-wrap: anywhere; }
+.mode-switch { display: flex; gap: 22px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.mode-switch button { border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 6px 0 9px; font: 15px/1.5 var(--sans); color: var(--muted); }
+.mode-switch button[aria-pressed=true] { border-color: var(--link); color: var(--link); font-weight: 600; }
+.mode-switch button:hover { color: var(--link); }
+.badge-product video { background: #0c1923; }
+#badge-preview iframe { height: 550px; border-radius: 8px; background: #f3f4f5; }
+.ride-grid { display: grid; grid-template-columns: .93fr 1.64fr .93fr; gap: 12px; }
+.ride-grid figure:first-child img { object-position: 48% 50%; }
+.ride-grid figure:last-child img { object-position: 50% 59%; }
+.ride-grid a, .ride-grid img { display: block; width: 100%; height: clamp(250px,25vw,316px); object-fit: cover; }
+/* Keep the middle photograph at 3:2 or wider so nobody at its edges is cut off. */
+@media screen and (min-width: 741px) and (max-width: 880px) {
+  .ride-grid a, .ride-grid img { height: clamp(200px,25vw,316px); }
+}
+.ride-grid figure:nth-child(2) img { object-position: 50% 40%; }
+.ride-roles { margin-top: 24px; display: grid; grid-template-columns: repeat(2,1fr); gap: 45px; }
+.ride-roles h3 { font-size: 26px; margin-bottom: 9px; }
+.ride-roles > div { display: flex; flex-direction: column; }
+@media(prefers-reduced-motion: no-preference) {
+  .album figure:not([hidden]), .badge-product > :not([hidden]):not(.mode-switch) { animation: appear .26s ease; }
+  .ride-grid img, .album img { transition: filter .2s ease; }
+  .ride-grid img:hover, .album img:hover { filter: brightness(.94); }
+}
+@media(max-width: 1000px) {
+  .venture { column-gap: 29px; }
+  .album figcaption { margin-right: 0; min-height: 3em; }
+  .album-nav { position: static; margin-top: 5px; gap: 8px; justify-content: center; }
+}
+@media(max-width: 880px) {
+  .venture { display: grid; grid-template-columns: 100%; grid-template-areas:'story' 'demo' 'album'; max-width: 670px; margin-inline: auto; }
+  .try-it { text-align: left; }
+  #badge-preview iframe { height: 366px; }
+}
+@media(max-width: 740px) {
+  .ride-roles { grid-template-columns: 100%; gap: 28px; }
+  #badge-preview iframe { height: 550px; }
+  .ride-roles h3 { font-size: 24px; }
+}
+/* Phones: the group photo on its own row at 3:2, the other two below it. */
+@media screen and (max-width: 740px) {
+  .ride-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(6px,1.5vw,8px); }
+  .ride-grid a, .ride-grid img { height: auto; aspect-ratio: 1; }
+  .ride-grid figure:nth-child(2) { grid-column: 1 / -1; grid-row: 1; }
+  .ride-grid figure:nth-child(2) a, .ride-grid figure:nth-child(2) img { aspect-ratio: 3 / 2; }
+}
+@media(max-width: 580px) {
+  .try-it { text-align: center; }
+  .phone iframe { height: clamp(550px,157vw,612px); }
+  .album-nav button { width: 44px; height: 44px; }
+  .album { --photo-ratio: 1.45; }
+  .mode-switch button { min-height: 43px; }
+}
+@media(max-width: 360px) {
+  .album-sheet { font-size: 12px; }
+}
+/* The original H5 needs a 320px inner viewport. Reclaim the gutters on phones. */
+@media screen and (max-width: 416px) {
+  .mobile-product .phone { margin-inline: -10px; }
+  .phone { padding: 4px; border-radius: 22px; }
+  .phone iframe { border-radius: 18px; }
+}
+
+@media screen and (max-width: 349px) {
+  .mobile-product .phone { margin-inline:-20px; padding:0; border:0; box-shadow:none; }
+  .mobile-product .phone, .mobile-product .phone iframe { border-radius:0; }
+}
+
+/* Keep the short film centered next to the project and gallery. */
+@media (min-width: 881px) {
+  .badge-product { align-self: start; }
+  .badge-product:has(#campus-video[hidden]) { align-self: start; }
+}
+@media (min-width: 741px) and (max-width: 880px) {
+  .venture {max-width:none; grid-template-columns: 45.5% minmax(0,1fr); grid-template-areas: "demo story" "demo album"; gap: 17px 28px;}
+  .venture.meeting {grid-template-columns:minmax(336px,45.5%) minmax(0,1fr);}
+  .venture-story p:not(.meta) {font-size:16px; line-height:1.48;}
+  .venture-story .project-links {font-size:14px; gap: 5px 14px;}
+  .venture-story .meta {font-size:13px;}
+  .album {--photo-ratio:1.52;}
+  .album figcaption {font-size:12px;}
+  #badge-preview iframe {height:550px;}
+  .mobile-product .try-it, .badge-product .try-it {text-align:center;}
+}
+@media(max-width:740px){
+  .mobile-product .try-it {text-align:center;}
+}
+@media(min-width:803px) and (max-width:880px){
+  .phone iframe {height:605px;}
+}

@@ -1,0 +1,234 @@
+/* One sequence of records across the three research areas. */
+.pub-group + .pub-group { margin-top:28px; }
+.pub-group > h3 {
+  display:flex; align-items:baseline; gap:11px;
+  color:var(--link); font:600 15px/1.4 var(--sans); letter-spacing:.005em;
+  margin:0 0 4px;
+}
+.pub-group > h3 span {
+  color:var(--muted); font:500 12px/1.35 ui-monospace,Consolas,monospace;
+  letter-spacing:.035em;
+}
+.pub-list { padding:0; margin:0; list-style:none; }
+.pub-list .pub {
+  position:relative;
+  border-bottom:1px solid var(--line);
+  scroll-margin-block-start:24px;
+  padding-left:32px;
+  overflow-wrap:anywhere;
+  break-inside:avoid;
+}
+.pub-list .pub:last-child { border-bottom:0; }
+.pub-list .pub::before {
+  position:absolute;
+  left:0; top:17px;
+  content:"[" counter(list-item) "]";
+  color:var(--muted);
+  font:14px/1.5 var(--sans);
+  font-variant-numeric:tabular-nums;
+}
+.pub-list .pub-preview > summary {
+  display:grid; align-items:start;
+  grid-template-columns:clamp(94px,12vw,136px) minmax(0,1fr) 44px;
+  gap:clamp(12px,2vw,23px);
+  min-height:99px; padding:15px 0;
+}
+.pub-cover, .pub-thumb {
+  display:block; width:100%;
+  margin:0; border:1px solid var(--line);
+  object-fit:contain; background:#f7f9fa;
+  border-radius:4px;
+}
+.pub-cover { height:clamp(70px,7.7vw,86px); }
+.pub-info { min-width:0; }
+.pub-list .pub-title {
+  display:block;
+  font:500 18.5px/1.28 var(--title);
+  text-wrap:pretty; color:var(--ink);
+}
+.pub-list .authors, .pub-list .journal {
+  display:block;
+  font:14px/1.4 var(--sans); text-wrap:pretty; color:var(--muted);
+}
+.pub-list .authors { margin-top:5px; color:var(--text); }
+.pub-list .authors strong { font-weight:600; }
+.pub-list .journal { margin-top:2px; }
+.pub-list .journal i { color:var(--text); font:italic 15.5px/1.3 var(--serif); }
+.pub-list .journal .pub-status { color:#234865; font-weight:500; }
+.pub-doi { display:inline; white-space:nowrap; }
+/* Hyphenated terms in a title stay whole, in both lists; the ICCES title is balanced over its lines.
+   Below 310 px "[2] A RACCOON-based" no longer fits on one line in the paper list, so there its first term may break. */
+.pub-title .keep, .ref-text .keep { white-space:nowrap; }
+#pub-icces .pub-title { text-wrap:balance; }
+@media (max-width:309px) { .pub-title .keep:first-child { white-space:normal; } }
+.pub-action {
+  display:grid; place-items:center;
+  min-height:25px; width:100%; color:var(--link);
+}
+.pub-action::after, .study-output .pub-preview > summary::after {
+  content:""; display:inline-block;
+  width:7px; height:7px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);
+}
+.pub-preview[open] .pub-action::after, .study-output .pub-preview[open] > summary::after {
+  transform:translateY(3px) rotate(225deg);
+}
+.pub-preview > summary:is(:hover,:focus-visible) .pub-title,
+.pub-preview[open] .pub-title { color:var(--link); }
+.pub-list .pub-preview[open] > summary { min-height:76px; padding-bottom:7px; }
+.pub-list .pub-preview[open] .pub-cover { display:none; }
+.pub-list .pub-preview[open] .pub-info { grid-column:1/3; }
+.pub-detail {
+  display:grid; grid-template-columns:minmax(120px,202px) minmax(0,1fr);
+  align-items:start; column-gap:22px;
+  padding:12px 0 20px;
+}
+.pub-detail figure { grid-area:1/1; margin:0; }
+.pub-detail figure img {
+  width:auto; height:auto; display:block;
+  max-width:100%; max-height:126px;
+  object-fit:contain; border-radius:3px;
+}
+.pub-detail figure figcaption {
+  margin:6px 0 0; color:var(--muted); font:12px/1.43 var(--sans);
+}
+.pub-insight { grid-area:1/2; max-width:68ch; }
+.pub-insight h4 { margin:0 0 5px; font:600 14px/1.4 var(--sans); color:var(--ink); }
+.pub-insight p { margin:0; font:16.5px/1.5 var(--serif); text-wrap:pretty; }
+.pub-list .cite-work {
+  position:absolute; top:48px; right:0;
+  min-height:32px; width:44px; text-align:center;
+  font:500 13px/1.35 var(--sans);
+  text-decoration:underline; text-underline-offset:.2em;
+  text-decoration-color:#9aafbf;
+}
+.pub-list .cite-work:is(:hover,[aria-expanded=true]) { text-decoration-color:currentColor; }
+
+/* Within each study, keep a single-line venue and a thumbnail beside the title. */
+.study-output li:has(.pub-preview) { display:block; }
+.study-output li + li { margin-top:7px; }
+.study-output .pub-preview { min-width:0; grid-column:1/-1; }
+.study-output .pub-preview > summary {
+  display:grid;
+  grid-template-columns:clamp(64px,6.5vw,80px) minmax(0,1fr) 12px;
+  gap:12px; padding:5px 0; align-items:center;
+  width:100%; max-width:none; color:var(--text);
+  font:15.5px/1.28 var(--serif); text-wrap:pretty; overflow-wrap:anywhere;
+}
+.study-output .pub-preview > summary::before { content:none; }
+.study-output .pub-preview > summary::after { color:var(--link); }
+.study-output .pub-preview > summary:is(:hover,:focus-visible),
+.study-output .pub-preview[open] > summary { color:var(--link); }
+.ref-index { margin-right:2px; font-size:12px; }
+.study-output .ref-text small { font-size:12.5px; line-height:1.36; margin-top:4px; }
+.pub-thumb { height:auto; aspect-ratio:4/3; }
+.study-output .pub-preview[open] .pub-thumb { display:none; }
+.study-output .pub-preview[open] .ref-text { grid-column:1/3; }
+.study-output .pub-preview > figure {
+  display:flex; align-items:center; gap:12px; margin:7px 0 10px;
+}
+.study-output .pub-preview > figure img {
+  max-width:min(39%,132px); max-height:88px;
+  width:auto; height:auto; flex:none; object-fit:contain;
+}
+.study-output .pub-preview > figure figcaption {
+  min-width:0; font:13px/1.4 var(--sans); margin:0; text-wrap:pretty;
+}
+.reference-box {
+  margin-top: 8px;
+  padding: 6px 14px 12px;
+  background: #f5f8fa;
+  border-inline-start: 2px solid #c6d7e2;
+  font: 14px/1.5 var(--sans);
+}
+.reference-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+.reference-controls button { min-height: 36px; border-bottom: 2px solid transparent; }
+.reference-controls button:is(:hover, [aria-pressed=true]) { border-bottom-color: currentColor; }
+.reference-controls button[aria-pressed=true] { color: var(--ink); font-weight: 600; }
+.reference-status { margin-inline-start: auto; color: #52626f; font-size: 13px; }
+.reference-text {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: all;
+  font: 15px/1.5 var(--serif);
+  color: var(--ink);
+}
+.reference-box:has(.reference-bib[aria-pressed=true]) .reference-text {
+  font: 13px/1.6 ui-monospace, Consolas, monospace;
+}
+#publications .reviewing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin-top: 21px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  font: 15px/1.5 var(--sans);
+}
+#publications .reviewing strong { color: var(--ink); font: 600 15px/1.5 var(--sans); }
+@media screen and (max-width:700px) {
+  .pub-group + .pub-group { margin-top:19px; }
+  .pub-group > h3 { font-size:14px; }
+  .pub-list .pub { padding-left:0; }
+  .pub-list .pub::before { content:none; }
+  /* The number is only drawn: screen readers read it as "[]". The first content is for browsers without alt text. */
+  .pub-list .pub-title::before { content:"[" counter(list-item) "] "; content:"[" counter(list-item) "] " / ""; font:13px/1 var(--sans); color:var(--muted); }
+  .pub-list .pub-preview > summary { grid-template-columns:clamp(68px,19vw,106px) minmax(0,1fr) 16px; gap:10px; min-height:105px; }
+  .pub-list .pub-preview[open] > summary { min-height:76px; }
+  .pub-list .pub-title { font-size:16.5px; }
+  .pub-list .authors, .pub-list .journal { font-size:13px; }
+  .pub-list .journal i { font-size:14px; }
+  .pub-cover { height:clamp(49px,14vw,75px); }
+  .pub-detail { grid-template-columns:minmax(92px,34%) minmax(0,1fr); gap:14px; }
+  .pub-detail figure img { max-width:min(100%,148px); max-height:96px; }
+  .pub-insight p { font-size:15px; }
+  .pub-list .cite-work { top:auto; bottom:0; right:auto; left:0; width:auto; min-width:48px; text-align:left; min-height:38px; }
+  .pub-list .pub:has(.cite-work) { padding-bottom:24px; }
+  .pub-list .pub:has(.reference-box:not([hidden])) { padding-bottom:8px; }
+  .pub-list .pub:has(.reference-box:not([hidden])) .cite-work { position:static; }
+  .reference-box { padding-inline:10px; }
+  .reference-controls { column-gap:12px; }
+  .reference-controls button { min-height:42px; }
+  .reference-status { order:1; width:100%; }
+  .reference-status:empty { display:none; }
+  .reference-copy { margin-inline-start:auto; }
+  .study-output .pub-preview > summary { gap:9px; grid-template-columns:60px minmax(0,1fr) 10px; }
+}
+@media screen and (max-width:430px) {
+  .pub-list .pub-preview > summary { grid-template-columns:66px minmax(0,1fr) 12px; gap:9px; }
+  .pub-list .pub-preview:not([open]) .pub-info { display:contents; }
+  .pub-list .pub-preview:not([open]) .pub-title { grid-area:1/2; }
+  .pub-list .pub-preview:not([open]) .authors, .pub-list .pub-preview:not([open]) .journal { grid-column:1/-1; margin-top:0; }
+  .pub-action { grid-area:1/3; }
+  .pub-detail { display:flex; flex-direction:column; gap:10px; padding-top:7px; }
+  .pub-detail figure { display:flex; align-items:center; gap:9px; }
+  .pub-detail figure img { max-width:min(40%,136px); }
+  .pub-detail figure figcaption { margin-top:0; }
+  .study-output .pub-preview > summary { font-size:15px; }
+}
+@media print {
+  .pub-group + .pub-group { margin-top:11pt; }
+  .pub-group > h3 { font:600 11pt var(--sans); break-after:avoid; }
+  .pub-list .pub { padding-left:18pt; }
+  .pub-list .pub::before { font-size:9pt; top:5pt; }
+  .pub-list .pub-preview > summary, .pub-list .pub-preview[open] > summary {
+    display:grid; min-height:0; grid-template-columns:62pt minmax(0,1fr); gap:10pt; padding:5pt 0;
+  }
+  .pub-list .pub-preview[open] .pub-cover, .pub-cover { display:block; height:41pt; }
+  .pub-list .pub-title { font:11pt/1.27 var(--serif); }
+  .pub-list .pub-preview[open] .pub-info { grid-column:2; }
+  .pub-list .authors, .pub-list .journal { margin-top:1pt; font:9pt/1.27 var(--sans); }
+  .pub-list .journal i { font-size:9.5pt; }
+  .pub-list .reference-box, .pub-list .cite-work, .pub-action, .pub-detail { display:none; }
+  #publications .reviewing { break-inside:avoid; margin-top:10pt; padding-top:7pt; }
+  #publications .reviewing, #publications .reviewing strong { font-size:10pt; }
+}

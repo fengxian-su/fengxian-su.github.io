@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fengxian Su on MatchBox, a Stanford ME310 project. Try two wristbands, see Team Wearables at EXPE and explore why we gave strangers one topic to talk about.">
+  <title>MatchBox at Stanford ME310 · Fengxian Su</title>
+  <link rel="icon" href="../../assets/fs.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="matchbox.css">
+  <link rel="stylesheet" href="../../assets/photos.css">
+  <noscript><style>
+    #badge-trial span,#matchbox-demo,#matchbox-demo + .note{display:none}
+    #demo .answer{margin-top:8px}
+    #demo .answer summary{font:15px/1.55 var(--sans);color:var(--link);padding-block:8px}
+  </style></noscript>
+  <script defer src="../../assets/demo-links.js"></script>
+  <script defer src="../../assets/photos.js"></script>
+  <script defer src="../../assets/site.js"></script>
+  <script defer src="gallery.js"></script>
+  <script defer src="study.js"></script>
+<link rel="stylesheet" href="../../assets/project-nav.css">
+<script src="../../assets/project-nav.js" defer></script>
+</head>
+<body>
+<main class="case-study">
+  <nav class="home-link" aria-label="Page navigation">
+    <a href="../../#matchbox">← Fengxian Su</a>
+    <a href="../../files/Fengxian_Su_CV.pdf">CV ↗</a>
+  </nav>
+
+  <header id="expe" class="opening">
+    <div class="opening-title">
+      <p class="eyebrow">Stanford ME310 · Team Wearables</p>
+      <h1>MatchBox</h1>
+      <p class="meta"><span>Feb – Jun 2026</span><span>Advisor · Prof. Mark Cutkosky</span></p>
+      <p class="lede">How do you introduce two strangers without putting either one on the spot?</p>
+      <nav class="project-links" aria-label="Project highlights">
+        <a href="#badge-trial">Try it with two wristbands ↓</a>
+        <a href="#study">See the study ↓</a>
+      </nav>
+    </div>
+    <div class="opening-copy">
+      <p>At <strong>Stanford EXPE</strong>, two visitors’ <a href="#badge-lights" data-detail>badges</a> flashed the same color when a language model found a shared interest in their profiles. Each <a href="#wrist-control" data-detail>wristband</a> showed the other person’s name and one topic.</p>
+      <p>I interviewed three conference attendees and two organizers, helped test the wearables and showed visitors how to pair them at our booth.</p>
+    </div>
+    <div class="gallery" role="group" aria-label="Our final week at Stanford" data-collection="MatchBox · Stanford EXPE">
+      <figure class="feature">
+        <a href="team-wearables.jpg" data-zoom-photo aria-label="Enlarge gallery photo"><img width="1440" height="1080" src="team-wearables.jpg" fetchpriority="high" alt="Team Wearables in orange MatchBox shirts beside our display at Stanford"></a>
+        <figcaption><span class="caption" aria-live="polite" aria-atomic="true">Our team at Stanford EXPE, June 4, 2026.</span>
+          <span class="gallery-controls" hidden>
+            <button type="button" data-by="-1" aria-label="Previous photo">←</button>
+            <span class="count">1 / 8</span>
+            <button type="button" data-by="1" aria-label="Next photo">→</button>
+          </span>
+        </figcaption>
+      </figure>
+      <div class="thumbs">
+        <a href="team-wearables.jpg" data-caption="Our team at Stanford EXPE, June 4, 2026." aria-label="Our team at Stanford EXPE, June 4, 2026."><img loading="lazy" width="112" height="84" src="team-wearables.jpg" alt="Team Wearables in orange MatchBox shirts beside our display at Stanford"></a>
+        <a href="booth-pairing.jpg" data-caption="A visitor tries the wristband at our EXPE booth in Stanford’s Building 550." aria-label="A visitor tries the wristband at our EXPE booth in Stanford’s Building 550."><img loading="lazy" width="112" height="84" src="booth-pairing.jpg" alt="A visitor and a teammate show their wristbands at the MatchBox booth"></a>
+        <a href="at-expe.jpg" data-caption="Demonstrating the badges to EXPE visitors." aria-label="Demonstrating the badges to EXPE visitors."><img loading="lazy" width="112" height="84" src="at-expe.jpg" alt="A teammate explains MatchBox to two visitors as one holds up her badge beside the four-step guide"></a>
+        <a href="stanford-stage.jpg" data-caption="Our team opened the June 4 presentations in Stanford’s Bishop Auditorium." aria-label="Our team opened the June 4 presentations in Stanford’s Bishop Auditorium."><img loading="lazy" width="112" height="84" src="stanford-stage.jpg" alt="Team Wearables introducing the project on stage"></a>
+        <a href="before-stage.jpg" data-caption="Waiting for our turn to present." aria-label="Waiting for our turn to present."><img loading="lazy" width="112" height="84" src="before-stage.jpg" alt="The team sitting together in the auditorium in orange shirts"></a>
+        <a href="testing.jpg" data-caption="Trying the wristbands in a mock conference on June 1." aria-label="Trying the wristbands in a mock conference on June 1."><img loading="lazy" width="112" height="84" src="testing.jpg" alt="Participants looking at their devices during a group test"></a>
+        <a href="conversation.jpg" data-caption="After the match, the conversation takes over." aria-label="After the match, the conversation takes over."><img loading="lazy" width="112" height="84" src="conversation.jpg" alt="People talking while wearing the black MatchBox badges"></a>
+        <a href="stanford-quad.jpg" data-caption="With our classmates in Stanford’s Main Quad." aria-label="With our classmates in Stanford’s Main Quad."><img loading="lazy" width="112" height="84" src="stanford-quad.jpg" alt="ME310 students gathered under the arches of Stanford’s Main Quad"></a>
+      </div>
+    </div>
+  </header>
+
+  <section id="demo" aria-labelledby="try-title">
+    <h2 id="try-title">Who gets to see your email?</h2>
+    <div class="film-row">
+      <figure class="film">
+        <video muted playsinline controls preload="metadata" src="campus-match.mp4" poster="campus-match.jpg" width="1280" height="720" aria-label="Our 16-second MatchBox film at Stanford" aria-describedby="movie-description"></video>
+        <figcaption id="movie-description">A match on the Stanford campus · Team film, 16 s</figcaption>
+      </figure>
+      <div>
+        <p>In our campus film, two students walk past each other. They see “Mechatronics” on <a href="#device-3">both wristbands</a> and turn back to talk.</p>
+        <p>One organizer I interviewed in April worried about repeated requests from strangers. She wanted both people to opt in. The blue button on each wristband gives them that choice.</p>
+      </div>
+    </div>
+    <p class="instruction" id="badge-trial">If Alice’s wristband says “CHAT,” can she see Bob’s email yet?<span>Start with Alice’s button. Then try Bob’s, or choose “No reply” to skip the wait.</span></p>
+    <noscript>
+      <details class="answer">
+        <summary>See what each person can share ↓</summary>
+        <p>Only if Bob accepts too. Pressing the blue button tells the system Alice wants to talk. Until Bob agrees, each sees a shared interest and a name. Neither sees an email address.</p>
+        <p><a href="#device-3">Compare the wristbands</a> or <a href="#device-4">see the exchange in person</a>.</p>
+      </details>
+    </noscript>
+    <iframe id="matchbox-demo" src="demo/?topic=chess" title="Try Alice’s and Bob’s wristbands" aria-describedby="badge-trial" width="856" height="362" loading="lazy"></iframe>
+    <p class="note demo-credit"><span>Fictional profiles · Team Wearables’ original e-ink screens for Alice’s chess match</span><a href="demo/?topic=chess" data-demo-window="matchbox" target="_blank" rel="noopener">Open the demo ↗</a></p>
+    <details class="more-panel timeout">
+      <summary>What happens if someone walks away?</summary>
+      <p>If neither person accepts within 60 seconds, the badges resume searching and wait five minutes before suggesting this pair again. If one accepts and the other stays silent for 30 seconds, the wait is one minute. The app shares contact details only when both people accept.</p>
+    </details>
+  </section>
+
+  <section id="prototype" aria-labelledby="hardware-title">
+    <h2 id="hardware-title">Why put a button on your wrist?</h2>
+    <p>When I turn my badge around to read it, you lose sight of my name. We kept the lights on the badge where you can see them and moved the controls to my wrist.</p>
+    <div class="switcher" role="group" aria-label="Explore the MatchBox prototype" hidden>
+      <button type="button" aria-pressed="true" aria-controls="device-0">My badge</button>
+      <button type="button" aria-pressed="false" aria-controls="device-1">Winter</button>
+      <button type="button" aria-pressed="false" aria-controls="device-2">Profile</button>
+      <button type="button" aria-pressed="false" aria-controls="device-3">Match</button>
+      <button type="button" aria-pressed="false" aria-controls="device-4">Exchange</button>
+    </div>
+    <div class="devices" aria-live="polite" data-collection="MatchBox · The prototypes">
+      <div class="device" id="device-0">
+        <figure><a href="my-badge.jpg" data-zoom-photo class="device-stage personal" aria-label="Enlarge the full photo of my badge and wristband"><img alt="My e-ink badge has four green lights. The wristband beside it shows SEARCH next to a blue button." src="my-badge.jpg" width="930" height="1240" loading="lazy"></a>
+          <figcaption>My badge and wristband at Stanford EXPE, both in search mode.</figcaption>
+        </figure>
+        <div>
+          <h3>Pairing my devices at EXPE</h3>
+          <fieldset class="inspect" aria-label="Inspect the devices in my EXPE photo" hidden>
+            <label><input type="radio" name="part" value="pair" checked><span>Both</span></label>
+            <label><input type="radio" name="part" value="badge"><span>Badge</span></label>
+            <label><input type="radio" name="part" value="wrist"><span>Wristband</span></label>
+          </fieldset>
+          <div class="part-notes">
+            <p data-part="pair">I showed visitors how to hold the devices together and check that the four-digit codes matched. A press of the blue button paired them. “SEARCH” meant they were ready.</p>
+            <p id="badge-lights" data-part="badge">The four lights above my name helped people spot me in a crowd. Here they’re green while the badge searches. When a match appeared, both badges flashed the same color.</p>
+            <p id="wrist-control" data-part="wrist">I could read a name and a shared interest on my wrist without turning my badge around. The blue button let me accept privately. The app shared contact details only after both of us accepted.</p>
+          </div>
+        </div>
+      </div>
+      <div class="device" id="device-1">
+        <figure><a href="biking.webp" data-zoom-photo class="device-stage"><img alt="Two uncased e-ink badges both displaying Biking" src="biking.webp" loading="lazy"></a>
+          <figcaption>The winter prototype, with no enclosure yet.</figcaption>
+        </figure>
+        <div><h3>Would “Biking” match “Cycling”?</h3><p>Our winter prototype compared two lists over a direct wireless link. Both boards lit up for “Biking” because the words matched exactly. “Cycling” would have slipped through.</p></div>
+      </div>
+      <div class="device" id="device-2">
+        <figure><a href="survey.webp" data-zoom-photo class="device-stage"><img alt="Five screens from the MatchBox interest survey" src="survey.webp" loading="lazy"></a>
+          <figcaption>The five prompts in our web app.</figcaption>
+        </figure>
+        <div><h3>A profile in your own words</h3><p>By spring, nearby badges sent their IDs to a server. A language model compared the two profiles and suggested a topic. Each wearer could see the suggestion while the original survey answers stayed private.</p></div>
+      </div>
+      <div class="device" id="device-3">
+        <figure><a href="matched-bands.webp" data-zoom-photo class="device-stage"><img alt="Two wristband screens displaying the same suggested topic, Mechatronics" src="matched-bands.webp" loading="lazy"></a>
+          <figcaption>Both screens read “Mechatronics” and “Press to chat.”</figcaption>
+        </figure>
+        <div><h3>One topic, two different names</h3><p>The second line on each wristband shows the other person’s name. You can <a href="#badge-trial">try the blue button</a> to accept a match, then press again to leave the chat.</p></div>
+      </div>
+      <div class="device" id="device-4">
+        <figure><a href="manual-pairing.webp" data-zoom-photo class="device-stage"><img alt="Two people holding their wrists together so their devices can pair" src="manual-pairing.webp" loading="lazy"></a>
+          <figcaption>Two wristbands held together. Both screens say “PAIRING.”</figcaption>
+        </figure>
+        <div><h3>What if we’ve already met?</h3><p>If two people struck up a conversation on their own, they could hold their bands together for a few seconds. This gesture let them save each other’s contact details without waiting for an automated suggestion.</p></div>
+      </div>
+    </div>
+    <details id="teardown" class="more-panel">
+      <summary>See the parts inside</summary>
+      <div class="hardware" data-collection="MatchBox · Inside the wearables">
+        <figure>
+          <a href="badge-assembly.webp" data-zoom-photo><img src="badge-assembly.webp" width="688" height="820" alt="A lanyard, battery, MagTag board and two black enclosure pieces" loading="lazy"></a>
+          <figcaption>A MagTag board drives the e-ink display and stores 81 icons. The server sends the name of the icon to show.</figcaption>
+        </figure>
+        <figure>
+          <a href="wristband-assembly.webp" data-zoom-photo><img src="wristband-assembly.webp" width="700" height="737" alt="The wristband housing, small display, controller and strap" loading="lazy"></a>
+          <figcaption>A StickS3 controller sends button presses directly to the badge over ESP-NOW.</figcaption>
+        </figure>
+        <figure class="bench">
+          <a href="bench.jpg" data-zoom-photo><img src="bench.jpg" width="1000" height="1334" loading="lazy" alt="A teammate checking a badge at a Stanford workbench"></a>
+          <figcaption>Fitting the enclosure at Stanford before EXPE.</figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+
+  <section id="study" aria-labelledby="study-title">
+    <h2 id="study-title">When five questions became a checklist</h2>
+    <div class="study-row" data-collection="MatchBox · Conversation study">
+      <div>
+        <p>We ran three five-minute rounds in the Stanford workshop. In each round, two pairs of strangers saw five questions about shared interests on a laptop. Two other pairs saw a blank screen. Everyone tried both versions.</p>
+        <p id="study-default">Participants rated how easy it was to find common ground. The average was <strong>4.6 with prompts</strong> and <strong>4.0 without</strong>.</p>
+        <div class="measure" id="study-measure" hidden>
+          <label for="study-item">Mean rating after each conversation</label>
+          <select id="study-item"></select>
+          <output for="study-item" aria-live="polite" aria-atomic="true">
+            <span><b data-mean="prompted"></b> Five questions</span>
+            <span><b data-mean="blank"></b> Blank screen</span>
+          </output>
+        </div>
+      </div>
+      <figure>
+        <a href="prompt-study.webp" data-zoom-photo><img src="prompt-study.webp" width="1280" height="960" loading="lazy" alt="Pairs of students talking across tables in the Stanford workshop. On the right, two participants look at a shared laptop."></a>
+        <figcaption>On the right, both participants turn toward the laptop between them.</figcaption>
+      </figure>
+    </div>
+    <p class="finding">Pairs who saw the prompts talked about mountain biking and woodworking. We also watched them turn back to the laptop for the next question. We put <strong>one topic</strong> on the wristband and left the opening line to the wearers.</p>
+    <p class="note">We did not test the one-topic design against the five-question version. These ratings describe the laptop study alone.</p>
+    <details id="ratings" class="more-panel scores">
+      <summary>See all six ratings together</summary>
+      <table>
+        <caption>Mean self-ratings · ME310 spring report, p. 38, Table 5.1</caption>
+        <thead><tr><th scope="col">Survey item</th><th scope="col">With prompts</th><th scope="col">Without prompts</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Finding common ground</th><td>4.6</td><td>4.0</td></tr>
+          <tr><th scope="row">Staying on topic</th><td>4.2</td><td>3.2</td></tr>
+          <tr><th scope="row">Enjoying shared interests</th><td>4.5</td><td>3.8</td></tr>
+          <tr><th scope="row">Conversation quality</th><td>4.2</td><td>3.8</td></tr>
+          <tr><th scope="row">Willingness to speak again</th><td>4.0</td><td>3.5</td></tr>
+          <tr><th scope="row">Feeling similar to a partner</th><td>3.8</td><td>3.0</td></tr>
+        </tbody>
+      </table>
+    </details>
+    <div class="field-story">
+      <figure data-collection="MatchBox · Bishop Auditorium">
+        <a href="stanford-stage.jpg" data-zoom-photo><img src="stanford-stage.jpg" width="1440" height="1080" loading="lazy" alt="Team Wearables on stage beside the opening slide of the ME310 presentation"></a>
+        <figcaption>Our team opened the EXPE presentations in Stanford’s Bishop Auditorium on June 4.</figcaption>
+      </figure>
+      <div class="followup" id="field-test" data-collection="Stanford · From testing to EXPE">
+        <h3>Taking the badges into a crowd</h3>
+        <p>We held a <a data-view href="testing.jpg" aria-label="June 1 mock conference photo" data-caption="June 1 · A participant tries the wristband and badge together at Stanford.">June 1 mock conference<span hidden><img loading="lazy" src="testing.jpg" width="946" height="724" alt="A participant holds a badge while someone helps him with the wristband"></span></a>. Three days later, we helped visitors register and pair their devices at <a data-view href="at-expe.jpg" aria-label="Our Stanford EXPE booth photo" data-caption="June 4 · A teammate explains MatchBox beside the four-step guide at our EXPE booth.">our Stanford EXPE booth<span hidden><img loading="lazy" src="at-expe.jpg" width="1438" height="1078" alt="A teammate in orange explains the badges to two visitors beside a four-step guide"></span></a>.</p>
+        <p>At Stanford, roughly 20–30 people tried the wearables at once. When the system lagged, people looked down at their devices mid-conversation.</p>
+        <p>Two problems remain for a full conference. The wristband lasted less than an hour in active use, and matching lights only work if you can see across the crowd.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="scimeet">
+    <h2 id="scimeet">What if you never reach the same room?</h2>
+    <p>A professor I interviewed had little trouble starting a conversation after a talk. A PhD student wanted to know when and where a particular researcher would speak. If the Q&amp;A ended early, he could miss his chance to meet the speaker.</p>
+    <p>That took me back to my first fire science conference in Fuzhou. Faced with hundreds of talks, I was already guessing which room to walk into. After ME310, I recruited three teammates outside the course and founded <a href="../scimeet/">SciMeet</a> to help researchers find talks and people before they arrived.</p>
+  </section>
+  <section id="reports" aria-labelledby="reports-title">
+    <h2 id="reports-title">Team Wearables and the design reports</h2>
+    <div class="report-evidence" data-collection="MatchBox · Stanford EXPE">
+    <div>
+    <p>Ten of us from four universities in China joined four Stanford students, who built most of the final hardware and software. My work focused on interviews and testing. Earlier in ME310, I led a five-person group building MindPen, a smart pen for high school students.</p>
+    <p>I coauthored both editions of <cite>Matchbox: Wearable Technology to Spark Conversation</cite> with Team Wearables.</p>
+    <ol class="reports">
+      <li><strong>Winter 2026</strong><div><p><a href="#device-1">Two badges compare stored interests</a> · Fig. 4.4, p. 41</p></div></li>
+      <li><strong>Spring 2026</strong><div><p><a href="#ratings">Conversation study</a> · Table 5.1, p. 38<br><a href="#teardown">Inside the badge and wristband</a> · §7.3</p></div></li>
+    </ol>
+    <p class="note"><a href="mailto:fengxian@berkeley.edu?subject=MatchBox%20at%20Stanford%20ME310">Ask me about the reports ↗</a></p>
+    </div>
+    <figure id="poster">
+      <a href="expe-poster.jpg" data-zoom-photo><img alt="The MatchBox display at EXPE shows a pair of badges with a shared additive manufacturing icon and the companion app." src="expe-poster.jpg" width="1279" height="1706" loading="lazy"></a>
+      <figcaption>Team Wearables’ poster at Stanford EXPE, June 4, 2026.</figcaption>
+    </figure>
+    </div>
+  </section>
+  <footer class="article-nav">
+    <a href="../../#matchbox">← Back to homepage</a>
+    <a href="../../activities/cycling/">Cycling at USTC →</a>
+  </footer>
+</main>
+<dialog class="viewer" aria-labelledby="viewer-title" aria-describedby="viewer-caption">
+  <div class="viewer-bar">
+    <h2 id="viewer-title"></h2>
+    <form method="dialog"><button type="submit" autofocus aria-label="Close photo viewer">×</button></form>
+  </div>
+  <div class="viewer-media"></div>
+  <div class="viewer-tools">
+    <button type="button" class="viewer-prev" aria-label="Previous photo" aria-keyshortcuts="ArrowLeft">←</button>
+    <span class="viewer-count"></span>
+    <button type="button" class="viewer-next" aria-label="Next photo" aria-keyshortcuts="ArrowRight">→</button>
+    <button type="button" class="viewer-motion" hidden>Play</button>
+    <button type="button" class="viewer-zoom" aria-label="Zoom in" aria-keyshortcuts="Plus -">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
+    </button>
+    <a class="original" target="_blank" rel="noopener" aria-label="Open full image in a new tab">Full size ↗</a>
+  </div>
+  <p id="viewer-caption" class="viewer-caption" aria-live="polite" aria-atomic="true"><span class="viewer-note"></span></p>
+</dialog>
+</body>
+</html>

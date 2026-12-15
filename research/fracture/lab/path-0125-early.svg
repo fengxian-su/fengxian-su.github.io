@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="240" viewBox="0 0 544 240">
+<rect width="100%" height="100%" fill="#f6f8fa"/>
+<path d="M0 120H544" stroke="#a2aeba" stroke-width="1.5" stroke-dasharray="6 6"/>
+<path d="M56.5 125.7h97M-0.5 124.7h156M-0.5 123.7h157M-0.5 122.7h157M-0.5 121.7h157M-0.5 120.7h158M-0.5 119.7h157M-0.5 118.7h157M-0.5 117.7h157M-0.5 116.7h156M-0.5 115.7h155M-0.5 114.7h62M62.5 114.7h3M67.5 114.7h84" stroke="#f1c1a7" stroke-width="1.0" fill="none"/>
+<path d="M-0.5 120.7h154M-0.5 119.7h153" stroke="#a64018" stroke-width="1.0" fill="none"/>
+
+<path d="M22 206v12m0 -6h80m0 -6v12" fill="none" stroke="#374b5e" stroke-width="2.5"/>
+<text x="112" y="219" font-family="Arial,sans-serif" font-size="20" fill="#374b5e">10 ξ</text>
+</svg>

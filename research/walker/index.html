@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fengxian Su’s four-legged robot walks downhill without motors. Compare three prototypes and see how the shape of the feet affects the gait on a ramp.">
+  <title>Walking downhill without motors · Fengxian Su</title>
+  <link rel="icon" href="../../assets/fs.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="walker.css">
+<link rel="stylesheet" href="../../assets/project-nav.css">
+<script src="../../assets/project-nav.js" defer></script>
+</head>
+<body>
+<main class="case-study walker">
+  <nav class="home-link" aria-label="Page navigation">
+    <a href="../../#walker">← Fengxian Su</a>
+    <a href="../../files/Fengxian_Su_CV.pdf">CV ↗</a>
+  </nav>
+
+  <header class="walker-heading">
+    <p class="meta"><span>Fengxian Su · Passive dynamics</span><span>Sep 2023 – Sep 2024</span><a href="#patent">Granted patent ↘</a></p>
+    <h1>Walking downhill without motors</h1>
+  </header>
+
+  <figure id="prototypes" class="comparison">
+    <div class="trial-player" id="ramp-view">
+      <video id="trial" src="../../videos/walker_ramp.mp4" poster="../../images/walker_ramp.jpg" playsinline muted loop controls preload="metadata" width="960" height="720" aria-label="The final prototype walking down the ramp at real speed"></video>
+    </div>
+    <div class="trial-story">
+      <p class="trial-question">How can a robot with four rigid legs lift its feet?</p>
+      <p>My first walker stayed put. The second rocked from side to side, lifting one pair of feet at a time. After a few steps, the rocking died out.</p>
+      <p>I gave each foot two curved surfaces at different heights. With these soles, the robot kept walking under gravity alone, even on a <a href="#experiment">7.3° ramp</a>.</p>
+    </div>
+    <div class="choices" role="group" aria-label="Compare the three prototype tests" hidden>
+      <button type="button" aria-pressed="false" aria-controls="trial" data-src="first-trial.mp4" data-poster="first-trial.webp" data-description="The first prototype stays on the ramp after release">
+        <img src="first-build.webp" width="800" height="646" alt="">
+        <span><small>First build</small>No steps</span>
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="trial" data-src="second-trial.mp4" data-poster="second-trial.webp" data-description="The second prototype rocks and takes a few steps">
+        <img src="second-build.webp" width="800" height="674" alt="">
+        <span><small>Second build</small>A few steps</span>
+      </button>
+      <button type="button" aria-pressed="true" aria-controls="trial" data-src="../../videos/walker_ramp.mp4" data-poster="../../images/walker_ramp.jpg" data-description="The final prototype walking down the ramp at real speed">
+        <img src="third-build.webp" width="600" height="800" alt="">
+        <span><small>Final build</small>Steady gait</span>
+      </button>
+    </div>
+    <figcaption aria-live="polite" aria-atomic="true">
+      <span hidden><b>First build.</b> The legs could swing at the hips, but all four feet stayed in contact with the ramp.</span>
+      <span hidden><b>Second build.</b> Watch the red frame. Each landing takes energy out of the sideways rocking until the feet can no longer lift.</span>
+      <span><b>Final build · Real speed.</b> As the blue frame tips to one side, both feet on the other side clear the ramp and swing forward.</span>
+    </figcaption>
+  </figure>
+
+  <nav class="in-page" aria-label="Jump to a part of this study">
+    <a href="#mechanism">3D assembly</a>
+    <a href="#gait">Slow motion</a>
+    <a href="#tracker">Motion data</a>
+    <a href="#experiment">Model vs. tests</a>
+  </nav>
+
+  <section id="mechanism">
+    <h2>How a forward roll keeps the body rocking</h2>
+    <div class="foot-study">
+      <div class="foot-copy">
+        <figure class="printed-foot">
+          <a href="sole.webp"><img src="sole.webp" width="723" height="800" loading="lazy" alt="A detached 3D-printed foot lying on its side. A step separates the two curved strips along the sole."></a>
+          <figcaption>The printed foot, seen from below.</figcaption>
+        </figure>
+        <p><b>From the end,</b> the sole has a step. The inner edge lands first. As the body leans onto that side, the outer edge also meets the ramp and the opposite feet lift.</p>
+        <p><b>From the side,</b> each edge is an arc. As the supporting feet roll forward, the hip rises relative to the ramp even as the robot moves downhill. In my model, that lift helps the body rock back after each landing.</p>
+      </div>
+    <figure id="model-stage" class="lab-demo">
+      <img class="cad-still" src="patent-geometry.webp" width="1033" height="564" loading="lazy" alt="The assembled walker and one leg with a stepped sole, from patent figures 1 and 4.">
+      <div class="view-options" role="group" aria-label="Assembly viewing angle">
+        <button type="button" data-yaw="-32" data-pitch="19" aria-pressed="true">3D</button>
+        <button type="button" data-yaw="0" data-pitch="0" aria-pressed="false">Side</button>
+        <button type="button" data-yaw="90" data-pitch="0" aria-pressed="false">End</button>
+        <button type="button" data-yaw="0" data-pitch="-90" aria-pressed="false">Soles</button>
+        <button type="button" id="restore-view">Reset</button>
+      </div>
+      <canvas id="cad" width="1200" height="600" tabindex="0" role="img" aria-label="3D view of the four-legged walker" aria-describedby="model-caption" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">The assembly appears in the patent drawings below.</canvas>
+      <div class="lab-control">
+        <label for="separation">Assembled</label>
+        <input id="separation" type="range" value="0" min="0" max="100" aria-label="Part separation" aria-valuetext="Assembled">
+        <span>Exploded</span>
+      </div>
+      <figcaption id="model-caption">Drag or use the arrow keys to rotate. Choose <b>Soles</b> to look underneath. The <b class="gold">gold rods</b> link the legs on each side. The holes set the height of the <b class="blue">blue frame</b>. Internal bearings are omitted. <a id="inspect-cad" href="#assembly-view">See the rods come out in the CAD animation →</a></figcaption>
+    </figure>
+    </div>
+    <details id="rolling">
+      <summary>Why does the hip rise as the foot rolls?</summary>
+      <div class="geometry">
+        <figure class="sole-diagram">
+          <img src="hip-rise.jpg" width="493" height="497" alt="Two positions of the supporting leg. The blue hip pivot sits below the red center of curvature and rises as the leg turns." loading="lazy">
+          <figcaption>Blue marks the hip. Red marks the center of curvature.</figcaption>
+        </figure>
+        <div>
+          <p>Let <i>r</i> be the radius of the sole’s arc and <i>h</i> the hip height measured perpendicular to the ramp with the leg upright. When the foot rolls through an angle <i>θ</i> without slipping, the change in hip height is</p>
+          <p class="equation">Δ<i>h</i> = (<i>r</i> − <i>h</i>)(1 − cos <i>θ</i>).</p>
+          <p>I gave both arcs the same radius, with <i>r</i> greater than <i>h</i>. If the two were equal, the hip would stay at a fixed distance from the ramp.</p>
+          <p>With a 105&nbsp;mm sole radius, raising the axle from 80 to 100&nbsp;mm reduces <i>r</i> − <i>h</i> from 25 to 5&nbsp;mm. For the same roll angle, the hip would rise only <b>one-fifth</b> as far. <a href="#height-plot">Compare the height tests →</a></p>
+        </div>
+      </div>
+    </details>
+    <details id="drawings">
+      <summary>Original CAD animation and patent drawings</summary>
+      <div class="assembly-docs">
+        <figure id="assembly-view">
+          <video id="parts" controls playsinline muted preload="none" width="1000" height="652" poster="../../images/walker-parts.jpg" src="../../videos/walker-parts.mp4" aria-label="Exploded CAD view of the walker" aria-describedby="cad-note"></video>
+          <div class="lab-control" id="parts-controls" role="group" aria-label="CAD animation" hidden>
+            <button type="button" id="play-parts" aria-controls="parts" aria-keyshortcuts="K" title="Play or pause (K)">Play</button>
+            <input id="explode" type="range" value="1" min="1" max="240" aria-label="CAD animation frame" aria-controls="parts">
+            <button type="button" id="assemble" aria-controls="parts">Reassemble</button>
+          </div>
+          <div id="cad-cues" role="group" aria-label="Pause the CAD animation at a specific view" hidden>
+            <button type="button" data-sample="8" data-poster="cad-8.webp" aria-pressed="false" aria-controls="parts" data-note="Each top bar links two legs on the same side. The holes below let me adjust the height of the frame.">Overview</button>
+            <button type="button" data-sample="118" data-poster="cad-118.webp" aria-pressed="false" aria-controls="parts" data-note="Look at the step in each sole. The inner edge sits lower and touches the ramp first.">End view</button>
+            <button type="button" data-sample="168" data-poster="cad-168.webp" aria-pressed="false" aria-controls="parts" data-note="The two rods slide outward. Each carries two pins that fit into the front and rear legs on one side.">Rods out</button>
+            <button type="button" data-sample="221" data-poster="cad-221.webp" aria-pressed="false" aria-controls="parts" data-note="The legs separate from the rectangular frame, exposing the two axles that the legs swing around.">Legs apart</button>
+          </div>
+          <figcaption id="cad-note" aria-live="polite" aria-atomic="true">Watch the rods slide out first, then the legs move away from the frame.</figcaption>
+        </figure>
+        <figure>
+          <a href="patent-geometry.webp"><img src="patent-geometry.webp" width="1033" height="564" loading="lazy" alt="Patent drawings of the full assembly and one leg with a stepped sole"></a>
+          <figcaption>Open patent figures 1 and 4 to locate the rods, axle holes and two levels of the sole.</figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+
+  <section id="gait">
+    <h2>Two steps, one rocking cycle</h2>
+    <p>A rod links the front and rear legs on each side. Follow one pair through a step. The legs swing together, land together and support the body as the other pair swings past.</p>
+    <div class="case-pair">
+      <figure class="case-figure" id="rear-view">
+        <video controls playsinline muted loop preload="none" width="960" height="720" poster="../../images/walker_rear.jpg" aria-label="Rear view of the walker transferring its weight from one pair of legs to the other"><source src="../../videos/walker_rear.mp4" type="video/mp4"></video>
+        <figcaption><b>Rear view · 0.075×</b> &nbsp;Look for daylight under the feet as the frame tips away from them.</figcaption>
+      </figure>
+      <figure class="case-figure" id="side-view">
+        <video controls playsinline muted loop preload="none" width="960" height="720" poster="../../images/walker_side.jpg" aria-label="Side view of the loaded feet rolling as the free legs swing forward"><source src="../../videos/walker_side.mp4" type="video/mp4"></video>
+        <figcaption><b>Side view · 0.075×</b> &nbsp;Follow the foot on the ramp as it rolls and the other foot swings past.</figcaption>
+      </figure>
+    </div>
+    <p class="pose-intro">I drew the five positions below to describe one full cycle. Select a sketch or swipe to compare it with a frame from a single front-view recording. Left and right are as seen on screen.</p>
+    <figure id="transfer">
+      <img class="pose-strip" src="weight-transfer.jpg" width="1048" height="401" loading="lazy" alt="Five drawings from my report, seen end-on. The walker tips left, comes level, tips right, comes level and tips left again.">
+      <div id="support-frames">
+        <img src="support-frames.webp" width="920" height="248" loading="lazy" alt="Frames from one continuous trial. The blue crossbar tilts left, levels out, tilts right, levels out and tilts left again.">
+      </div>
+      <div id="poses" role="group" aria-label="Compare each sketch with the recorded motion" hidden>
+        <button type="button" aria-label="1. Left pair supporting" aria-controls="support-frames pose-note" aria-pressed="true"></button>
+        <button type="button" aria-label="2. Right pair lands" aria-controls="support-frames pose-note" aria-pressed="false"></button>
+        <button type="button" aria-label="3. Right pair supporting" aria-controls="support-frames pose-note" aria-pressed="false"></button>
+        <button type="button" aria-label="4. Left pair lands" aria-controls="support-frames pose-note" aria-pressed="false"></button>
+        <button type="button" aria-label="5. Left pair supporting again" aria-controls="support-frames pose-note" aria-pressed="false"></button>
+      </div>
+      <figcaption id="pose-note" aria-live="polite" aria-atomic="true">Follow the blue crossbar through one cycle. The frame tips toward the supporting pair, lifting the opposite feet clear of the ramp.</figcaption>
+    </figure>
+  </section>
+
+  <section id="tracker">
+    <h2>How regular is the motion?</h2>
+    <div class="track-study">
+    <div class="track-copy">
+      <p>In one run, I used Tracker to follow a single point on the walker at 30 frames per second. It traveled <b>63.7&nbsp;cm in 7.73&nbsp;s</b>, an average of 8.2&nbsp;cm/s.</p>
+      <p>Of 18 complete cycles, 17 lasted 12 frame intervals (0.40&nbsp;s) and one lasted 11. I counted from one low point in the recorded <i>y</i> coordinate to the next.</p>
+      <p>During <a href="#cycle">the last complete cycle</a>, the marker briefly moved backward even as the walker continued downhill.</p>
+      <p class="measurement-note">The marker follows one point on the robot. Its path alone cannot tell us exactly when a foot lands.</p>
+    </div>
+    <div id="cycle">
+    <figure class="lab-demo" id="motion-data" hidden>
+      <div class="trace-options">
+        <div role="group" aria-label="Trace view">
+          <button type="button" id="run-view" aria-pressed="true">Full run</button>
+          <button type="button" id="cycle-view" aria-pressed="false">One cycle</button>
+        </div>
+        <div id="cycle-nav" role="group" aria-label="Select a cycle" hidden>
+          <button type="button" id="cycle-back" aria-label="Previous cycle">←</button>
+          <span id="cycle-count" aria-live="polite"></span>
+          <button type="button" id="cycle-next" aria-label="Next cycle">→</button>
+        </div>
+      </div>
+      <div class="readout" aria-hidden="true">
+        <span>Elapsed time<b id="time"></b></span>
+        <span>Travel<b id="distance"></b></span>
+        <span>Velocity<b id="velocity"></b></span>
+      </div>
+      <svg id="profile" role="img" aria-label="Distance rises almost linearly with small steps, while the tracked point's speed oscillates around an average of 8.2 centimeters per second."></svg>
+      <div class="lab-control">
+        <button type="button" id="replay">Play trace</button>
+        <input id="sample" type="range" min="0" max="232" value="107" aria-label="Explore the recorded movement frame by frame">
+        <output id="frame" for="sample" aria-live="off"></output>
+      </div>
+      <figcaption id="trace-note">The blue line shows travel along the ramp. The dashed line marks the average velocity. Tap a point or use the slider’s arrow keys to inspect all 233 samples.</figcaption>
+    </figure>
+    <noscript><p>The point moved back 5.35 mm over three frames. Across the full 0.40 s cycle, it advanced 3.04 cm.</p></noscript>
+    </div>
+    </div>
+    <details id="markers">
+      <summary>See the tracking marks on the robot</summary>
+      <figure class="marker-example">
+        <video src="markers.mp4" width="896" height="504" preload="none" poster="markers.jpg" data-start-paused muted playsinline controls aria-label="Tracking the frame and two feet of the walker as it descends a ramp"></video>
+        <figcaption>In this separate trial, the red marks follow the blue frame. The green and blue marks follow the feet. When one foot is still, the other swings forward.</figcaption>
+      </figure>
+    </details>
+  </section>
+
+  <section id="experiment">
+    <h2>How steep must the ramp be?</h2>
+    <div class="ramp-study">
+    <div class="ramp-copy">
+      <p>Gravity supplies the energy lost at each landing. If the slope is too shallow, the supporting feet stop rolling before the robot can finish a step.</p>
+      <p>Assuming the feet roll without slipping, my model predicted a minimum slope of <b>8°</b>. The shallowest slope that sustained walking in our tests was <b>7.3°</b>.</p>
+    </div>
+    <figure class="timing">
+      <div class="camera-pair">
+        <div class="timing-track">
+          <img src="timing-overhead.jpg" width="906" height="426" loading="lazy" alt="Overhead view of the walker about to enter the marked stretch of the ramp.">
+          <span aria-hidden="true">40 cm</span>
+        </div>
+        <img src="timing-rear.jpg" width="222" height="422" loading="lazy" alt="Rear view showing the walker tilted to one side and the tracking marks on the frame and legs.">
+      </div>
+      <figcaption><b>Two cameras, five passes per setting.</b> We timed each 40&nbsp;cm crossing from above at 60 frames per second. The rear view let us check that the rocking had settled before the first line.</figcaption>
+    </figure>
+    </div>
+    <h3>How well did the model predict walking speed?</h3>
+    <p class="key"><span>Measured speed</span><span>No-slip model</span><span>Open a plot to inspect the individual results.</span></p>
+    <div class="case-pair plots">
+      <figure>
+        <a id="ramp-plot" href="gait-speed.webp"><img src="gait-speed.webp" width="1022" height="788" loading="lazy" alt="Walking speed in cm/s versus ramp angle in degrees. Measured speeds increase with slope and exceed the no-slip prediction."></a>
+        <figcaption><b>Changing the slope.</b> The walker was consistently faster than predicted. At about 20° we measured roughly 13&nbsp;cm/s, compared with 9&nbsp;cm/s in the model. Some sliding could explain the gap. Above 25°, slipping disrupted the gait.</figcaption>
+      </figure>
+      <figure>
+        <a id="height-plot" href="hip-height.webp"><img src="hip-height.webp" width="936" height="725" loading="lazy" alt="Speed in cm/s versus frame height in mm. Measured speed peaks at 80 mm and falls at 90 mm. The model stays near 10 cm/s at both heights."></a>
+        <figcaption><b>Changing the hip height.</b> We moved the axles to higher holes in the legs. Of the four settings plotted, 80&nbsp;mm gave the highest mean speed, 14.3&nbsp;cm/s. At 100&nbsp;mm the model still predicted forward motion, but the walker could no longer walk.</figcaption>
+      </figure>
+    </div>
+    <figure class="height-trials" id="height-trials">
+      <figcaption>
+        <b>How much did the five runs vary?</b>
+        At 80&nbsp;mm the mean was higher, but the two ranges overlapped. These trials used a 105&nbsp;mm sole radius.
+        <button type="button" id="passes-toggle" aria-controls="pass-table" aria-expanded="false" hidden>Show individual speeds</button>
+      </figcaption>
+      <table id="pass-table">
+        <caption>Walking speed in cm/s</caption>
+        <thead>
+          <tr><th scope="col">Hip height</th><th scope="col"><span class="pass-heading">Five passes</span><span class="trial-scale" aria-hidden="true"><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span></span></th><th scope="col">Mean</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">80&nbsp;mm</th><td><span class="speed-range" aria-hidden="true"></span><span class="pass-values">14.231, 15.213, 14.231, 13.471, 14.347</span></td><td>14.3</td></tr>
+          <tr><th scope="row">90&nbsp;mm</th><td><span class="speed-range" aria-hidden="true"></span><span class="pass-values">14.231, 13.575, 12.005, 14.706, 13.169</span></td><td>13.5</td></tr>
+          <tr><th scope="row">100&nbsp;mm</th><td colspan="2">No walking</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  </section>
+
+  <section id="patent">
+    <h2>Contributions and invention patent</h2>
+    <p>I designed the walker and developed its gait model. Lekai Guan and I refined and tested the 3D-printed prototypes at USTC’s University Physics Experiment Center. Jianxun Ren at Tsinghua University advised the project.</p>
+    <div class="patent-record">
+      <p><b>Fengxian Su</b> (first inventor), Huichun Ye and Lekai Guan.<br><i>A Four-Legged Passive Dynamic Walking Robot</i> (<span lang="zh-CN">一种四足被动行走机器人</span>).</p>
+      <p>Chinese invention patent ZL202510372088.8, granted to the University of Science and Technology of China on <time datetime="2025-11-28">28 November 2025</time>.<br><a href="https://patents.google.com/patent/CN120003613B/zh">Read the patent · CN120003613B ↗</a></p>
+    </div>
+    <p class="project-links"><a href="../../#award-raicom">RAICOM national first prize →</a><a href="../../#award-cupt">Physics tournament awards →</a></p>
+  </section>
+
+  <footer class="article-nav">
+    <a href="../../#walker">← Back to homepage</a>
+    <a href="../../design/flight/">Another linkage · A folding wing →</a>
+    <a href="../../design/scimeet/">SciMeet →</a>
+  </footer>
+</main>
+<dialog id="figure-lightbox" aria-labelledby="figure-name" aria-describedby="figure-reading">
+  <form method="dialog"><b id="figure-name"></b><button autofocus aria-label="Close figure">×</button></form>
+  <figure>
+    <div class="figure-paper">
+      <img alt="">
+      <svg id="figure-focus" aria-hidden="true" focusable="false">
+        <ellipse id="focus-a"></ellipse><ellipse id="focus-b"></ellipse>
+      </svg>
+    </div>
+    <figcaption>
+      <div id="figure-choices" role="group" aria-label="Inspect a detail"></div>
+      <div id="figure-reading" aria-live="polite" aria-atomic="true">
+        <strong id="figure-result"></strong>
+        <p id="figure-explanation"></p>
+      </div>
+      <p id="figure-key"></p>
+    </figcaption>
+  </figure>
+  <div class="lab-control">
+    <button type="button" id="next-plot"></button>
+    <a target="_blank" rel="noopener">Full size ↗</a>
+  </div>
+</dialog>
+<script src="mesh.js" defer></script>
+<script src="model.js" defer></script>
+<script src="trace.js"></script>
+<script src="movement.js"></script>
+<script src="assembly.js"></script>
+<script src="stills.js"></script>
+<script src="trials.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

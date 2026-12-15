@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A five-person engineering project at X-Institute in Shenzhen. Explore our bat-inspired wing linkage in three positions and inspect the weights of five drive components.">
+  <title>A wing that folds as it flaps · Fengxian Su</title>
+  <link rel="icon" href="../../assets/fs.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/photos.css">
+  <link rel="stylesheet" href="flight.css">
+  <script src="flight.js" defer></script>
+  <script src="geometry.js" defer></script>
+<link rel="stylesheet" href="../../assets/project-nav.css">
+<script src="../../assets/project-nav.js" defer></script>
+</head>
+<body>
+<main class="case-study flight">
+  <nav class="home-link" aria-label="Page navigation">
+    <a href="../../#walker">← Fengxian Su</a>
+    <a href="../../files/Fengxian_Su_CV.pdf">CV ↗</a>
+  </nav>
+  <header>
+    <h1>A wing that folds as it flaps</h1>
+    <p class="meta">X-Challenge · X-Institute, Shenzhen · July 22 – August 3, 2024</p>
+    <p class="bio">A bat can fold its wings in midstroke. Could we make a wing flap and fold with a single motor?</p>
+    <p>My four teammates and I designed a pair of wings in CAD and built one side on the bench. A single motor drives both the up-and-down stroke and the fold at the outer joint.</p>
+  </header>
+
+  <div class="pairs" id="linkage">
+    <figure>
+      <a href="../../honors/work/bat-cad.webp" aria-label="Open the wing assembly at full resolution"><img width="819" height="456" src="../../honors/work/bat-cad.webp" alt="CAD model with two hinged wings connected to a central gear train"></a>
+      <figcaption>In our CAD model, the gears in the middle drive both wings. Keeping the flapping linkage in one plane helped us avoid tiny ball joints but left a larger area facing the airflow.</figcaption>
+    </figure>
+    <div class="poses" id="wing">
+      <figure>
+        <a href="raised.webp" id="view-pose">
+          <img id="pose" width="1120" height="630" src="raised.webp" alt="One wing linkage with its outer segment pointing up">
+          <svg id="pin-lines" aria-hidden="true" hidden></svg>
+        </a>
+        <figcaption>
+          <div class="trace-tools" hidden>
+            <label><input type="checkbox" id="trace-pins" checked aria-controls="pin-lines">Trace pins</label>
+            <span class="angles" aria-live="polite" aria-atomic="true"><span id="tip"></span> <span id="bend"></span></span>
+          </div>
+          <span class="trace-note" hidden>Dots mark horizontal for the tip angle. Dashes extend the inner bar to show the hinge bend.</span><span class="inspect-hint" hidden> Select the photo to enlarge it.</span>
+          <noscript>Choose a wing position to open the corresponding bench photograph.</noscript>
+        </figcaption>
+      </figure>
+      <div class="switcher" role="group" aria-label="Wing position">
+        <a href="raised.webp" aria-current="true" data-pose="raised" data-pins="519 436 673 346 803 101" data-alt="One wing linkage with its outer segment pointing up">Raised</a>
+        <a href="extended.jpg" data-pose="extended" data-pins="747 605 1075 356 1550 331" data-alt="The outer bar extends almost horizontally to the right">Extended</a>
+        <a href="lowered.jpg" data-pose="lowered" data-pins="798 292 1159 539 1366 1033" data-alt="The outer joint bends and the wingtip points down">Lowered</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="coupling">
+    <h2>Does the wing bend more as it drops?</h2>
+    <figure class="fold-study" hidden>
+      <fieldset>
+        <legend>Compare the three photographs</legend>
+        <label><input type="radio" name="pin-basis" value="photo" checked> Photo horizontal</label>
+        <label><input type="radio" name="pin-basis" value="bar"> Align inner bars</label>
+      </fieldset>
+      <div class="fold-plots" aria-live="polite" aria-atomic="true"></div>
+      <figcaption>Each sketch uses the three pins traced above, with both bars drawn at a common length. Align the inner bars to isolate the fold at the hinge. These are projections from separate photos, not successive frames of a measured stroke.</figcaption>
+    </figure>
+    <p>In the <a href="extended.jpg" data-compare="extended">Extended</a> and <a href="lowered.jpg" data-compare="lowered">Lowered</a> photos, the outer bar points 3° above horizontal and 67° below it. Yet the hinge bends down by almost the same amount in both (34° and 33°). In the <a href="raised.webp" data-compare="raised">Raised</a> photo, the bend reverses to 32° up.</p>
+    <p class="photo-note">Camera perspective affects both angle estimates.</p>
+    <p>Our design couples these motions with a six-bar linkage. As two points on the flapping mechanism move closer together and farther apart, the linkage opens and closes like scissors. Its geometry sets the timing of the fold.</p>
+    <p>Our bench model showed how the links moved. We would still need to measure lift over a complete stroke to assess flight.</p>
+  </section>
+
+  <section id="mass">
+    <h2>Where did the weight go?</h2>
+    <p>We weighed five components separately. The battery and control board together weighed <strong>14.7 g</strong>, more than three times the combined mass of the motor and the flapping mechanism.</p>
+    <div class="weights">
+      <div class="weight-table">
+        <p class="hint">Select a component to see the scale reading.<span class="inspect-hint" hidden> Tap the photo to enlarge it.</span></p>
+        <div class="entries" role="group" aria-label="Measured component masses">
+          <a href="battery.jpg" aria-current="true" data-alt="Battery resting on the bench scale" data-note="The battery accounted for 43% of the five-part subtotal.">
+            <span>Battery</span><b>9.1 g</b>
+            <span class="bar" aria-hidden="true"><i style="width:100%"></i></span>
+          </a>
+          <a href="board.jpg" data-alt="Microcontroller board on the scale" data-note="The board was the second heaviest of the five components.">
+            <span>Control board</span><b>5.6 g</b>
+            <span class="bar" aria-hidden="true"><i style="width:61.538%"></i></span>
+          </a>
+          <a href="controller.jpg" data-alt="Electronic speed controller on the scale" data-note="The speed controller weighed half a gram more than the motor.">
+            <span>Speed controller</span><b>2.5 g</b>
+            <span class="bar" aria-hidden="true"><i style="width:27.473%"></i></span>
+          </a>
+          <a href="motor.jpg" data-alt="Small motor with its leads on the scale" data-note="The battery weighed more than four times as much as the motor.">
+            <span>Coreless motor</span><b>2.0 g</b>
+            <span class="bar" aria-hidden="true"><i style="width:21.978%"></i></span>
+          </a>
+          <a href="drive.jpg" data-alt="Small white flapping mechanism on the scale" data-note="The flapping mechanism and motor each weighed 2.0 g.">
+            <span>Flapping mechanism</span><b>2.0 g</b>
+            <span class="bar" aria-hidden="true"><i style="width:21.978%"></i></span>
+          </a>
+        </div>
+        <p class="total">Five components <b>21.2 g</b></p>
+        <p class="hint">This subtotal excludes the rest of the airframe and the wing membranes.</p>
+      </div>
+      <figure>
+        <a id="view-scale" href="battery.jpg"><img id="reading" width="480" height="640" loading="lazy" src="battery.jpg" alt="Battery resting on the bench scale"></a>
+        <figcaption id="note" aria-live="polite">The battery accounted for 43% of the five-part subtotal.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="people" id="people">
+    <div>
+      <h2>At X-Institute</h2>
+      <p>Our project received the <strong>Most Popular Project</strong> award at X-Challenge. The design brought together the wing mechanism, a preliminary lift calculation and a concept for using the forelimbs to help the aircraft take off.</p>
+      <p class="project-links"><a href="../../honors/media/x-challenge.webp">Award certificate ↗</a></p>
+    </div>
+    <figure>
+      <img src="summit.jpg" loading="lazy" width="403" height="268" alt="Fengxian Su speaking on stage at the X-Fusion summit">
+      <figcaption>Speaking at X-Fusion in Shenzhen.</figcaption>
+    </figure>
+  </section>
+
+  <footer class="article-nav">
+    <a href="../../#award-x-challenge">← Back to honors</a>
+    <a href="../../research/walker/">A walking robot powered by gravity →</a>
+    <a href="../rlc/">An experiment with coils →</a>
+  </footer>
+</main>
+<dialog id="bench-detail" class="viewer" aria-labelledby="bench-name" aria-describedby="bench-help">
+  <div class="viewer-bar">
+    <h2 id="bench-name" aria-live="polite" aria-atomic="true"></h2>
+    <form method="dialog"><button type="submit" autofocus aria-label="Close photograph">×</button></form>
+  </div>
+  <div class="bench-stage"></div>
+  <div class="viewer-tools">
+    <button type="button" class="viewer-prev" aria-label="Previous photograph" aria-keyshortcuts="ArrowLeft">←</button>
+    <span class="viewer-count"></span>
+    <button type="button" class="viewer-next" aria-label="Next photograph" aria-keyshortcuts="ArrowRight">→</button>
+    <button type="button" class="viewer-zoom" aria-label="Zoom in" aria-keyshortcuts="Plus - 0">+</button>
+    <a class="original" target="_blank" rel="noopener" aria-label="Open the original photograph in a new tab">Original ↗</a>
+  </div>
+  <div class="bench-status"></div>
+  <p id="bench-help">Swipe or use the arrow keys to compare photos. When zoomed in, use the arrows to pan.</p>
+</dialog>
+</body>
+</html>

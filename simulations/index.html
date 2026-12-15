@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fracture simulations · Fengxian Su</title>
+<meta name="description" content="Fengxian Su’s fracture simulations at UC Berkeley. Follow cracks through soft sheets, porous plates, lattices and layered materials, then compare force curves with COMSOL.">
+<link rel="icon" href="../assets/fs.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/photos.css">
+<link rel="stylesheet" href="compare.css">
+<script src="interfaces.js" defer></script>
+<link rel="stylesheet" href="../assets/project-nav.css">
+<script src="../assets/project-nav.js" defer></script>
+<!-- Native controls and the same stills remain available without scripting. -->
+<noscript><style>
+  video[data-poster] { background-position:center; background-size:contain; background-repeat:no-repeat; }
+  video[data-poster="layouts.jpg"] { background-image:url("layouts.jpg"); }
+  video[data-poster="../images/pores_case_A.jpg"] { background-image:url("../images/pores_case_A.jpg"); }
+  video[data-poster="../images/pores_case_B.jpg"] { background-image:url("../images/pores_case_B.jpg"); }
+  video[data-poster="../images/pores_case_C.jpg"] { background-image:url("../images/pores_case_C.jpg"); }
+  video[data-poster="../images/pores_random.jpg"] { background-image:url("../images/pores_random.jpg"); }
+  video[data-poster="../images/lattice_wedge_lab.jpg"] { background-image:url("../images/lattice_wedge_lab.jpg"); }
+  video[data-poster="../images/hydraulic_stress_ratio10.jpg"] { background-image:url("../images/hydraulic_stress_ratio10.jpg"); }
+  video[data-poster="../images/hydraulic_stiff_layers.jpg"] { background-image:url("../images/hydraulic_stiff_layers.jpg"); }
+  video[data-poster="damage-band.jpg"] { background-image:url("damage-band.jpg"); }
+  video[data-poster="open-faces.jpg"] { background-image:url("open-faces.jpg"); }
+  #pore-split:target { background-image:url("pore-split.webp"); }
+  #layer-turn:target { background-image:url("layer-turn.webp"); }
+</style></noscript>
+</head>
+<body>
+<main class="sims">
+  <nav class="page-nav" aria-label="Page navigation"><a href="../#research">← Fengxian Su</a><a href="../research/fracture/" aria-label="Fracture project"><span class="long-label">Fracture </span>Project →</a></nav>
+  <header class="fracture-intro">
+    <div>
+      <h1>Fracture simulations</h1>
+      <p class="aff">Fengxian Su · Visiting Student Researcher, UC Berkeley<br>
+      Mechanical Engineering · Prof. Panayiotis Papadopoulos</p>
+      <p class="bio">Will a crack follow a boundary or cut across it?</p>
+      <p>I placed a soft layer between two layers seven times as stiff. In one simulation, the crack turned along both boundaries at 2 psi. In a second run at 65 psi, it crossed both directly. Neither run reproduced the experiment, where only the left tip turned.</p>
+      <p>I use these disagreements to test what my cut-cell model can predict about the path of a crack.</p>
+    </div>
+    <figure class="stress-compare">
+      <div class="stress-frames">
+        <img src="layers-65.webp" width="1104" height="552" alt="At 65 psi, the blue opening crosses both white interfaces almost horizontally.">
+        <img src="layers-2.webp" width="1104" height="552" alt="At 2 psi, the blue opening bends down at the left interface and up at the right.">
+        <span class="stress-divider" aria-hidden="true" hidden></span>
+        <input id="stress-split" type="range" min="0" max="100" step="1" value="100" hidden
+          aria-label="Reveal the 2 psi image from the left" aria-describedby="stress-caption">
+      </div>
+      <div class="stress-views" role="group" aria-label="Choose the view" hidden>
+        <button type="button" data-reveal="100" aria-pressed="true">2 psi</button>
+        <button type="button" data-reveal="50" aria-pressed="false">Split view</button>
+        <button type="button" data-reveal="0" aria-pressed="false">65 psi</button>
+      </div>
+      <figcaption id="stress-caption"><span class="stress-mode" hidden></span><span class="stress-static">Final frames at 65 psi (top) and 2 psi (bottom).</span> The blue opening is the crack. White lines mark the interfaces. The stresses shown are model inputs. Displacement ×20.</figcaption>
+    </figure>
+  </header>
+
+  <nav class="scene-index" aria-label="Simulation series">
+    <a href="#soft"><img src="../research/fracture/lab/soft.webp" width="720" height="360" alt=""><b><span>01</span> Soft sheets</b><small>When does the path start to wave?</small></a>
+    <a href="#pores"><img src="../research/fracture/lab/pores.webp" width="720" height="360" alt=""><b><span>02</span> Porous plates</b><small>Where do the branches separate?</small></a>
+    <a href="#lattice"><img src="../research/fracture/lab/lattice.webp" width="720" height="360" alt=""><b><span>03</span> Lattices</b><small>Which struts break at a notch?</small></a>
+    <a href="#hydraulic"><img src="../research/fracture/lab/fluid.webp" width="720" height="360" alt=""><b><span>04</span> Hydraulic fracture</b><small>When does a crack turn?</small></a>
+    <a href="#adaptive"><img src="../research/fracture/lab/grid.webp" width="720" height="360" alt=""><b><span>05</span> Adaptive mesh</b><small>How close are the force curves?</small></a>
+  </nav>
+  <p class="links wrap">Full thesis site (restricted) ·
+    <a href="https://cutcell-fracture.github.io/">A cut-cell finite element method for phase-field fracture</a></p>
+  <section class="vsec" id="soft" data-fps="33" data-frames="501" data-preview="500">
+    <h2>Supershear cracks in stretched soft sheets</h2>
+    <p class="src">Setup after Tian &amp; Gong, <a href="https://doi.org/10.1016/j.jmps.2025.106191">J. Mech. Phys. Solids (2025)</a>.
+    Such cracks were observed in hydrogels by Wang, Shi &amp; Fineberg, <a href="https://doi.org/10.1126/science.adg7693">Science (2023)</a>.</p>
+    <div class="pair-sync" role="group" aria-label="Sheet and grid comparison" hidden>
+      <div class="pair-views" role="group" aria-label="Select a view">
+        <button type="button" data-view="0" aria-pressed="true">Both views</button>
+        <button type="button" data-view="1" aria-pressed="false">Sheet</button>
+        <button type="button" data-view="2" aria-pressed="false">Grid</button>
+      </div>
+      <div class="pair-controls">
+        <button type="button" class="play-pair" title="Play or pause (K)" aria-keyshortcuts="K">Play</button>
+        <button type="button" data-go="-1" aria-keyshortcuts="," aria-label="Previous frame" title="Previous frame (,)">−1</button>
+        <button type="button" data-go="1" aria-keyshortcuts="." aria-label="Next frame" title="Next frame (.)">+1</button>
+        <input type="range" min="0" max="500" step="1" value="0" aria-label="Synchronized video frame">
+        <span class="frame-count" aria-live="off">Preview</span>
+      </div>
+    </div>
+    <div class="pair-recovery" hidden>
+      <span role="status"></span>
+      <button type="button" class="retry-pair">Retry both videos</button>
+      <button type="button" class="separate-pair" hidden>Show individual players</button>
+    </div>
+    <div class="pair-cues" role="group" aria-label="Pause at a key frame" hidden>
+      <span>Pause at</span>
+        <button type="button" data-frame="207" id="soft-straight" data-sheet="osc-first.webp" data-gridsrc="grid-first.webp">Straight crack</button>
+        <button type="button" data-frame="247" id="soft-bend" data-sheet="osc-turn.webp" data-gridsrc="grid-turn.webp">First bend</button>
+        <button type="button" data-frame="412" id="soft-wave" data-sheet="osc-late.webp" data-gridsrc="grid-late.webp">Oscillation</button>
+    </div>
+      <div class="soft-observation" aria-live="polite" aria-atomic="true">
+        <p data-moment="207" hidden><b>t* = 168.0</b> The crack still runs almost straight. I measured its speed by tracking the tip over the preceding stretch of the sheet. <a href="../research/fracture/#pair-early">Compare both grids at this instant →</a></p>
+        <p data-moment="247" hidden><b>t* = 206.4</b> The upper edge dips just behind the tip. At the same instant, the finer simulation already shows two branches. <a href="../research/fracture/#pair-late">See the fork on the finer grid →</a></p>
+        <p data-moment="412" hidden><b>t* = 364.8</b> The opening now has a wavy outline. In Grid view, follow the thin white line in the blue strip to see the path in the original sheet. <a href="../research/fracture/#path-check">Would a finer grid predict this path? →</a></p>
+      </div>
+    <div class="vrow">
+      <figure style="--ar:1.592">
+        <video src="../videos/soft_oscillation_lab.mp4" poster="../images/soft_oscillation_lab.jpg" width="1280" height="804"
+               muted loop playsinline controls preload="none"
+               aria-label="Simulation: an oscillating supershear crack in a stretched soft sheet"></video>
+        <img class="pair-still" width="1280" height="804" alt="Crack in the stretched sheet at the selected instant" hidden>
+        <figcaption><b>Oscillating supershear crack.</b> In a sheet stretched by 18%, the crack runs at about 1.17 times the
+        shear-wave speed, then oscillates. <a href="../research/fracture/#path-check">See where the finer simulation branches →</a></figcaption>
+      </figure>
+      <figure style="--ar:0.985">
+        <video src="../videos/soft_oscillation_panels.mp4" poster="../images/soft_oscillation_panels.jpg" width="1200" height="1218"
+               muted loop playsinline controls preload="none"
+               aria-label="The same simulation with the reference grid and the cut cells at the crack tip"></video>
+        <img class="pair-still" width="1200" height="1218" alt="Grid and cut cells at the same instant" hidden>
+        <figcaption><b>The same run on the grid.</b> The bottom panels show the grid before and after deformation near the crack tip.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="vsec" id="pores">
+    <h2>Brittle plates with pores</h2>
+    <p class="src">Pore layouts from the PMMA experiments of Carlsson &amp; Isaksson, Eng. Fract. Mech. (2019), as restated by
+    Peng, Chen &amp; Bobaru, <a href="https://doi.org/10.1007/s10704-023-00719-6">Int. J. Fract. (2023)</a>.</p>
+    <figure>
+      <div class="pore-panel">
+        <video muted loop playsinline controls preload="none" src="layouts.mp4" width="1448" height="728" data-poster="layouts.jpg" aria-label="Four simulated cracks growing left to right through different pore layouts"></video>
+        <span class="pin">On the path</span><span class="pin">Off center</span><span class="pin">Two rows</span><span class="pin">Random</span>
+      </div>
+      <div class="pore-rate" hidden role="group" aria-label="Comparison speed">
+        <button type="button" aria-pressed="false" data-rate="0.25">0.25×</button>
+        <button type="button" aria-pressed="false" data-rate="0.5">0.5×</button>
+        <button type="button" aria-pressed="true" data-rate="1">1×</button>
+      </div>
+      <figcaption>Follow the white lines from left to right. Some branches meet again. Others stop. I scaled each run to the same playback length so you can compare the paths. The panels have different physical time scales.</figcaption>
+    </figure>
+    <details class="extras">
+      <summary>Inspect all four runs with original axes and close-ups</summary>
+    <div class="vrow">
+      <figure style="--ar:0.877">
+        <video src="../videos/pores_case_A.mp4" data-poster="../images/pores_case_A.jpg" width="1200" height="1368"
+               muted loop playsinline controls preload="none"
+               aria-label="Simulation: a crack running through a row of pores on its line"></video>
+        <figcaption><b>Case A · Pores on the crack line.</b> The crack runs through all eight pores, often as two cracks that rejoin at the next pore. The resulting lens shapes also appear in the experiment.</figcaption>
+      </figure>
+      <figure style="--ar:0.877">
+        <video src="../videos/pores_case_B.mp4" data-poster="../images/pores_case_B.jpg" width="1200" height="1368"
+               muted loop playsinline controls preload="none"
+               aria-label="Simulation: a crack splitting beside a row of pores"></video>
+        <figcaption><b>Case B · One row beside the line.</b> The crack splits into a branch above the row and one below it. The
+        experiment shows the same, starting about 8&nbsp;mm further along.</figcaption>
+      </figure>
+    </div>
+    <div class="vrow">
+      <figure style="--ar:0.877">
+        <video id="pore-split" src="../videos/pores_case_C.mp4" data-poster="../images/pores_case_C.jpg" data-still="pore-split.webp" width="1200" height="1368"
+               muted loop playsinline controls preload="none"
+               aria-label="Simulation: a crack splitting between two rows of pores" aria-describedby="case-c-note"></video>
+        <figcaption id="case-c-note"><b>Case C · Two rows.</b> The crack splits 7.8&nbsp;mm from the edge, compared with about 9&nbsp;mm in the experiment. The upper branch runs farther here. In the experiment the lower branch did. At this load, the simulated crack grew only after I increased its starting length from the experimental 0.75&nbsp;mm to 1.15&nbsp;mm.</figcaption>
+      </figure>
+      <figure style="--ar:0.762">
+        <video src="../videos/pores_random.mp4" data-poster="../images/pores_random.jpg" width="1200" height="1574"
+               muted loop playsinline controls preload="none"
+               aria-label="Simulation: a crack hopping between randomly placed pores"></video>
+        <figcaption><b>Random pores.</b> 94 pores of different sizes (22% porosity), in a separate numerical test. The crack hops from pore to pore.</figcaption>
+      </figure>
+    </div>
+    </details>
+  </section>
+
+  <section class="vsec" id="lattice">
+    <h2>Where does a lattice strut break?</h2>
+    <p class="src">I modeled all 367 struts on one fixed grid, with six cells across each strut. The geometry follows the laser-cut PMMA lattices of Fulco et al., <a href="https://doi.org/10.1093/pnasnexus/pgaf023"><i>PNAS Nexus</i> (2025)</a>.</p>
+    <figure>
+      <video src="../videos/lattice_wedge_lab.mp4" data-poster="../images/lattice_wedge_lab.jpg" width="1600" height="714" muted loop playsinline controls preload="none" aria-label="A simulated crack winds from right to left through a disordered triangular lattice" aria-describedby="lattice-film"></video>
+      <figcaption id="lattice-film"><b>Follow the opening from right to left.</b> A crack can start at the notch halfway along a strut or at either rounded joint. This simulation shows displacement at true scale. Brightness tracks the difference between principal stresses.</figcaption>
+    </figure>
+    <details class="extras path-results" id="lattice-paths">
+      <summary>Compare the final paths · 34 breaks in each lattice</summary>
+      <p>I opened both lattices with the same moving hinge. In the second, I shifted the joints at random by an average of 27% of a triangle’s original side length.</p>
+      <div class="path-pair" data-collection="Lattice fracture">
+        <figure>
+          <a href="lattice-regular.webp" data-zoom-photo data-caption="Regular lattice. 29 of the 34 breaks occurred at the midpoint notch. Displacement ×3.">
+            <span>Regular lattice <small>Enlarge</small></span>
+            <img src="lattice-regular.webp" width="1536" height="676" loading="lazy" decoding="async" alt="A nearly horizontal gap between two rows of identical triangles.">
+          </a>
+          <figcaption><strong>29 of 34</strong> struts broke at the notch. After the first few breaks, the crack followed a single row.</figcaption>
+        </figure>
+        <figure>
+          <a href="lattice-shifted.webp" data-zoom-photo data-caption="Shifted joints. 16 struts broke at the notch and 18 near a joint. Displacement ×3.">
+            <span>Shifted joints <small>Enlarge</small></span>
+            <img src="lattice-shifted.webp" width="1536" height="676" loading="lazy" decoding="async" alt="A gap runs from the upper right toward the center of an irregular triangular lattice.">
+          </a>
+          <figcaption><strong>16 of 34</strong> struts broke at the notch. The other 18 broke at their roots near a joint, leaving a winding crack.</figcaption>
+        </figure>
+      </div>
+      <p class="path-key">Both final frames magnify displacement 3×. <b>Red</b> indicates tension and <b>blue</b> indicates compression. The dashed line marks the hinge.</p>
+    </details>
+  </section>
+
+  <section class="vsec" id="hydraulic">
+    <h2>Hydraulic fracturing</h2>
+    <p class="src">After Zhou, Zhuang &amp; Rabczuk, <a href="https://doi.org/10.1016/j.tafmec.2020.102523">Theor. Appl. Fract. Mech.
+    (2020)</a>, and Test 5 of AlTammar &amp; Sharma, <a href="https://doi.org/10.2118/184871-MS">SPE-184871-MS (2017)</a>.</p>
+    <figure>
+      <video src="../videos/hydraulic_stress_ratio10.mp4" data-poster="../images/hydraulic_stress_ratio10.jpg" width="1600" height="900"
+             muted loop playsinline controls preload="none"
+             aria-label="Simulation: a hydraulic fracture turning under an in-situ stress ratio of 10"></video>
+      <figcaption><b>Crack turning under in-situ stress.</b> At a stress ratio of 10, the crack turns to run along the larger
+      compressive stress and its two wings curve into an S, as in Zhou et al. Displacements are magnified 300×.</figcaption>
+    </figure>
+    <figure id="stiff-layers">
+      <video id="layer-turn" src="../videos/hydraulic_stiff_layers.mp4" data-poster="../images/hydraulic_stiff_layers.jpg" data-still="layer-turn.webp" width="1600" height="900"
+             muted loop playsinline controls preload="none"
+             aria-label="Simulation: a hydraulic fracture meeting stiff layers" aria-describedby="stiff-layers-note"></video>
+      <figcaption id="stiff-layers-note"><b>Crack meeting stiff layers.</b> At a far-field stress of 2&nbsp;psi, each tip turns along a white boundary before crossing into the stiffer material. Displacements are magnified 20×. I compare only the paths here because the pressure curves predate a correction to the fluid balance.</figcaption>
+    </figure>
+    <details class="extras path-results" id="layer-paths">
+      <summary>What changes when the applied stress rises from 2 to 65&nbsp;psi?</summary>
+      <p>The blue gap is the crack. The white lines separate the soft middle layer from two outer layers seven times as stiff. I kept that geometry and changed the stress on the specimen’s edges.</p>
+      <div class="path-pair" data-collection="Hydraulic fracture · Test 5">
+        <figure>
+          <a href="layers-2.webp" data-zoom-photo data-caption="2 psi applied at the boundary. Each end of the crack turns along an interface before crossing. Displacement ×20.">
+            <span>2 psi <small>Enlarge</small></span>
+            <img src="layers-2.webp" width="1104" height="552" loading="lazy" decoding="async" alt="A blue opening bends down at the left interface and up at the right interface.">
+          </a>
+          <figcaption>Both tips turn. The left tip travels down the interface and the right tip travels up.</figcaption>
+        </figure>
+        <figure>
+          <a href="layers-65.webp" data-zoom-photo data-caption="65 psi applied at the boundary. Both tips cross directly. In the experiment the left tip turned. Displacement ×20.">
+            <span>65 psi <small>Enlarge</small></span>
+            <img src="layers-65.webp" width="1104" height="552" loading="lazy" decoding="async" alt="A nearly horizontal crack crosses both white lines without turning.">
+          </a>
+          <figcaption>Both tips cross directly. I saw the same path when I repeated this case with the corrected fluid balance.</figcaption>
+        </figure>
+      </div>
+      <p class="path-key"><strong>In the experiment, only the left tip followed the interface.</strong> Neither run reproduced that asymmetry. The reported 65&nbsp;psi was the air pressure in the loading jacks. I found no direct measurement of the stress in the specimen. Each image shows its own final frame at 20× displacement.</p>
+    </details>
+    <p class="src">These films and stills predate a correction to the fluid balance between the borehole and the crack. In separate checks at four crack lengths, the median pressure required for growth exceeded the analytical prediction by 20–32%.</p>
+    <details class="extras path-results" id="opening">
+      <summary>How far does a pressurized crack open?</summary>
+      <p>The gap between the faces controls how much fluid can pass. To test the opening alone, I held pressure and crack length fixed. The crack lies halfway between two rows of grid points.</p>
+      <div class="opening-controls" id="opening-controls" hidden>
+        <span id="seed-label">Initial damage</span>
+        <div role="radiogroup" aria-labelledby="seed-label">
+          <label><input type="radio" name="seed" value="line" checked>
+            <svg width="46" height="32" viewBox="0 0 46 32" aria-hidden="true">
+              <path d="M3 1H43V31H3Z M3 11H43 M3 21H43 M13 1V31 M23 1V31 M33 1V31"/>
+              <path class="slit" d="M3 16H43"/>
+            </svg>Thin line</label>
+          <label><input type="radio" name="seed" value="row">
+            <svg width="46" height="32" viewBox="0 0 46 32" aria-hidden="true">
+              <path d="M3 1H43V31H3Z M3 11H43 M3 21H43 M13 1V31 M23 1V31 M33 1V31"/>
+              <path class="band" d="M3 11H43V21H3Z"/>
+            </svg>Full row</label>
+        </div>
+      </div>
+      <div class="opening-study" id="opening-study" data-seed="line">
+        <figure>
+          <div class="opening-chart" id="opening-chart">
+            <span class="scale-high">100%</span><span class="scale-mid">50%</span><span class="scale-low">0%</span>
+            <svg viewBox="0 0 640 288" preserveAspectRatio="none" role="img" aria-labelledby="opening-title opening-desc">
+              <title id="opening-title">Opening along a stationary crack</title>
+              <desc id="opening-desc">The dashed ellipse gives Sneddon’s solution. With a thin line, the continuous model predicts a much smaller opening than the cut-cell model. With a full row, both models lie close to the ellipse in the middle.</desc>
+              <path class="opening-grid" d="M0 48H640 M0 168H640 M0 288H640 M320 0V288"/>
+              <g class="opening-line">
+                <polyline id="line-cut" points="5,194.4306 15,168.9184 25,155.0747 35,143.6534 45,133.5834 55,124.5133 65,116.2350 75,108.6221 85,101.5906 95,95.0788 105,89.0385 115,83.4304 125,78.2219 135,73.3856 145,68.8981 155,64.7393 165,60.8920 175,57.3412 185,54.0739 195,51.0789 205,48.3462 215,45.8673 225,43.6348 235,41.6421 245,39.8839 255,38.3551 265,37.0520 275,35.9709 285,35.1093 295,34.4649 305,34.0362 315,33.8221 320,33.7686 325,33.8221 335,34.0362 345,34.4649 355,35.1093 365,35.9709 375,37.0520 385,38.3551 395,39.8839 405,41.6421 415,43.6348 425,45.8673 435,48.3462 445,51.0789 455,54.0740 465,57.3413 475,60.8921 485,64.7394 495,68.8981 505,73.3856 515,78.2219 525,83.4304 535,89.0386 545,95.0789 555,101.5906 565,108.6222 575,116.2351 585,124.5134 595,133.5835 605,143.6536 615,155.0751 625,168.9189 635,194.4327"/>
+                <polyline id="line-continuous" points="5,243.7944 15,237.5039 25,232.6858 35,228.7347 45,225.3504 55,222.3849 65,219.7481 75,217.3792 85,215.2368 95,213.2914 105,211.5201 115,209.9041 125,208.4279 135,207.0783 145,205.8441 155,204.7161 165,203.6863 175,202.7479 185,201.8949 195,201.1216 205,200.4230 215,199.7949 225,199.2336 235,198.7362 245,198.3000 255,197.9228 265,197.6028 275,197.3384 285,197.1284 295,196.9717 305,196.8676 315,196.8157 320,196.8028 325,196.8157 335,196.8676 345,196.9717 355,197.1284 365,197.3384 375,197.6028 385,197.9228 395,198.3000 405,198.7362 415,199.2336 425,199.7949 435,200.4230 445,201.1216 455,201.8949 465,202.7479 475,203.6863 485,204.7161 495,205.8441 505,207.0783 515,208.4279 525,209.9041 535,211.5201 545,213.2914 555,215.2368 565,217.3792 575,219.7481 585,222.3849 595,225.3504 605,228.7347 615,232.6858 625,237.5039 635,243.7944"/>
+              </g>
+              <g class="opening-row">
+                <polyline id="row-cut" points="5,186.0193 15,164.5173 25,151.2043 35,140.1045 45,130.3133 55,121.4683 65,113.3718 75,105.9100 85,99.0067 95,92.6052 105,86.6609 115,81.1371 125,76.0035 135,71.2381 145,66.8206 155,62.7276 165,58.9394 175,55.4413 185,52.2209 195,49.2676 205,46.5721 215,44.1261 225,41.9227 235,39.9555 245,38.2194 255,36.7096 265,35.4224 275,34.3545 285,33.5033 295,32.8666 305,32.4430 315,32.2315 320,32.1786 325,32.2315 335,32.4430 345,32.8666 355,33.5032 365,34.3545 375,35.4223 385,36.7095 395,38.2192 405,39.9554 415,41.9225 425,44.1259 435,46.5719 445,49.2674 455,52.2207 465,55.4410 475,58.9391 485,62.7273 495,66.8203 505,71.2377 515,76.0031 525,81.1367 535,86.6604 545,92.6047 555,99.0061 565,105.9094 575,113.3711 585,121.4675 595,130.3125 605,140.1036 615,151.2031 625,164.5155 635,186.0149"/>
+                <polyline id="row-continuous" points="5,186.6238 15,169.6109 25,156.9230 35,146.1118 45,136.5487 55,127.9076 65,119.9844 75,112.6676 85,105.8869 95,99.5908 105,93.7390 115,88.2979 125,83.2390 135,78.5376 145,74.1727 155,70.1256 165,66.3803 175,62.9228 185,59.7407 195,56.8233 205,54.1611 215,51.7461 225,49.5709 235,47.6294 245,45.9162 255,44.4266 265,43.1568 275,42.1034 285,41.2639 295,40.6360 305,40.2182 315,40.0096 320,39.9575 325,40.0096 335,40.2182 345,40.6360 355,41.2639 365,42.1034 375,43.1568 385,44.4266 395,45.9162 405,47.6294 415,49.5709 425,51.7461 435,54.1611 445,56.8233 455,59.7407 465,62.9228 475,66.3803 485,70.1256 495,74.1727 505,78.5376 515,83.2390 525,88.2979 535,93.7390 545,99.5908 555,105.8869 565,112.6676 575,119.9844 585,127.9076 595,136.5487 605,146.1118 615,156.9230 625,169.6109 635,186.6238"/>
+              </g>
+              <path class="opening-exact" d="M0 288A320 240 0 0 1 640 288"/>
+            </svg>
+            <div class="opening-probe" id="opening-probe" hidden aria-hidden="true">
+              <i class="opening-pin"></i><i class="opening-pin"></i><i class="opening-pin"></i>
+            </div>
+          </div>
+          <div class="opening-track">
+            <input id="opening-position" type="range" min="0" max="64" step="1" value="32" aria-label="Position along the crack" aria-describedby="opening-unit" hidden>
+            <div aria-hidden="true"><span>Left tip</span><span>Center</span><span>Right tip</span></div>
+          </div>
+          <figcaption id="opening-unit"><span id="opening-hint" hidden>Tap the graph or move the slider. </span>100% is the center opening of Sneddon’s ellipse for an infinite sheet. I simulated a finite plate.</figcaption>
+        </figure>
+        <div class="opening-result">
+          <div class="opening-at"><b id="opening-at">At the center</b><button type="button" id="opening-reset" hidden>Center</button></div>
+          <dl>
+            <div><dt>Cut cells</dt><dd>105.9%</dd></div>
+            <div><dt>Continuous field</dt><dd>38.0%</dd></div>
+            <div><dt>Sneddon</dt><dd>100.0%</dd></div>
+          </dl>
+          <div aria-live="polite" aria-atomic="true">
+            <p class="opening-line">With a thin line, the continuous model still transmits tension across the crack. Its center opening falls <strong>62.0% short</strong> of the reference.</p>
+            <p class="opening-row">With one row of fully damaged cells, the continuous model comes closer at the center, <strong>3.4% above</strong> the reference. The cut-cell result changes little, from 5.9% to 6.6% above.</p>
+          </div>
+          <noscript><p>Marking the entire row as broken gives center widths of 106.6% for cut cells and 103.4% for the continuous field.</p></noscript>
+        </div>
+      </div>
+      <p class="path-key">I measured the gap directly between the cut faces. In the continuous model I reconstructed it from displacement and the damage gradient. Both calculations used the same grid and pressure weighting.</p>
+    </details>
+  </section>
+
+  <section class="vsec" id="adaptive" data-fps="30" data-frames="875" data-preview="500">
+    <h2>Adaptive refinement, checked against COMSOL</h2>
+    <p class="src">I simulated pulling the same three-hole plate apart twice. In one model a red band of damage curves toward a hole. In the other, two new surfaces separate along that band. Select either model to see the entire plate and the force curve.</p>
+    <div class="pair-sync" role="group" aria-label="Plate comparison at matching displacements" hidden>
+      <div class="pair-views" role="group" aria-label="Select a view">
+        <button type="button" data-view="0" aria-pressed="true">Both tips</button>
+        <button type="button" data-view="1" aria-pressed="false">Damage band</button>
+        <button type="button" data-view="2" aria-pressed="false">Open faces</button>
+      </div>
+      <div class="pair-controls">
+        <button type="button" class="play-pair" title="Play or pause (K)" aria-keyshortcuts="K">Play</button>
+        <button type="button" data-go="-1" aria-keyshortcuts="," aria-label="Previous frame" title="Previous frame (,)">−1</button>
+        <button type="button" data-go="1" aria-keyshortcuts="." aria-label="Next frame" title="Next frame (.)">+1</button>
+        <input type="range" min="0" max="874" step="1" value="0" aria-label="Synchronized video frame">
+        <span class="frame-count" aria-live="off">Preview</span>
+      </div>
+    </div>
+    <div class="pair-recovery" hidden>
+      <span role="status"></span>
+      <button type="button" class="retry-pair">Retry both videos</button>
+    </div>
+    <div class="pair-cues" role="group" aria-label="Pause at a key frame" hidden>
+      <span>Pause at Δ =</span>
+      <button type="button" data-frame="250">0.590 mm</button>
+      <button type="button" data-frame="500">1.215 mm</button>
+      <button type="button" data-frame="800">1.965 mm</button>
+    </div>
+    <div class="vrow">
+    <figure>
+      <div class="plate-window"><video src="../videos/adaptive_mesh.mp4" data-poster="damage-band.jpg" width="1920" height="1080"
+             muted loop playsinline controls preload="none"
+             aria-label="Simulation: an adaptive cut-cell grid following two cracks in a holed plate, compared with COMSOL"></video></div>
+      <figcaption><b>Damage band.</b> The dark red region marks material that has lost stiffness. The model averaged 41,997 unknowns. Its force curve differed from the reference by <strong>0.22%</strong>.</figcaption>
+    </figure>
+    <figure>
+      <div class="plate-window"><video src="../research/fracture/lab/cut_crack.mp4" data-poster="open-faces.jpg" width="1600" height="900" muted playsinline controls preload="none" aria-label="Two cracks with explicit faces opening in a notched plate"></video></div>
+      <figcaption><b>Open faces.</b> I separated the faces where damage reached 0.99. The model averaged 38,473 unknowns. Its force curve differed from the reference by <strong>0.17%</strong>.</figcaption>
+    </figure>
+    </div>
+    <p class="plate-note">Δ is the imposed displacement. Each percentage is the relative L² difference across the full loading history. The two COMSOL references use the same fitted mesh with 610,183 unknowns but different residual stiffnesses. For the open faces, the reference value is 10<sup>−7</sup>. <a href="../research/fracture/#benchmarks">How I checked the models →</a></p>
+  </section>
+
+  <footer class="article-nav"><a href="../#fracture">← Fengxian Su</a><a href="../research/fracture/#phase">Replay the damage field →</a>
+    <p>Manuscript in preparation with Prof. Panayiotis Papadopoulos. I am still checking mesh convergence in the dynamic simulations. December 2026.</p>
+  </footer>
+</main>
+<dialog class="viewer" aria-labelledby="viewer-title" aria-describedby="viewer-caption">
+  <div class="viewer-bar">
+    <h2 id="viewer-title"></h2>
+    <form method="dialog"><button type="submit" autofocus aria-label="Close comparison">×</button></form>
+  </div>
+  <div class="viewer-media"></div>
+  <div class="viewer-tools">
+    <button type="button" class="viewer-prev" aria-label="Previous result" aria-keyshortcuts="ArrowLeft">←</button>
+    <span class="viewer-count"></span>
+    <button type="button" class="viewer-next" aria-label="Next result" aria-keyshortcuts="ArrowRight">→</button>
+    <button type="button" class="viewer-motion" hidden>Play</button>
+    <button type="button" class="viewer-zoom" aria-label="Zoom in" aria-keyshortcuts="Plus -">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
+    </button>
+    <a class="original" target="_blank" rel="noopener" aria-label="Open full image in a new tab">Full size ↗</a>
+  </div>
+  <p id="viewer-caption" class="viewer-caption" aria-live="polite" aria-atomic="true"></p>
+</dialog>
+<script src="../assets/photos.js"></script>
+<script src="compare.js"></script>
+<script src="opening.js"></script>
+</body>
+</html>

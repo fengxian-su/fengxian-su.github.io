@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fengxian Su’s finite-strain fracture study at USTC. Compare three models of damage during pre-stretch and see how crack-tip refinement changes the result.">
+  <title>Damage during pre-stretch · Fengxian Su</title>
+  <link rel="icon" href="../../assets/fs.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="study.css">
+  <script defer src="study.js"></script>
+<link rel="stylesheet" href="../../assets/project-nav.css">
+<script src="../../assets/project-nav.js" defer></script>
+</head>
+<body>
+<main class="case-study">
+  <nav class="home-link" aria-label="Page navigation">
+    <a href="../../#fracture">← Fengxian Su</a>
+    <a href="../../files/Fengxian_Su_CV.pdf">CV ↗</a>
+  </nav>
+  <header class="stretch-story">
+    <p class="meta">USTC · Department of Modern Mechanics · With Prof. Heng’an Wu · November 2025 – August 2026</p>
+    <h1>Does the sheet start out damaged?</h1>
+    <p class="bio">Before studying a fast crack in a hydrogel, researchers stretch the sheet to store energy. If the simulation weakens the sheet during this step, the crack starts in a different material state. I tested how much of that damage came from the notch.</p>
+
+    <figure class="sheet-comparison" aria-labelledby="sheet-caption">
+      <img src="specimen.svg" width="300" height="236" alt="A square sheet pulled vertically. The notch runs halfway in from the left edge. The orange dot marks its tip.">
+      <div>
+        <table class="damage-bars" aria-describedby="damage-scale">
+          <caption>Peak damage after 5% pre-stretch</caption>
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">With notch</th><th scope="col">No notch</th></tr>
+          </thead>
+          <tbody>
+            <tr class="at2">
+              <th scope="row">AT2</th>
+              <td><span style="--peak:51.7853%">0.518</span></td>
+              <td><span style="--peak:13.6498%">0.136</span></td>
+            </tr>
+            <tr class="at1">
+              <th scope="row">AT1</th>
+              <td><span style="--peak:17.3146%">0.173</span></td>
+              <td><span style="--peak:0%">0.000</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="damage-scale">Each bar runs from 0 (intact) to 1 (fully damaged). Fracture energy <i>G</i><sub>c</sub> = 0.4 in model units.</p>
+      </div>
+      <figcaption id="sheet-caption">Removing the notch eliminated the damage predicted by <b>AT1</b>. In <b>AT2</b>, the peak fell from 0.518 to 0.136 and shifted from the tip to a corner. <a href="#notch-check">Compare the two sheets at other stretches →</a></figcaption>
+    </figure>
+  </header>
+
+  <section id="comparison">
+    <h2>Why do the models disagree?</h2>
+    <p>I ran 465 quasi-static simulations with RACCOON on the MOOSE framework. I stretched each sheet in small steps, neglecting inertia. At every point the model predicts a damage value <i>d</i>. I tracked the highest value anywhere in the sheet.</p>
+    <p><strong>AT2</strong> can accumulate damage under any tensile load. <strong>AT1</strong> requires the stored tensile energy per unit volume to reach a threshold. In <strong>PF-CZM</strong>, I can set the threshold independently of the energy needed to grow a crack. The mesh controls how finely I can resolve the peak at the tip.</p>
+
+    <figure class="explorer" id="notch-check" aria-labelledby="plot-caption">
+      <div id="mesh-check">
+      <div id="comparison-tools" hidden>
+        <div class="settings">
+          <fieldset>
+            <legend>Fracture energy <i>G</i><sub>c</sub></legend>
+            <div class="options">
+              <label><input type="radio" name="energy" value="low" checked><span>0.4</span></label>
+              <label><input type="radio" name="energy" value="high"><span>0.8</span></label>
+            </div>
+          </fieldset>
+          <fieldset id="mesh-settings">
+            <legend>PF-CZM tip mesh</legend>
+            <div class="options">
+              <label><input type="radio" name="mesh" value="matched" checked><span>Matched</span></label>
+              <label><input type="radio" name="mesh" value="coarse"><span>Coarser</span></label>
+            </div>
+          </fieldset>
+          <div class="line-key" id="line-key" hidden>
+            <span>Notched</span><span>No notch</span>
+          </div>
+        </div>
+        <label class="compare"><input type="checkbox" id="geometry">Compare with an unnotched sheet (AT1 and AT2)</label>
+        <div class="results">
+          <svg id="plot" viewBox="0 0 440 264" role="img" aria-labelledby="plot-title plot-desc">
+            <title id="plot-title">Maximum damage during pre-stretch</title>
+            <desc id="plot-desc">Use the pre-stretch slider to read each model’s peak damage in the notched sheet. A dotted line marks the comparison cutoff of 0.05. Gaps indicate unavailable results.</desc>
+            <g class="axes">
+              <text x="42" y="15">Maximum damage</text>
+              <path d="M42 34H418M42 124H418M42 214H418" />
+              <g text-anchor="end">
+                <text x="33" y="38">1.0</text>
+                <text x="33" y="128">0.5</text>
+                <text x="33" y="218">0</text>
+              </g>
+              <g text-anchor="middle">
+                <text x="42" y="235">0</text><text x="136" y="235">2</text>
+                <text x="230" y="235">4</text><text x="324" y="235">6</text>
+                <text x="418" y="235">8</text>
+                <text x="230" y="258">Pre-stretch (%)</text>
+              </g>
+              <path class="threshold" d="M42 205H418"/>
+            </g>
+            <path id="cursor" d="M0 26V220"/>
+            <g id="curves"></g>
+          </svg>
+          <div class="readout">
+            <div class="selection">
+              <label for="stretch">Pre-stretch</label>
+              <output for="stretch" id="selected" aria-live="off">5%</output>
+            </div>
+            <input id="stretch" type="range" min="0" max="7" value="4" step="1" aria-describedby="plot-caption">
+            <p class="hint">Tap the plot or use the arrow keys on the slider.</p>
+            <dl id="models" aria-live="polite" aria-atomic="true">
+              <div class="at2"><dt>AT2</dt><dd id="at2"></dd></div>
+              <div class="at1"><dt>AT1</dt><dd id="at1"></dd></div>
+              <div class="pf"><dt>PF-CZM</dt><dd id="pf"></dd></div>
+            </dl>
+            <table id="paired" hidden aria-label="Peak damage by model and sheet" aria-live="polite" aria-atomic="true">
+              <thead>
+                <tr><th scope="col">Model</th><th scope="col">Notched</th><th scope="col">No notch</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" class="at2">AT2</th><td id="tip-at2"></td><td id="plate-at2"></td></tr>
+                <tr><th scope="row" class="at1">AT1</th><td id="tip-at1"></td><td id="plate-at1"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="interpretation" id="observation" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <noscript>
+        <table>
+          <caption>Maximum damage at 5% pre-stretch with matched tip refinement</caption>
+          <thead><tr><th>Fracture energy</th><th>AT2</th><th>AT1</th><th>PF-CZM</th></tr></thead>
+          <tbody>
+            <tr><td>0.4</td><td>0.518</td><td>0.173</td><td>0.003</td></tr>
+            <tr><td>0.8</td><td>0.165</td><td>0.018</td><td>0.000</td></tr>
+          </tbody>
+        </table>
+        <p>At the lower fracture energy, removing the notch lowered the AT2 peak from 0.518 at the tip to 0.136 at a corner. The AT1 peak fell from 0.173 to zero.</p>
+        <p>At 7% pre-stretch, refining the tip mesh raised peak PF-CZM damage from 0.000 to 0.199 at <i>G</i><sub>c</sub> = 0.4 and from 0.000 to 0.013 at <i>G</i><sub>c</sub> = 0.8.</p>
+      </noscript>
+      </div>
+      <figcaption id="plot-caption">Each point represents a run that completed all 25 loading steps. The targets shown here go up to 8% pre-stretch. A gap means the run stopped early or I did not test that target. I use the dotted line at <i>d</i> = 0.05 to compare models. Crossing it does not establish that the crack has started to grow. Fracture energy is in model units.</figcaption>
+    </figure>
+  </section>
+
+  <section id="refinement">
+    <h2>Could a coarse grid hide damage at the tip?</h2>
+    <p>In my original comparison, the PF-CZM elements at the notch tip were four times as wide as those in AT1 and AT2. I ran 72 additional PF-CZM cases to test how much that mattered. The plot above combines this follow-up with the AT1 and AT2 runs from the original 465.</p>
+    <figure class="mesh-effect" aria-labelledby="mesh-effect-caption">
+      <table>
+        <caption>Peak PF-CZM damage at 7% pre-stretch</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tip mesh</th>
+            <th scope="col"><i>G</i><sub>c</sub> = 0.4</th>
+            <th scope="col"><i>G</i><sub>c</sub> = 0.8</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="mesh-sample" aria-hidden="true"></span>Original</th>
+            <td>0.000</td><td>0.000</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="mesh-sample fine" aria-hidden="true"></span>Matched to AT1 and AT2</th>
+            <td><strong>0.199</strong></td><td>0.013</td>
+          </tr>
+        </tbody>
+      </table>
+      <figcaption id="mesh-effect-caption">The squares illustrate the change in element width over the same area. At the lower fracture energy, refining the tip alone took the peak from zero to nearly 0.2. <a href="#mesh-check">Check both meshes at 7% →</a></figcaption>
+    </figure>
+    <p>For the notched sheet at <i>G</i><sub>c</sub> = 0.4, the first completed samples above my 0.05 cutoff were <strong>3% for AT2, 5% for AT1 and 7% for PF-CZM</strong> with matched tip meshes. This ordering tells me when to check the starting state of a simulation. A physical fracture threshold would require measurements on the hydrogel.</p>
+    <details class="method">
+      <summary>Model settings and the PF-CZM estimate</summary>
+      <p>The full study included pre-stretch targets up to 30%. I chose two fracture energies here to compare model behavior. For a derivation of the three models, see <a href="https://doi.org/10.3390/ma14081913">Navidtehrani, Betegón and Martínez-Pañeda (2021)</a>. Their implementation uses Abaqus. I used RACCOON for the finite-strain study.</p>
+      <p>I modeled the upper half of a symmetric sheet with a 60 × 30 base mesh, a shear modulus of 31.2 kPa and Poisson’s ratio of 0.45. For the runs plotted here I chose a phase-field length ℓ of 0.02 mm and set the PF-CZM energy density threshold ψ<sub>c</sub> = <i>G</i><sub>c</sub>/(2ℓ). Doubling <i>G</i><sub>c</sub> from 0.4 to 0.8 raised ψ<sub>c</sub> from 10 to 20 in model units.</p>
+      <p>At the lower fracture energy, the refined PF-CZM run reached 0.0447 at 6% stretch, just below the cutoff. A run targeting 20% stopped at 6.4% with damage already at 0.0746. This partial result helps locate the crossing but is excluded from the plot.</p>
+      <p>At <i>G</i><sub>c</sub> = 0.8, AT2 passed the cutoff by 4% and AT1 by 6%. PF-CZM was still just below it at 8% with peak damage of 0.0485 on the matched mesh.</p>
+    </details>
+  </section>
+
+  <section id="icces">
+    <h2>ICCES 2026 · Hong Kong</h2>
+    <div class="conference">
+      <div>
+        <p>I presented this work in August 2026 and wrote the proceedings chapter as sole author. The chapter covers the original 465 runs. The additional mesh comparison above is a follow-up.</p>
+        <p><strong>Fengxian Su.</strong> A RACCOON-Based Diagnostic Study of AT1, AT2, and PF-CZM Phase-Field Fracture under Finite Pre-Stretch.</p>
+        <p class="meta"><i>Computational and Experimental Simulations in Engineering</i>. Springer, in press.<br>DOI 10.1007/978-3-032-41740-4_36</p>
+        <p class="project-links"><a href="#notch-check">Compare the two sheets at 5% →</a><a href="mailto:fengxian@berkeley.edu?subject=ICCES%202026%20paper%20request">Request the paper ↗</a></p>
+      </div>
+      <figure>
+        <a href="../../images/icces-talk.jpg"><img src="../../images/icces-talk.jpg" width="824" height="592" loading="lazy" alt="Fengxian Su giving the oral presentation at ICCES 2026 in Hong Kong"></a>
+      </figure>
+    </div>
+  </section>
+  <footer class="article-nav">
+    <a href="../../#pub-icces">← Publications</a>
+    <a href="../fracture/">Cut-cell fracture at Berkeley →</a>
+  </footer>
+</main>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

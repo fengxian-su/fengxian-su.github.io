@@ -1,0 +1,286 @@
+/* Photographs keep their original aspect ratios in the full-screen viewer. */
+.cycling { --gutter: clamp(7px, 1.15vw, 12px); max-width: 1016px; }
+.weekend-intro {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: clamp(26px, 5vw, 52px);
+  align-items: center;
+}
+.weekend-intro .bio { margin: 0; font-size: clamp(18px, 1.8vw, 20px); line-height: 1.5; }
+.weekend-intro .meta { display: flex; gap: 2px 16px; flex-wrap: wrap; flex-direction: column; }
+.weekend-intro .meta span { white-space: nowrap; }
+.cycling .weekend { gap: clamp(16px, 2.5vw, 28px); }
+.cycling .weekend h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: clamp(25px, 3vw, 30px);
+}
+.weekend h2 span { font: 15px/1.45 var(--sans); letter-spacing: 0; color: var(--link); }
+.weekend figcaption span { display: block; margin-top: 6px; color: var(--text); font: 17px/1.52 var(--serif); }
+.weekend figcaption a { text-decoration: underline; text-underline-offset: .16em; }
+@media(max-width:740px) {
+  .weekend-intro { grid-template-columns: minmax(0,1fr); gap: 15px; }
+  .weekend-intro .meta { flex-direction: row; }
+  .weekend figcaption span { font-size: 16px; }
+  .weekend h2 span { font-size: 14px; }
+}
+.cycling .shot {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 6px;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.cycling .shot img { height: 100%; object-fit: cover; }
+.weekend, .race-pair, .club-photos {
+  display: grid;
+  gap: var(--gutter);
+}
+.weekend { grid-template-columns: 8fr 9fr; }
+.weekend figure { min-width: 0; }
+.weekend figure:first-child .shot { aspect-ratio: 4 / 3; }
+.weekend figure:last-child .shot { aspect-ratio: 3 / 2; }
+
+.club-photos { grid-template-columns: 1fr 1.2fr 1.4fr; margin-bottom: 20px; }
+.club-photos figure { min-width: 0; }
+.club-photos .shot { height: clamp(132px, 20.5vw, 190px); }
+.club-photos .shot img { object-position: 50% 56%; }
+.club-photos figure:first-child img { scale: 1.2; transform-origin: 47% 62%; }
+.cycling .club-side figcaption .shot { display: inline; text-decoration: underline; text-underline-offset: .18em; }
+.cycling .recognition { font: 15px/1.5 var(--sans); }
+.cycling section p.recognition { margin-top: 17px; }
+/* A jump from the trainer race keeps the eight-bike setup above the heading. */
+#virtual-race { scroll-margin-top:min(38svh,260px); }
+
+/* Riding routes follow the tracks in Fengxian's own ride logs. */
+.route-picks { display: flex; gap: 24px; border-bottom: 1px solid var(--line); }
+.route-picks button {
+  padding: 9px 1px 12px;
+  color: var(--muted);
+  font: 15px/1.4 var(--sans);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.route-picks button:hover, .route-picks button[aria-pressed="true"] { color: var(--link); border-color: currentColor; }
+.route-picks button { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 12px; text-align:left; }
+.route-picks button span { font:22px/1.2 var(--title); font-variant-numeric:tabular-nums; }
+.ride { padding-top: 24px; }
+.ride .route { width: 100%; max-height: 228px; display: block; overflow: visible; }
+.route use { fill: none; stroke-linejoin: round; stroke-linecap: round; stroke-width: 3.6; }
+.route .line-base { stroke: #cedfe6; }
+#hainan .line-base { fill: #f2f8f9; }
+.route .route-line { stroke: var(--link); }
+.route .stops { fill: #fff; stroke: var(--link); stroke-width: 3; }
+.route .stops circle:first-child { fill: var(--link); }
+.route .labels { fill: var(--text); font: 17px var(--sans); }
+#shanghai .route use { stroke-width: 7; }
+#shanghai .stops { stroke-width: 6; }
+#shanghai .labels { font-size: 33px; }
+.stats {
+  margin: 22px 0 0;
+  padding: 18px 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 16px;
+  border-block: 1px solid var(--line);
+}
+.stats dt { color: var(--muted); font: 14px/1.5 var(--sans); }
+.stats dd { margin: 4px 0 0; color: var(--ink); font: 27px/1.14 var(--title); }
+.stats dd span { font-size: .73em; }
+@media (max-width: 680px) {
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .stats dd { font-size: 25px; }
+  .club-photos { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 18px; gap: 13px var(--gutter); }
+  .club-photos figure { margin-top: 0; }
+  .club-photos figure:last-child { grid-column: span 2; }
+  .club-photos .shot { aspect-ratio: 1.17; height: auto; }
+  .club-photos figure:last-child .shot { aspect-ratio: 16/9; }
+}
+@media (max-width: 530px) {
+  .weekend { grid-template-columns: 1fr; gap: 14px; }
+  .cycling .weekend figure + figure { margin-top: 0; }
+  .weekend figure:first-child .shot { aspect-ratio: 1.8; }
+  .weekend figure:first-child img { object-position: 50% 87%; }
+  .route-picks { gap: 18px; }
+  .route-picks button { font-size: 14px; }
+  .route-picks button span { display:block; width:100%; font-size:20px; }
+  .cycling figcaption { margin-top: 6px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .route-line { stroke-dasharray: 1; }
+  .ride.in-view .route-line { animation: trace-ride 1.5s ease-out; }
+  @keyframes trace-ride { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .cycling .shot img { transition: transform .3s ease; }
+  @media (hover:hover) {
+    .cycling .shot:hover img { transform: scale(1.035); }
+  }
+}
+/* Place and result are always visible. The selected race shows the full pair. */
+.race-spread { margin-top:22px; }
+.race-picks{display:grid}
+.race-picks button{text-align:left;padding:8px 0 10px;color:var(--muted);font:14px/1.4 var(--sans);border-bottom:1px solid var(--line)}
+.race-picks b{display:block;font:clamp(19px,2.4vw,23px)/1.25 var(--title);margin-top:2px}
+.race-picks button:is(:hover,[aria-pressed="true"]) {border-color:var(--link);color:var(--link);box-shadow:0 1px var(--link)}
+.race-picks button:is(:hover,[aria-pressed="true"]) b{color:var(--link)}
+.race-photos { min-width:0; }
+.cycling figure.race-set{margin-top:0}
+.cycling .race-set:not([hidden]) + .race-set:not([hidden]) { margin-top:22px; }
+.race-pair{grid-template-columns:1fr 1.15fr;grid-template-rows:minmax(0,1fr);height:clamp(185px,32vw,304px)}
+.race-pair.portrait-first{grid-template-columns:.59fr 1fr}
+.race-pair .shot img{object-position:50% 48%}
+.race-pair.portrait-first .shot:first-child img{object-position:50% 41%}
+.race-set figcaption{min-height:3em;color:var(--text);font:17px/1.54 var(--serif);margin-top:13px}
+.race-set figcaption a{text-decoration:underline;text-underline-offset:.17em}
+#road .race-pair{grid-template-columns:.74fr 1fr;height:clamp(158px,45vw,378px)}
+#road .shot:last-child img{object-position:50% 6%}
+#zipeng .race-pair{grid-template-columns:1.26fr 1fr}
+.drafting{max-width:44rem}
+.drafting summary{display:inline-flex;align-items:center;min-height:44px;gap:8px;color:var(--link);font:600 14px/1.5 var(--sans)}
+.drafting summary::before{content:"+";font-size:18px;line-height:1}
+.drafting[open] summary::before{content:"−"}
+.drafting summary:hover{text-decoration:underline;text-underline-offset:.18em}
+.drafting p{font:16px/1.55 var(--serif);color:var(--text);margin:0 0 10px}
+.cycling .club-side{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;margin-top:26px}
+.club-side > *{min-width:0}
+.cycling .club-side h3,.cycling .club-side figure{margin-top:0}
+.club-side p{line-height:1.52}
+.cycling blockquote{margin:24px 0 0;border-left:2px solid #9db6c7;color:#1a4d70;padding:3px 0 3px 19px;max-width:37em;font:italic 20px/1.46 var(--serif)}
+.cycling cite{display:block;margin-top:7px;font:13px/1.5 var(--sans);color:var(--muted)}
+.challenge {border-block:1px solid var(--line);padding:24px 0}
+.jersey-picks{display:flex;gap:5px 14px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.jersey-picks button{padding:6px 0;color:var(--muted);border-bottom:2px solid transparent;font:14px/1.4 var(--sans)}
+.jersey-picks button:is(:hover,[aria-pressed="true"]){border-color:var(--link);color:var(--link)}
+.jerseys .shot{aspect-ratio:2.5;background:#fff}
+.cycling .jerseys .shot img{object-fit:contain}
+.jerseys figcaption{min-height:3em}
+#partners p{max-width:44em}
+#partners p a{text-decoration:underline;text-underline-offset:.16em}
+@media(min-width:741px){
+ .race-spread{display:flex;align-items:start;gap:clamp(20px,3.25vw,34px)}
+ .race-picks{flex:0 0 clamp(138px,17vw,172px)}
+ .race-picks button:first-child{padding-top:0}
+ .race-photos{flex:1}
+ .race-pair{height:auto;aspect-ratio:2.74}
+ #road .race-pair{height:auto;aspect-ratio:1.82}
+ #huangshan .race-pair{aspect-ratio:2.1}
+ #zipeng .race-pair{aspect-ratio:2.59}
+}
+@media(max-width:740px){
+ .race-picks{grid-template-columns:repeat(6,minmax(0,1fr));border:none;gap:6px 8px;margin-bottom:17px}
+ .race-picks button{grid-column:span 2;padding:4px 0 8px;border-bottom-color:var(--line);font-size:13px}
+ .race-picks button:nth-child(n+4){grid-column:span 3}
+ .race-picks b{font-size:clamp(16px,4.5vw,19px)}
+ .cycling .club-side{grid-template-columns:1fr;gap:16px}
+ .race-set figcaption{min-height:4.5em;font-size:16px}
+ .jerseys figcaption{min-height:0}
+ .jersey-picks{gap:6px 15px}
+ .cycling blockquote{font-size:18px}
+}
+@media(max-width:585px){
+ .race-pair{height:clamp(126px,39vw,230px);grid-template-columns:.9fr 1fr}
+ .race-pair.portrait-first{height:clamp(164px,48vw,278px);grid-template-columns:.69fr 1fr}
+ .race-set figcaption{min-height:0}
+ .jersey-picks{gap:0 10px}
+ .jersey-picks button{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .race-set:not([hidden]){animation:reveal-race .23s ease-out}
+ @keyframes reveal-race{from{opacity:.5;transform:translateY(2px)}to{opacity:1;transform:none}}
+}
+
+/* The club's field notes and logistics photo stay together. */
+.trip-plan { display:grid; grid-template-columns:minmax(0,.63fr) minmax(0,1fr); align-items:center; gap:clamp(22px,3vw,34px); margin-top:30px; }
+.cycling .trip-plan :is(figure,h3) { margin-top:0; }
+.trip-plan .shot { aspect-ratio:.9; }
+.trip-plan .shot img { object-position:center 60%; }
+.cycling .trip-plan blockquote { margin-block:17px; font-size:19px; }
+.cycling .trip-plan + .club-side { padding-top: 24px; border-top: 1px solid var(--line); }
+#regroup { margin: 13px 0 16px; border-block: 1px solid var(--line); padding: 4px 0 12px; }
+#regroup :is(fieldset, p) { font: 14px/1.55 var(--sans); color: var(--text); }
+#regroup fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+#regroup legend { padding: 0; float: left; line-height: 44px; margin-right: 14px; }
+#regroup label { display: inline-flex; min-height: 44px; align-items: center; gap: 5px; cursor: pointer; }
+#regroup label + label { margin-left: 11px; }
+#regroup label:has(:checked), #regroup strong { color: var(--link); }
+#regroup input { margin: 0; width: 16px; height: 16px; accent-color: var(--link); cursor: pointer; }
+.arrival-times { margin: 7px 0 12px; font: 13px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+.arrival-times > div { display:grid; grid-template-columns: 58px minmax(0,1fr) 58px; gap:8px; align-items:center; }
+.arrival-times > div + div { margin-top:4px; }
+.arrival-times span { text-align:right; }
+.arrival-times i { display:block; height:5px; background:#e8edf0; border-radius:3px; }
+.arrival-times i::before { content:""; display:block; height:100%; width:var(--time); background:var(--link); border-radius:inherit; }
+.arrival-times div + div i::before { background:#a55a21; }
+@media(prefers-reduced-motion:no-preference) {
+  .arrival-times i::before { transition:width .2s ease-out; }
+}
+@media(forced-colors:active) {
+  .arrival-times i::before { background:CanvasText; forced-color-adjust:none; }
+}
+@media(max-width:740px){
+  .trip-plan { grid-template-columns:1fr; gap:16px; }
+  .trip-plan figure { grid-row:2; }
+  .trip-plan .shot { aspect-ratio:2.15; }
+  .cycling .trip-plan blockquote { font-size:18px; }
+}
+@media(max-width:470px),(min-width:741px) and (max-width:805px) {
+  #regroup legend { float:none; line-height:1.5; padding-top:6px; }
+  #regroup label + label { margin-left:16px; }
+}
+
+/* Each photo selection has a corresponding leg or stop on the tracing. */
+.ride-intro { display:flex; align-items:baseline; gap:6px 16px; margin-bottom:10px; flex-wrap:wrap; }
+.cycling .ride-intro h3 { margin:0; }
+.cycling .ride-intro .meta { margin:0; font-size:14px; }
+.ride > p { max-width:44em; }
+.route-spread { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.14fr); gap:32px; margin-top:23px; align-items:center; }
+.route-spread .route { max-height:none; }
+@media(min-width:701px){ .route-spread { min-height:394px; } }
+.route-focus { stroke:var(--link); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+#hainan .route.focused .route-line { stroke:transparent; }
+#hainan .route.focused .stops circle:first-child, #shanghai .route.focused .stops circle:first-child { fill:white; }
+#shanghai .route.focused .stops circle.marked { stroke:#b45d16; fill:#ffd59d; r:16; }
+#hainan .route.focused .stops circle.marked { stroke:#b45d16; fill:#ffd59d; r:7; }
+.route .labels text.marked { fill:#8a430d; font-weight:700; }
+.waypoints { display:flex; gap:0 18px; justify-content:center; flex-wrap:wrap; margin-top:13px; }
+.waypoints button { padding:10px 0 8px; border-bottom:2px solid transparent; font:14px/1.4 var(--sans); color:var(--muted); }
+.waypoints button:is(:hover,[aria-pressed=true]) { border-color:currentColor; color:var(--link); }
+#shanghai .waypoints { display:grid; grid-template-columns:repeat(3,1fr); gap:6px 12px; }
+.cycling .route-photo { margin:0; }
+.cycling .route-photo:not([hidden]) + .route-photo:not([hidden]) { margin-top:20px; }
+.route-photo .shot { background:#f5f7f8; }
+.route-photo .shot img { aspect-ratio:auto; height:auto; object-fit:contain; max-height:330px; }
+.route-photo figcaption { min-height:3em; }
+.cycling .route-photo .shot:hover img { transform:none; }
+#west-coast .shot { width:fit-content; margin-inline:auto; background:transparent; }
+#west-coast .shot img { width:auto; max-width:100%; }
+#west-coast figcaption { text-align:center; }
+#east-coast { max-width:334px; margin-inline:auto; }
+#east-coast .shot + .shot { margin-top:7px; }
+#campus-photo .shot { margin:auto; width:min(100%,330px); background:none; position:relative; }
+#campus-photo .shot.cropped { width:min(100%,calc(330px * var(--ratio))); aspect-ratio:var(--ratio); }
+#campus-photo .shot.cropped img { position:absolute; width:var(--w); height:auto; max-height:none; top:var(--top); left:var(--left); border-radius:0; transform:none; }
+#campus-photo figcaption { text-align:center; }
+@media(max-width:700px){
+  .route-spread { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .route-spread > div:first-child { width:min(100%,400px); margin-inline:auto; }
+  #shanghai .waypoints { gap:2px 10px; }
+  .route-spread .route { max-height:230px; }
+  .waypoints { margin-top:5px; }
+  .waypoints button { min-height:40px; }
+  .route-photo figcaption { min-height:0; }
+}
+@media(prefers-reduced-motion:no-preference){
+  .route-photo:not([hidden]) { animation:reveal-race .2s ease-out; }
+}
+.route .map-hit { fill:transparent; stroke:none; pointer-events:all; cursor:pointer; touch-action:manipulation; }
+.route.pickable .labels text { cursor:pointer; touch-action:manipulation; }
+.route.pickable .labels text:hover { fill:var(--link); text-decoration:underline; }
+.cycling :is(.race-set,.jerseys,.route-photo) .shot { touch-action:pan-y pinch-zoom; }
+#road .shot:first-child img { object-position:34% 44%; }
+@media (pointer:coarse) {
+  .jersey-picks button, .waypoints button, .route-picks button { min-height:44px; }
+}

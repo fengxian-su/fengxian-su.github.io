@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fengxian Su’s Berkeley thesis on adaptive cut-cell fracture. Follow a crack from a notch, compare two force curves and see why a fast crack can be harder to predict.">
+<title>Can a grid follow a growing crack? · Fengxian Su</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="lab/figures.css">
+<link rel="stylesheet" href="methods.css">
+<noscript><style>
+  #dynamic a[href^="../../simulations/#soft-"], #cutcell .grid-guide {display:none}
+</style></noscript>
+<link rel="icon" href="../../assets/fs.svg">
+<link rel="stylesheet" href="../../assets/project-nav.css">
+<script src="../../assets/project-nav.js" defer></script>
+</head>
+<body>
+<main class="case-study fracture">
+<nav class="home-link" aria-label="Page navigation">
+  <a href="../../#fracture">← Fengxian Su</a>
+  <a href="../../files/Fengxian_Su_CV.pdf">CV ↗</a>
+</nav>
+
+<header id="berkeley" class="crack-story">
+  <p class="meta">UC Berkeley · Computational Solid Mechanics Laboratory · Undergraduate thesis</p>
+  <h1>Can a grid follow a growing crack?</h1>
+  <p class="bio">The tip of a crack needs a fine grid. But where should the small cells go if the crack can turn or split? I built a solver that uses the first signs of damage to decide where to refine the grid.</p>
+
+  <figure class="tip-sequence" aria-labelledby="tip-sequence-caption">
+    <figcaption id="tip-sequence-caption">The same 4.5 mm window at the notch as the loading pins move apart</figcaption>
+    <ol role="list">
+      <li>
+        <img src="lab/tip_0.005.webp" width="630" height="405" alt="The gray notch ends in a patch of fine square cells. The grid is coarse farther ahead.">
+        <div><b>0.005 mm</b> Small cells surround the end of the gray notch.</div>
+      </li>
+      <li>
+        <img src="lab/tip_0.305.webp" width="630" height="405" alt="A red patch appears at the end of the notch. New fine cells extend to its right.">
+        <div><b>0.305 mm</b> Damage builds up in <em>red</em>. The solver splits cells ahead of the tip.</div>
+      </li>
+      <li>
+        <img src="lab/tip_0.345.webp" width="630" height="405" alt="Two blue edges enclose a new opening that extends rightward into the red band.">
+        <div><b>0.345 mm</b> The two <em>blue</em> crack faces separate. The gap is shown at true scale.</div>
+      </li>
+    </ol>
+  </figure>
+
+  <p class="crack-result">In this three-hole plate, my solver used <strong>6.3%</strong> as many unknowns as a fitted COMSOL model on average. The <a href="#curves">force curves</a> differed by <strong>0.17%</strong> over 400 loading steps. A harder test is whether two grids predict the same <a href="#path-check">turn in a fast crack</a>.</p>
+</header>
+<section id="cutcell">
+  <h2>What happens when a boundary cuts through a cell?</h2>
+  <p>A fitted mesh puts cell edges along the outline of a part. In the <a href="https://csml.berkeley.edu/Abstract/J21a.html">cut-cell method of Pande, Papadopoulos and Babuška (2021)</a>, that outline can cross a square grid. I extended this idea to fracture, where every new stretch of crack creates two boundaries.</p>
+  <p class="grid-guide"><strong>Drag the flower across the grid.</strong> Watch the two enlarged cells. In the red cell, triangles tell the solver how much material to integrate over. In the blue cell, the arrows project outside nodes onto the boundary, where the solver enforces a prescribed value.</p>
+  <figure class="ccd" data-grid="13 12" data-flower="3.3 0.12 5" data-at="6.06 5.93" data-focus="36 -36">
+        <div class="ccd-stage">
+          <svg class="ccd-main" viewBox="0 0 540 500" role="img" aria-label="A flower-shaped body on a fixed grid of 13 by 12 squares. Drag the shape or use the arrow keys. Home resets it. Cells inside it are full, cells its boundary crosses are cut: on the upper, Neumann half of the boundary the part of each cut cell inside the body is divided into triangles; on the lower, Dirichlet half the exterior nodes are joined by arrows to their projection points on the boundary."></svg>
+          <p class="ccd-tip" aria-hidden="true">Drag the shape or use the arrow keys</p>
+        </div>
+        <div class="ccd-side">
+          <div class="ccd-card ccd-n" aria-label="The cell marked N, cut by the Neumann part of the boundary">
+            <div class="ccd-pic">
+              <svg class="ccd-zoom" viewBox="0 0 160 160" aria-hidden="true"></svg>
+              <p><b data-v="tri"></b><br><b data-v="frac"></b> of the cell</p>
+            </div>
+            <div class="ccd-text">
+              <h3><b>N</b>Neumann cell<span>cut, then integrate</span></h3>
+              <math display="block"><msubsup><mi>K</mi><mrow><mi>i</mi><mi>j</mi></mrow><mi>e</mi></msubsup><mo>=</mo><munder><mo>∑</mo><mi>T</mi></munder><msub><mo>∫</mo><mi>T</mi></msub><mo>∇</mo><msub><mi>N</mi><mi>i</mi></msub><mo>·</mo><mo>∇</mo><msub><mi>N</mi><mi>j</mi></msub><mrow><mspace width="0.17em"/><mi mathvariant="normal">d</mi><mi>A</mi></mrow></math>
+              <div class="ccd-mat"><math><msup><mi>𝐊</mi><mi>e</mi></msup><mo>=</mo></math><div class="ccd-kb"><table class="ccd-k" aria-label="The element matrix of the cell, four by four"><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></table></div></div>
+            </div>
+          </div>
+          <div class="ccd-card ccd-d" aria-label="The cell marked D, cut by the Dirichlet part of the boundary">
+            <div class="ccd-pic">
+              <svg class="ccd-zoom" viewBox="0 0 160 160" aria-hidden="true"></svg>
+              <p>whole square,<br>2 × 2 points</p>
+            </div>
+            <div class="ccd-text">
+              <h3><b>D</b>Dirichlet cell<span>project, then impose</span></h3>
+              <p>The equation of exterior node <b data-v="node"></b> becomes</p>
+              <math display="block"><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>N</mi><mi>i</mi></msub><mrow><mo stretchy="false">(</mo><mover accent="true"><mrow style="padding-top:.12em"><mi>𝐱</mi></mrow><mo stretchy="false">¯</mo></mover><mo stretchy="false">)</mo></mrow><msub><mi>u</mi><mi>i</mi></msub><mo>=</mo><mover accent="true"><mrow style="padding-top:.12em"><mi>u</mi></mrow><mo stretchy="false">¯</mo></mover><mrow><mo stretchy="false">(</mo><mover accent="true"><mrow style="padding-top:.12em"><mi>𝐱</mi></mrow><mo stretchy="false">¯</mo></mover><mo stretchy="false">)</mo></mrow></math>
+              <p class="ccd-w"><math><msub><mi>N</mi><mi>i</mi></msub><mo>=</mo></math><span data-v="w"></span><span data-v="w"></span><span data-v="w"></span><span data-v="w"></span></p>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <span class="ccd-key"><i class="k-full"></i>full cell</span>
+          <span class="ccd-key"><i class="k-n"></i>Neumann cut cell</span>
+          <span class="ccd-key"><i class="k-d"></i>Dirichlet cut cell</span>
+          <span class="ccd-key"><i class="k-in"></i>interior node</span>
+          <span class="ccd-key"><i class="k-ex"></i>exterior node</span>
+          <span class="ccd-key"><i class="k-pr"></i>projection</span>
+          <span class="ccd-key"><i class="k-q"></i>integration point</span>
+        </figcaption>
+        <noscript><p class="cap">The picture is drawn by a script: it needs JavaScript.</p></noscript>
+      </figure>
+  <div class="lab-actions"><button type="button" data-reset-grid>Reset shape ↺</button><a class="grid-static" href="lab/ellipse-tip.png">Compare the two grids at a hole ↗</a><a href="#phase">Next · Let a crack grow ↓</a></div>
+  <details id="ellipse" class="earlier-run tip-check">
+    <summary>Why I checked the tip of an elliptical hole</summary>
+    <div class="tip-layout">
+      <div>
+        <p>I started with an elastic plate containing a long, narrow hole. My cut-cell solution and a body-fitted solution agreed within 1% over the general region. At the tip of the ellipse, where displacement changes rapidly, the difference was almost 17%.</p>
+        <table>
+          <caption>Relative difference in displacement between solutions</caption>
+          <thead><tr><th scope="col">Comparison</th><th scope="col">General</th><th scope="col">Tip</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Initial meshes</th><td>0.881%</td><td>16.89%</td></tr>
+            <tr><th scope="row">Matched interpolation order and local cell counts</th><td>0.298%</td><td>7.59%</td></tr>
+            <tr><th scope="row">Further tip refinement</th><td aria-label="Not evaluated">—</td><td><strong>0.12%</strong></td></tr>
+          </tbody>
+        </table>
+        <p>After refining both meshes, I compared displacements at 36,948 common points near the tip. The solutions had stabilized at different cell counts. Their relative difference fell to <strong>0.12%</strong>. Neither simulation supplies an exact solution.</p>
+      </div>
+      <figure>
+        <div class="tip-labels" aria-hidden="true"><span>Cut cells</span><span>Body-fitted</span></div>
+        <div class="tip-view" role="img" aria-label="Two meshes at the same elliptical tip. The blue curve crosses a square grid on the left. On the right the elements bend to follow it.">
+          <span><img loading="lazy" src="lab/ellipse-tip.png" width="2850" height="1515" alt="" draggable="false"></span>
+          <span><img loading="lazy" src="lab/ellipse-tip.png" width="2850" height="1515" alt="" draggable="false"></span>
+        </div>
+        <label hidden>Compare meshes at the tip<input type="range" min="0" max="100" value="50"></label>
+        <figcaption>The same 0.06 mm square at the tip of a 32∶1 ellipse. <a href="lab/ellipse-tip.png">See both meshes at full resolution ↗</a></figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+<section id="phase">
+  <h2>Where will the plate break?</h2>
+  <p>Pull the pins apart. A crack starts at the notch on the left and turns toward the large hole. A second crack forms on the far side. To find that path, I solve for a <strong>phase field</strong>, a map of damage that runs from 0 in intact material to 1 in fully damaged material.</p>
+  <p><span id="phase-guide" hidden><strong>Drag the slider</strong> to increase the displacement and move the dashed line across the red band to sample the damage. </span>As the first crack approaches the hole, the plate releases stored elastic energy and spends energy creating new surfaces. At 0.45 mm of pin travel, the remaining elastic energy and the fracture energy are nearly equal.</p>
+  <button type="button" id="load-phase" data-src="lab/phase-demo.js" hidden>Load interactive plate</button>
+  <figure class="pfa" role="group" aria-label="The damage field of a holed plate, load step by load step: a band of damage runs from the notch into the large hole, and later a second band starts on the other side of the hole. Under the picture the damage along a dashed line across the band, and the elastic and fracture energy of the plate."
+        data-run="lab/quarter.bin" data-energy="lab/quarter_energy.json" data-view="32.5 58.05 66.4 19.5"
+        data-line="12 65.1 2.5" data-busy="57 112 337 400"
+        data-geometry='{"width":65,"height":120,"notch":[0,64.75,10,65.25],"holes":[[36.5,51,10],[20,20,5],[20,100,5]]}'>
+        <div class="pfa-pic">
+          <img class="pfa-still" src="lab/band_wide.webp" width="1600" height="672" alt="The damage field between the notch and the large hole of the plate: a dark red band, a fraction of a millimetre wide, runs from the end of the notch to the right and bends down towards the hole, fading to white on both sides; its tip has not yet reached the hole" loading="lazy" decoding="async">
+          <div class="pfa-live" aria-hidden="true"></div>
+          <i class="pfa-o pfa-cut" aria-hidden="true"></i>
+          <span class="pfa-o pfa-l pfa-notch" aria-hidden="true">notch</span>
+          <span class="pfa-o pfa-l pfa-hole" aria-hidden="true">hole</span>
+          <span class="pfa-o pfa-mm" aria-hidden="true">5&nbsp;mm</span>
+          <span class="pfa-o pfa-key" aria-hidden="true"><span class="pf-scale">damage <math><mi>d</mi><mo>=</mo><mn>0</mn></math><i></i>1</span></span>
+          <p class="pfa-o pfa-tip" aria-hidden="true">Move the dashed line to sample the damage</p>
+        </div>
+        <div class="pfa-row">
+          <div class="pfa-plot">
+            <p><b>Damage <math><mi>d</mi></math> along the dashed line</b></p>
+            <div class="pfa-g pfa-prof"></div>
+          </div>
+          <div class="pfa-plot">
+            <p><b>Energy of the plate, N&nbsp;mm</b> <span class="k-el">elastic</span> <span class="k-fr">fracture</span></p>
+            <div class="pfa-g pfa-en"></div>
+          </div>
+        </div>
+        <div class="pfa-bar"></div>
+        <figcaption><span class="pfa-moving">The first crack reaches the large hole and a second starts on its far side
+        (65&nbsp;×&nbsp;120&nbsp;mm plate, <math><msub><mi>ℓ</mi><mn>0</mn></msub></math>&nbsp;=&nbsp;0.25&nbsp;mm).</span><span class="pfa-fixed">The damage band extends from the notch toward the large hole.</span></figcaption>
+      </figure>
+  <div class="lab-actions checkpoints" hidden aria-label="Saved load steps">
+    <button type="button" data-step="0">Intact plate</button>
+    <button type="button" data-step="90">From the notch</button>
+    <button type="button" data-step="112">At the hole</button>
+    <button type="button" data-step="400">Second crack</button>
+  </div>
+  <p class="note">This earlier calculation represents the crack as a band of damage. In the calculation below, I cut through the heavily damaged cells to form two faces. I can then measure the gap or <a href="../../simulations/#opening">apply fluid pressure to the faces</a>.</p>
+</section>
+<section id="benchmarks">
+  <h2>Can a smaller model reproduce the force curve?</h2>
+  <p>I compared the force on the loading pins in two simulations of the same three-hole plate. The COMSOL reference has two fine strips along the expected paths. My solver refines cells around the advancing tips and coarsens the grid behind them. Watch what happens on the far side of the hole when the second crack begins.</p>
+  <div class="bench-choices" role="group" aria-label="Compare the three-hole plate calculations" hidden>
+    <button type="button" aria-controls="adaptive-run" aria-pressed="true">Adaptive grid</button>
+    <button type="button" aria-controls="curves" aria-pressed="false">Force curves</button>
+    <button type="button" aria-controls="reference" aria-pressed="false">Fitted mesh</button>
+  </div>
+  <div id="adaptive-run">
+    <figure class="case-figure">
+      <video muted playsinline controls preload="none" poster="lab/cut_crack.jpg" src="lab/cut_crack.mp4" width="1600" height="900" aria-label="The plate, an enlarged view of the growing crack and the live force, error and model size histories"></video>
+      <figcaption>Blue lines mark the new crack faces. At 1.28 mm of pin displacement, the close-up switches to the far side of the large hole, where the second crack will start.</figcaption>
+    </figure>
+    <div class="lab-actions landmarks" hidden>
+      <button type="button" data-load="66">First peak</button>
+      <button type="button" data-load="90">First crack opening</button>
+      <button type="button" data-load="340">Second peak</button>
+      <button type="button" data-load="350">Second crack opening</button>
+      <button type="button" data-load="400">Final curves</button>
+    </div>
+  </div>
+  <div id="curves">
+    <div class="curve-static">
+      <table>
+        <caption>Reaction force and cut-cell model size at seven of the 400 load steps</caption>
+        <thead><tr><th scope="col">Pin travel (mm)</th><th scope="col">Cut cells (N)</th><th scope="col">COMSOL (N)</th><th scope="col">Cut-cell unknowns</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0.330</th><td>626.289</td><td>626.360</td><td>23,082</td></tr>
+          <tr><th scope="row">0.450</th><td>275.462</td><td>275.425</td><td>47,278</td></tr>
+          <tr><th scope="row">0.490</th><td>169.446</td><td>169.541</td><td>47,885</td></tr>
+          <tr><th scope="row">0.530</th><td>69.896</td><td>71.748</td><td>52,262</td></tr>
+          <tr><th scope="row">1.700</th><td>125.575</td><td>126.063</td><td>45,116</td></tr>
+          <tr><th scope="row">1.750</th><td>42.275</td><td>42.099</td><td>73,810</td></tr>
+          <tr><th scope="row">2.000</th><td>4.290</td><td>4.893</td><td>52,551</td></tr>
+        </tbody>
+      </table>
+      <p class="project-links"><a href="#force-summary">Compare all 400 steps ↓</a><a href="#adaptive-run">Watch the simulation ↑</a></p>
+    </div>
+    <div class="bench-values">
+      <div><span>Pin displacement</span><strong data-value="mm"></strong></div>
+      <div><span>Cut cells</span><strong data-value="force"></strong></div>
+      <div><span>COMSOL</span><strong data-value="reference"></strong></div>
+      <div><span>Cut-cell unknowns</span><strong data-value="dofs"></strong></div>
+    </div>
+    <div class="curve-comparison">
+    <figure class="force-plot">
+      <svg role="img" aria-label="Reaction force for both calculations and their signed difference in newtons. The two curves almost coincide, with peaks near 0.33 and 1.70 millimeters." id="force-history"></svg>
+      <input type="range" id="load-step" min="1" max="400" value="66" step="1" aria-label="Pin displacement, in steps of 0.005 millimeters">
+      <figcaption>
+        <span class="plot-choices" role="group" aria-label="Lower plot">
+          <button type="button" id="plot-difference" aria-pressed="true" aria-controls="force-history">Force difference</button>
+          <button type="button" id="plot-size" aria-pressed="false" aria-controls="force-history">Model size</button>
+        </span>
+        <span id="plot-guide">Drag along the displacement axis (mm). The lower plot subtracts the COMSOL force from the cut-cell force.</span>
+      </figcaption>
+    </figure>
+    <figure class="step-figure" hidden>
+      <div class="step-heading"><b id="step-label"></b><span id="step-location"></span></div>
+      <div class="step-window">
+        <canvas id="step-view" width="1052" height="426" role="img" aria-label="Close-up from the original simulation"></canvas>
+        <span id="step-status">Loading mesh…</span>
+        <button type="button" id="load-step-view" hidden>Show the mesh at this step</button>
+      </div>
+      <figcaption>Blue lines trace the crack faces. Red marks damage. From 1.280 to 1.305 mm, the film blends views of opposite sides of the hole.</figcaption>
+    </figure>
+    </div>
+    <div class="lab-actions curve-picks">
+      <button type="button" data-load="66">First peak</button>
+      <button type="button" data-load="98">Mesh close-up</button>
+      <button type="button" data-load="106">Largest force gap</button>
+      <button type="button" data-load="340">Second peak</button>
+      <button type="button" data-load="350">Most unknowns</button>
+      <button type="button" data-load="400">Last step</button>
+      <button type="button" data-jump>See this step in the film →</button>
+    </div>
+  </div>
+  <div id="reference">
+    <figure class="lens" role="group" aria-label="Body-fitted COMSOL mesh of the notched plate. A magnified view shows the elements around the notch."
+          style="--k:90;--zw:9.6" data-mesh="lab/comsol.bin" data-at="10.3 66.5" data-box="-1.2 -1.2 66.2 121.2"
+          data-geometry='{"width":65,"height":120,"notch":[0,64.75,10,65.25],"holes":[[36.5,51,10],[20,20,5],[20,100,5]]}'>
+          <div class="lens-map">
+            <img loading="lazy" src="lab/comsol_mesh_plate.webp" width="760" height="1380" draggable="false"
+              alt="A fitted mesh of a three-hole plate. Fine elements form two bands, one from the notch to the large hole and another from the hole to the edge.">
+            <span class="lens-box" aria-hidden="true"></span>
+            <span class="lens-tip" aria-hidden="true">Move over the plate to magnify the mesh</span>
+          </div>
+          <div class="lens-view">
+            <img loading="lazy" src="lab/comsol_mesh_zoom.webp" width="1536" height="1120" draggable="false"
+              alt="Close-up of the notch tip. Elements are much smaller along the anticipated crack path than above it.">
+            <div class="lens-live" aria-hidden="true"></div>
+            <span class="lens-note">COMSOL reference mesh</span>
+            <span class="lens-scale" aria-hidden="true"><i></i>1&nbsp;mm</span>
+          </div>
+        </figure>
+    <div class="lab-actions mesh-picks" hidden>
+      <button type="button" data-center="10.3 66.5">Near the notch</button>
+      <button type="button" data-center="36.5 61">Hole boundary</button>
+      <button type="button" data-center="40 90">Away from the crack</button>
+    </div>
+    <p class="note">The fitted mesh has 610,183 unknowns. Look at how the elements shrink along the two narrow bands. <span class="lens-help" hidden>Move the frame over the plate with a pointer or arrow keys.</span></p>
+  </div>
+  <p id="force-summary">Over 400 loading steps my model averaged <strong>38,473 unknowns</strong>, or <strong>6.3%</strong> of COMSOL’s 610,183. The relative L² difference between the full force curves was <strong>0.17%</strong>. The largest force gap was 1.85 N at 0.530 mm.</p>
+  <p>This comparison measures agreement between two numerical models. Counting the values each solver has to find tells us about model size. It does not measure running time.</p>
+  <p class="note">The COMSOL model lets a fully damaged band carry a small force. Raising its residual stiffness from 10<sup>−7</sup> to 10<sup>−5</sup> on the same mesh increased the difference from 0.17% to 4.73%. Both models use a finest spacing of ℓ₀/4 (0.0625 mm). The length ℓ₀ controls the width of the damage band. <a href="../../simulations/#adaptive">Compare the two crack models in motion →</a></p>
+  <details class="earlier-run">
+    <summary>Earlier comparison with a fixed grid</summary>
+    <p>I first implemented two-dimensional elasticity, then coupled it to a quasistatic phase-field model. This earlier test used a coarser COMSOL reference. I refined the grid in advance along the expected crack path.</p>
+    <figure class="case-figure"><a href="three-hole-benchmark.webp"><img src="three-hole-benchmark.webp" width="1750" height="1187" loading="lazy" alt="Five force–displacement curves and insets of fitted and fixed meshes for the same plate"></a>
+    <figcaption>The smallest cut-cell model used 18,892 degrees of freedom versus 53,309 in this earlier reference. The relative difference over the force curve was 1.14%.</figcaption></figure>
+  </details>
+</section>
+<section id="designs">
+  <h2>Did the hole move, or did the mesh change?</h2>
+  <p>Could a model trained on simulations learn more about the mesh than the plate? I moved the hole to eleven positions. At each position I generated four independent triangular meshes and recorded the first peak force on each.</p>
+  <figure class="mld" id="mesh-spread" data-heights="45 46 46.5 47 47.5 48 48.5 49 49.5 50 51" role="group" aria-label="Hole position, mesh geometry and first peak force">
+        <div class="mld-row">
+          <div class="mld-pane"><p class="mld-head">Fitted triangles</p>
+            <div class="mld-pic" data-stem="lab/fitted_"><img class="is-on" src="lab/fitted_48_0.webp" width="940" height="739" alt="Fitted triangle mesh of the design with the hole center at 48 mm" loading="lazy" decoding="async"></div></div>
+          <div class="mld-pane"><p class="mld-head">Cut cells on a shared grid</p>
+            <div class="mld-pic" data-stem="lab/cut_"><img class="is-on" src="lab/cut_48_0.webp" width="940" height="739" alt="Cut-cell grid of the design with the hole center at 48 mm" loading="lazy" decoding="async"></div></div>
+        </div>
+        <div class="mld-bar">
+          <button type="button" class="vplay mld-play" aria-label="Play hole positions" hidden></button>
+          <span class="mld-at">Hole center at <b>48.0</b> mm</span>
+          <span class="mesh-range">Four meshes <b>5.03 N</b></span>
+          <span class="design-range">Eleven designs <b>1.95 N</b></span>
+        </div>
+        <div class="range-plot" style="--reference:19.4996%">
+          <span class="force-axis" aria-hidden="true"><span>10 N</span><span>5</span><span>0</span></span>
+          <div class="mld-dots" role="group" aria-label="Range of first peak force from four fitted meshes at each hole position" aria-describedby="range-key">
+            <button type="button" data-i="0" data-spread="4.77" style="--bar:47.6520%" title="Hole center 45 mm, range 4.77 N" aria-label="Hole center 45 mm, range 4.77 N" aria-pressed="false" disabled><span>45</span></button>
+            <button type="button" data-i="1" data-spread="0.87" style="--bar:8.7090%" title="Hole center 46 mm, range 0.87 N" aria-label="Hole center 46 mm, range 0.87 N" aria-pressed="false" disabled><span>46</span></button>
+            <button type="button" data-i="2" data-spread="3.71" style="--bar:37.1283%" title="Hole center 46.5 mm, range 3.71 N" aria-label="Hole center 46.5 mm, range 3.71 N" aria-pressed="false" disabled><span>46.5</span></button>
+            <button type="button" data-i="3" data-spread="4.07" style="--bar:40.7445%" title="Hole center 47 mm, range 4.07 N" aria-label="Hole center 47 mm, range 4.07 N" aria-pressed="false" disabled><span>47</span></button>
+            <button type="button" data-i="4" data-spread="3.62" style="--bar:36.1774%" title="Hole center 47.5 mm, range 3.62 N" aria-label="Hole center 47.5 mm, range 3.62 N" aria-pressed="false" disabled><span>47.5</span></button>
+            <button type="button" data-i="5" data-spread="5.03" style="--bar:50.3310%" title="Hole center 48 mm, range 5.03 N" aria-label="Hole center 48 mm, range 5.03 N" aria-pressed="true" class="is-on" disabled><span>48</span></button>
+            <button type="button" data-i="6" data-spread="2.93" style="--bar:29.3040%" title="Hole center 48.5 mm, range 2.93 N" aria-label="Hole center 48.5 mm, range 2.93 N" aria-pressed="false" disabled><span>48.5</span></button>
+            <button type="button" data-i="7" data-spread="3.42" style="--bar:34.2104%" title="Hole center 49 mm, range 3.42 N" aria-label="Hole center 49 mm, range 3.42 N" aria-pressed="false" disabled><span>49</span></button>
+            <button type="button" data-i="8" data-spread="2.21" style="--bar:22.1384%" title="Hole center 49.5 mm, range 2.21 N" aria-label="Hole center 49.5 mm, range 2.21 N" aria-pressed="false" disabled><span>49.5</span></button>
+            <button type="button" data-i="9" data-spread="9.68" style="--bar:96.7526%" title="Hole center 50 mm, range 9.68 N" aria-label="Hole center 50 mm, range 9.68 N" aria-pressed="false" disabled><span>50</span></button>
+            <button type="button" data-i="10" data-spread="7.70" style="--bar:77.0478%" title="Hole center 51 mm, range 7.70 N" aria-label="Hole center 51 mm, range 7.70 N" aria-pressed="false" disabled><span>51</span></button>
+          </div>
+        </div>
+        <figcaption id="range-key"><span class="range-action" hidden>Select a bar to move the hole. </span>Each bar shows the highest minus the lowest peak force from four meshes at one position. The dashed line shows the range across all eleven positions in a separate fine-grid study.</figcaption>
+      </figure>
+  <p>At <strong>10 of 11 positions</strong>, changing the mesh alone produced a larger spread than moving the hole through all eleven positions in the refined COMSOL model. At 50 mm the spread reached <strong>9.68 N</strong>. Only the 46 mm case fell below the 1.95 N reference.</p>
+  <p>The pale red cells on the right mark where the hole crosses the fixed grid. Reusing that grid removes one source of variation between designs. I also tested whether <a href="#learning">a neural network could learn the difference</a> between two designs more accurately that way.</p>
+  <details class="earlier-run grid-note">
+    <summary>How much did the grid choice still matter?</summary>
+    <p>I subtracted the refined reference force from each cut-cell result. Across the eleven positions, the standard deviation of those differences was 2.04 N on the 0° grid shown here and 0.32 N on a 45° grid. The two configurations also differed in vertical offset and how I generated the grid.</p>
+    <p>Even the more consistent grid overpredicted the peak force by 16.7 N on average. The average overprediction on the 0° grid was 28.1 N.</p>
+  </details>
+  <details class="earlier-run" id="learning">
+    <summary>Does sharing a grid help a neural network predict a design change?</summary>
+    <p>Moving a hole can change how much a plate deforms. Shifting the grid can also change the computed answer. When two designs share a grid, some of that numerical error can cancel as I subtract the results.</p>
+    <p>In a separate study, I trained each network on ten pairs of designs that differed slightly in hole position or notch depth. Within each pair, I placed the grids independently or matched their origins. I tested the predictions on pairs of designs the network had never seen.</p>
+    <fieldset class="paired-study">
+      <legend>Training targets</legend>
+      <input type="radio" name="objective" id="pair-values" aria-controls="pair-results">
+      <label for="pair-values">Values only</label>
+      <input type="radio" name="objective" id="pair-both" aria-controls="pair-results" checked>
+      <label for="pair-both">Values and changes</label>
+      <div id="pair-results">
+        <table aria-describedby="pair-method">
+          <caption>Mean relative error in the predicted change. Shorter bars indicate smaller errors.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Prediction</th>
+              <th scope="col">
+                <svg viewBox="0 0 152 56" role="img" aria-label="Example of shifting both the grid and the hole">
+                  <path d="M1 2H61V54H1Z M91 2H151V54H91Z"/>
+                  <path class="mesh" d="M6 2V54 M16 2V54 M26 2V54 M36 2V54 M46 2V54 M56 2V54 M1 8H61 M1 18H61 M1 28H61 M1 38H61 M1 48H61 M92 2V54 M102 2V54 M112 2V54 M122 2V54 M132 2V54 M142 2V54 M91 4H151 M91 14H151 M91 24H151 M91 34H151 M91 44H151"/>
+                  <path class="shift" d="M67 28H85 M79 22L85 28L79 34"/>
+                  <circle cx="31" cy="33" r="8"/><circle cx="121" cy="23" r="8"/>
+                </svg>
+                Independent <span>grids</span>
+              </th>
+              <th scope="col">
+                <svg viewBox="0 0 152 56" role="img" aria-label="The hole moves by the same distance while the grid stays fixed">
+                  <path d="M1 2H61V54H1Z M91 2H151V54H91Z"/>
+                  <path class="mesh" d="M6 2V54 M16 2V54 M26 2V54 M36 2V54 M46 2V54 M56 2V54 M1 8H61 M1 18H61 M1 28H61 M1 38H61 M1 48H61 M96 2V54 M106 2V54 M116 2V54 M126 2V54 M136 2V54 M146 2V54 M91 8H151 M91 18H151 M91 28H151 M91 38H151 M91 48H151"/>
+                  <path class="shift" d="M67 28H85 M79 22L85 28L79 34"/>
+                  <circle cx="31" cy="33" r="8"/><circle cx="121" cy="23" r="8"/>
+                </svg>
+                Matched <span>grids</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-case="elastic_hole"><th scope="row">Displacement<small>Move a hole</small></th>
+<td class="grid-independent">
+<span class="loss-value" style="--error:10.71%">10.71%</span>
+<span class="loss-value_and_change" style="--error:18.61%">18.61%</span>
+</td>
+<td class="grid-paired">
+<span class="loss-value" style="--error:10.76%">10.76%</span>
+<span class="loss-value_and_change" style="--error:3.55%">3.55%</span>
+</td>
+</tr>
+<tr data-case="elastic_notch"><th scope="row">Displacement<small>Deepen a notch</small></th>
+<td class="grid-independent">
+<span class="loss-value" style="--error:4.46%">4.46%</span>
+<span class="loss-value_and_change" style="--error:9.74%">9.74%</span>
+</td>
+<td class="grid-paired">
+<span class="loss-value" style="--error:4.49%">4.49%</span>
+<span class="loss-value_and_change" style="--error:1.02%">1.02%</span>
+</td>
+</tr>
+<tr data-case="fracture_peak"><th scope="row">Peak force<small>Move a hole</small></th>
+<td class="grid-independent">
+<span class="loss-value" style="--error:79.21%">79.21%</span>
+<span class="loss-value_and_change" style="--error:79.29%">79.29%</span>
+</td>
+<td class="grid-paired">
+<span class="loss-value" style="--error:79.21%">79.21%</span>
+<span class="loss-value_and_change" style="--error:78.44%">78.44%</span>
+</td>
+</tr>
+          </tbody>
+        </table>
+        <div aria-live="polite" aria-atomic="true">
+          <p class="loss-value">When I trained on individual values alone, matching the grids made almost no difference to any of the three predictions.</p>
+          <p class="loss-value_and_change">Training on the differences improved both displacement predictions only when the grids matched. Changes in peak force during fracture remained hard to predict either way.</p>
+        </div>
+      </div>
+    </fieldset>
+    <p class="note" id="pair-method">I used two hidden layers of 24 units and 600 training steps. Both grid assignments used the same normalization and loss weights. I scored displacement at five points against analytical solutions. For peak force, I averaged two finer fracture simulations as a reference. The table reports mean relative L² errors in the changes.</p>
+  </details>
+</section>
+<section id="dynamic"><h2>When a crack outruns a shear wave</h2>
+<p>In a separate GPU simulation based on <a href="https://doi.org/10.1016/j.jmps.2025.106191">Tian and Gong’s work on crack dynamics in soft materials (2025)</a>, I stretched a sheet by 18% and held its edges fixed. The crack ran straight at about <strong>1.17 times the shear-wave speed</strong>. Then it swung from side to side for five cycles.</p>
+<figure class="case-figure">
+  <video controls playsinline muted preload="none" width="1280" height="804" poster="../../images/soft_oscillation_lab.jpg" src="../../videos/soft_oscillation_lab.mp4" aria-label="Simulation of a crack oscillating in a pre-stretched sheet"></video>
+  <figcaption>Follow the white gap from left to right. The grid moves with the sheet. Darker shading indicates higher strain-energy density. <a href="../../simulations/#soft-wave">Inspect the wavy path on the original grid →</a><noscript><a href="../../simulations/osc-late.webp">Wavy opening ↗</a> · <a href="../../simulations/grid-late.webp">Grid ↗</a></noscript></figcaption>
+</figure>
+<h3 id="path-check">Does the path hold up on a finer grid?</h3>
+<p>I kept the stretch, material and notch fixed. I halved the smallest grid spacing and the time step and increased the number of iterations per step. Both runs gave nearly the same speed along the straight section. The predicted paths then diverged.</p>
+<fieldset class="path-check">
+  <legend class="assist">Compare two grids at the same simulation time</legend>
+  <input class="assist" type="radio" name="path-time" id="path-early" aria-controls="pair-early">
+  <label for="path-early">Approach</label>
+  <input class="assist" type="radio" name="path-time" id="path-turn" aria-controls="pair-turn">
+  <label for="path-turn">At the fork</label>
+  <input class="assist" type="radio" name="path-time" id="path-late" aria-controls="pair-late" checked>
+  <label for="path-late">Later</label>
+  <div class="path-pair" id="pair-early">
+    <div><b>Original grid · h = 0.25ξ</b><img src="lab/path-025-early.svg" width="544" height="240" loading="lazy" alt="A single nearly straight crack advances along the dashed notch line."></div>
+    <div><b>Finer grid · h = 0.125ξ</b><img src="lab/path-0125-early.svg" width="544" height="240" loading="lazy" alt="The finer grid also shows a single straight crack."></div>
+    <p><b>t* = 168.00</b> Both tips are still close to the dashed line marking the height of the notch. <a href="../../simulations/#soft-straight">See the whole sheet at this instant →</a><noscript><a href="../../simulations/osc-first.webp">Whole sheet ↗</a> · <a href="../../simulations/grid-first.webp">Grid ↗</a></noscript></p>
+  </div>
+  <div class="path-pair" id="pair-turn">
+    <div><b>Original grid · h = 0.25ξ</b><img src="lab/path-025-turn.svg" width="544" height="240" loading="lazy" alt="Inside the circle, a single crack curves back toward the dashed line."></div>
+    <div><b>Finer grid · h = 0.125ξ</b><img src="lab/path-0125-turn.svg" width="544" height="240" loading="lazy" alt="In the same circle the finer calculation has two tips, one above the other."></div>
+    <p><b>t* = 191.04</b> Look inside the circles. One tip turns back up. On the finer grid, two tips are already moving apart.</p>
+  </div>
+  <div class="path-pair" id="pair-late">
+    <div><b>Original grid · h = 0.25ξ</b><img src="lab/path-025-late.svg" width="544" height="240" loading="lazy" alt="The crack dips, rises past the dashed notch line and turns down again."></div>
+    <div><b>Finer grid · h = 0.125ξ</b><img src="lab/path-0125-late.svg" width="544" height="240" loading="lazy" alt="Two diverging branches form a fork in the finer simulation."></div>
+    <p><b>t* = 206.40</b> The crack on the original grid follows a wavy path. On the finer grid it forks. The predicted path is still sensitive to resolution. <a href="../../simulations/#soft-bend">Locate this bend on the whole sheet →</a><noscript><a href="../../simulations/osc-turn.webp">Whole sheet ↗</a> · <a href="../../simulations/grid-turn.webp">Grid ↗</a></noscript></p>
+  </div>
+</fieldset>
+<details class="earlier-run path-method">
+  <summary>How to read these paths</summary>
+  <p>Both plots show the same patch of the undeformed sheet at the same time. The smallest grid spacing is h and the phase-field length is ξ. The scale bar spans 10ξ. One unit of t* is the time a shear wave takes to travel ξ. The dashed line marks the notch height, 5ξ above the center. Dark marks show grid points inside the cut. Lighter marks show damage of at least 0.5.</p>
+  <p>I fitted a straight line to horizontal tip position versus time from X = 80ξ to 180ξ, just before the region shown. The slopes gave <b>1.169</b> and <b>1.172</b> times the shear-wave speed on the original and finer grids, respectively.</p>
+  <p>I increased the number of damage solver sweeps per step from 8 to 13. The split was visible before the finer run first removed a collapsed cell at t* = 191.52. This comparison captures the combined effect of all three changes.</p>
+</details>
+<p class="path-conclusion">The straight-line speed held up. The later path did not. To isolate the cause of the fork, the next test would change the grid spacing, the time step and the number of solver sweeps one at a time.</p>
+<h3>Other geometries and loads</h3>
+<p class="note">The plate gives a quantitative benchmark. I use the other simulations to explore how geometry, stretch and pressure can change the crack path.</p>
+<nav class="specimens" aria-label="Five simulations from my thesis">
+  <a href="#benchmarks"><img src="lab/grid.webp" loading="lazy" alt="Fine cells in a narrow strip near the crack"><b>Adaptive grid</b><span>Follow the advancing tip</span></a>
+  <a href="../../simulations/#soft"><img src="lab/soft.webp" loading="lazy" alt="A wavy crack in a stretched sheet"><b>Soft sheets</b><span>Outrun a shear wave</span></a>
+  <a href="../../simulations/#pores"><img src="lab/pores.webp" loading="lazy" alt="The crack weaves through a field of holes"><b>Porous plates</b><span>Turn between 94 pores</span></a>
+  <a href="../../simulations/#lattice"><img src="lab/lattice.webp" loading="lazy" alt="A lattice of struts failing under load"><b>Lattices</b><span>Break strut by strut</span></a>
+  <a href="../../simulations/#hydraulic"><img src="lab/fluid.webp" loading="lazy" alt="Fluid pressure opens a crack between stiff layers"><b>Hydraulic fracture</b><span>Pressurize the faces</span></a>
+</nav>
+</section>
+<section id="ustc" class="lab-story">
+  <div>
+    <h2>Earlier work at USTC</h2>
+    <p>How much damage does a model predict before a crack begins to grow? At USTC, I worked with Prof. Heng’an Wu to compare three fracture models across 465 simulations. Even when I stretched the same sheet by the same amount, the models gave very different answers near the notch.</p>
+    <p class="project-links"><a href="../prestretch/">Compare the three models →</a></p>
+  </div>
+  <figure>
+    <a href="../prestretch/#icces"><img src="../../images/icces-talk.jpg" width="824" height="592" alt="Presenting the pre-stretch study at ICCES in Hong Kong" loading="lazy"></a>
+    <figcaption>My talk at ICCES · Hong Kong, August 2026.</figcaption>
+  </figure>
+</section>
+<section id="outputs"><h2>Research outputs</h2>
+<div class="thesis-credit">
+  <div>
+    <p>During my exchange at Stanford, I crossed the Bay to ask Prof. Panayiotis Papadopoulos how to mesh a crack whose path I couldn’t predict. Our conversation became my undergraduate thesis. I started the project in February 2026 and joined the Berkeley lab as a visiting student researcher that September.</p>
+    <ul class="refs" role="list">
+      <li><b>Fengxian Su</b> and P. Papadopoulos. A cut-cell finite element method with phase-field modeling for fracture simulation. Manuscript in preparation.</li>
+      <li><b>Fengxian Su.</b> <a href="../prestretch/#icces">A RACCOON-based diagnostic study of AT1, AT2, and PF-CZM phase-field fracture under finite pre-stretch.</a> <i>Computational and Experimental Simulations in Engineering</i>, ICCES 2026 proceedings, Springer, in press.</li>
+    </ul>
+    <p class="more"><a href="https://cutcell-fracture.github.io/">Full thesis site (password required) ↗</a></p>
+  </div>
+  <figure>
+    <img src="../../images/berkeley-lab.jpg" width="760" height="1013" loading="lazy" alt="Fengxian Su with Prof. Panayiotis Papadopoulos in his office at Berkeley">
+    <figcaption>With Prof. Papadopoulos at Berkeley.</figcaption>
+  </figure>
+</div>
+</section>
+
+<footer class="article-nav">
+  <a href="../../#fracture">← Back to homepage</a>
+  <a href="../../research/flames/">Ultrasonic flame extinction →</a>
+</footer>
+</main>
+<script src="lab/cutcell-demo.js"></script><script src="lab/mesh.js"></script><script src="lab/step-bar.js"></script><script src="methods.js"></script>
+<script src="lab/reference-lens.js"></script><script src="lab/benchmark-data.js"></script><script src="benchmark.js"></script>
+<script src="tip.js"></script>
+<script src="designs.js"></script>
+<script src="../../assets/site.js"></script></body></html>

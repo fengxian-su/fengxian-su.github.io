@@ -1,0 +1,103 @@
+/* Print only. Keep the same records as the web page, with a fresh sheet
+   for each of the three sections after the academic profile. */
+@page { margin: 13mm 14mm; }
+@media print {
+  :root { --ink:#162934; --muted:#374a55; --line:#c9d2d7; --link:#144d70; }
+  html, body, html:has(dialog[open]) { overflow:visible !important; height:auto; }
+  body { font:10.5pt/1.34 var(--serif); }
+  main.home { display:block; max-width:none; width:100%; padding:0; margin:0; }
+  .home *, .home *::before, .home *::after { animation:none !important; transition:none !important; box-shadow:none !important; }
+  dialog, dialog::backdrop, .home footer, .sections, .contact .envelope, .contact a:last-child,
+  .honor-preview, .honor-content, .honor-more > summary, .rank-note, .honor-list > h3,
+  .section-line > a, #research-tour, .project-links, .study-actions,
+  .mobile-product, .badge-product, .venture-photo, .album-nav, .album-sheet, .album figcaption,
+  .film-frame, .playback, .scene-caption { display:none !important; }
+  a { text-decoration:none; }
+  .home section + section { margin-top:14pt; }
+  .home #research, .home #publications, .home #innovation { break-before:page; margin-top:0; }
+  .home section > h2, .home .section-line h2, .home .section-line {
+    margin:0 0 8pt; font-size:19pt; gap:10pt; break-after:avoid;
+  }
+  .home .section-line h2 { margin:0; }
+  .home h2[data-byline]::after {
+    content:attr(data-byline); text-align:right; border:0; color:var(--muted);
+    font:9pt/1.4 var(--sans); letter-spacing:0;
+  }
+  .home h3, .home .meta { break-after:avoid; }
+  .home article, .pub, .education-table tr, .honor-row, .ride-roles > div { break-inside:avoid; }
+  .contents { display:block; min-height:0; border:none; }
+  .contents .contact { display:flex; justify-content:end; padding:0; margin:0; border:0; }
+  .contents .contact a:first-child { font:9pt/1.25 var(--sans); padding:0; }
+  .home .intro { display:grid; grid-template-columns:61pt minmax(0,1fr) 116pt; gap:12pt; padding:4pt 0 10pt; }
+  .intro .identity { display:block; }
+  .intro .portrait, .intro .landscape {
+    display:block; margin:0; width:100%; grid-row:1; grid-column:auto; align-self:center;
+  }
+  .intro .portrait { grid-column:1; }
+  .intro .landscape { grid-column:3; }
+  .identity h1 { font-size:25pt; }
+  .intro .identity h1 span { font-size:13pt; margin:0 0 0 .1em; display:inline-block; }
+  .identity p { font:10pt/1.25 var(--serif); margin-top:4pt; }
+  .identity p.application { font:9pt/1.3 var(--sans); margin-top:4pt; }
+  #education > h2 { margin-bottom:1pt; }
+  .education-table tr { grid-template-columns:40% minmax(0,1fr) 100pt; gap:9pt; padding:6pt 0; }
+  .education-table th { grid-template-columns:27pt 1fr; column-gap:7pt; }
+  .education-table .seal { height:27pt; width:27pt; }
+  .education-table th span { font-size:11pt; }
+  .education-table td:not(.when) { padding:0; }
+  .education-table td strong { font:600 9pt/1.25 var(--sans); }
+  .education-table small, .education-table .rank-info, .education-table td.when {
+    display:block; font:8.5pt/1.28 var(--sans); margin-top:2pt;
+  }
+  .education-table td.when { grid-column:3; grid-row:1; text-align:right; }
+  .education-table .rank-info { display:flex; gap:1pt 8pt; }
+  .rank-combined { display:inline; }
+  .home .honor-layout { display:block; }
+  .home .honor-label { display:contents; }
+  .honor-more::details-content { content-visibility:visible; display:block; }
+  .home .honor-row > summary {
+    display:grid; grid-template-columns:1.17fr 1fr 58pt; align-items:baseline;
+    gap:9pt; padding:3.5pt 0; min-height:0;
+  }
+  .home .honor-title { font:10pt/1.18 var(--title); letter-spacing:0; }
+  .home .honor-summary, .home .honor-year { display:block; font:8.5pt/1.27 var(--sans); }
+  .home .honor-summary { grid-column:2; }
+  .home .honor-year { grid-column:3; grid-row:1; max-width:none; white-space:nowrap; }
+  .home .honor-row > summary::after, .home .honor-title::after { content:none; }
+
+  /* Film controls become four labeled images in the original order. */
+  .home .study, .home .venture {
+    display:grid; grid-template-columns:159pt minmax(0,1fr);
+    gap:5pt 15pt; max-width:none; margin-inline:0;
+  }
+  .home .study { grid-template-areas:'film title' 'film body'; }
+  .home .study + .study, .home .venture + .venture { margin-top:12pt; padding-top:11pt; }
+  .home .field { font-size:8pt; line-height:1.25; margin:0 0 2pt; }
+  .home .study h3, .home .venture h3, .home .ride-roles h3 { font-size:15pt; line-height:1.1; }
+  .home .study .meta, .home .venture .meta { font:8.7pt/1.3 var(--sans); margin-top:3pt; }
+  .home .study-body p, .home .venture-story p:not(.meta), .home .ride-roles p { font:10pt/1.27 var(--serif); }
+  .home .study-body p + p, .home .venture-story p + p { margin-top:4pt; }
+  .reel { align-self:center; }
+  .reel .story-controls { display:block !important; margin:0; }
+  .reel .scenes { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6pt 5pt; }
+  .reel .chapter { display:block; font:8pt/1.2 var(--sans); color:var(--ink); }
+  .reel .chapter span { min-height:0; white-space:normal; }
+  .reel .chapter img { height:auto; aspect-ratio:4/3; margin-bottom:2pt; opacity:1; outline:none; border-radius:2pt; }
+  #fracture .chapter img { aspect-ratio:2/1; }
+  .reel .chapter::after { content:none; }
+  .home .venture { grid-template-areas:'album story'; align-items:center; }
+  .home .venture-story, .home .album { align-self:center; }
+  .home .album { display:grid; gap:5pt; }
+  .home .album figure { display:none; }
+  .home .album figure[data-print-photo] { display:block !important; }
+  .home .album figure a { visibility:visible; }
+  .home .album figure img { width:100%; height:75pt; object-fit:cover; border-radius:2pt; }
+  #photo-scimeet-eccsm img { object-position:50% 24%; }
+  #photo-scimeet-pitch img { object-position:50% 31%; }
+  #photo-matchbox-wristbands img { object-position:50% 70%; }
+  #photo-matchbox-expe img { object-position:50% 54%; }
+  .home .ride-grid { grid-template-columns:1fr 1.6fr 1fr; gap:5pt; }
+  .home .ride-grid a, .home .ride-grid img { height:108pt; border-radius:2pt; }
+  .home .ride-roles { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:10pt; gap:16pt; }
+  .home .ride-roles h3 { margin-bottom:5pt; }
+}

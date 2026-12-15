@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Fengxian Su’s USTC electromagnetism experiment. Tune a series RLC circuit and compare measured responses of aluminum alloy, brass and ferrite.">
+  <title>What a coil reveals about a metal rod · Fengxian Su</title>
+  <link rel="icon" href="../../assets/fs.svg">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="rlc.css">
+  <script src="rlc.js" defer></script>
+  <script src="rods.js" defer></script>
+  <script src="bench.js" defer></script>
+  <script src="ferrite.js" defer></script>
+<link rel="stylesheet" href="../../assets/project-nav.css">
+<script src="../../assets/project-nav.js" defer></script>
+</head>
+<body>
+<main class="case-study rlc">
+  <nav class="home-link" aria-label="Page navigation">
+    <a href="../../#walker">← Fengxian Su</a>
+    <a href="../../files/Fengxian_Su_CV.pdf">CV ↗</a>
+  </nav>
+  <header class="lab-story">
+    <div>
+      <h1>What a coil reveals about a metal rod</h1>
+      <p class="meta">Electromagnetism · USTC · Fall 2024</p>
+      <p class="bio">Which rod conducts electricity better?</p>
+      <p>I slid five rods into a 1,220-turn coil. Brass raised its resistance more than the aluminum alloy did. Measuring inductance as well revealed that the alloy conducted nearly twice as well.</p>
+      <div class="rod-pair" hidden>
+        <div class="rod-settings">
+          <label>Frequency <select id="rod-frequency" aria-controls="rod-bars L R"></select></label>
+          <span>Compared with the empty coil</span>
+        </div>
+        <fieldset>
+          <legend>Compare the readings</legend>
+          <label><input name="quantity" type="radio" value="2" checked>Resistance rise</label>
+          <label><input name="quantity" type="radio" value="1">Inductance drop</label>
+          <label><input name="quantity" type="radio" value="3">Conductivity</label>
+        </fieldset>
+        <div id="rod-bars" aria-live="polite" aria-atomic="true">
+          <div><span>Aluminum alloy</span><i aria-hidden="true"></i><b></b></div>
+          <div><span>Brass</span><i aria-hidden="true"></i><b></b></div>
+          <p></p>
+        </div>
+      </div>
+    </div>
+    <figure>
+      <video width="480" height="480" muted playsinline controls loop preload="none" src="bench.mp4" poster="rod-still.webp" aria-label="Four laboratory recordings of rods entering a coil next to the oscilloscope"></video>
+      <figcaption>Watch the oscilloscope trace as each rod enters the coil. The top row shows brass and aluminum alloy. The bottom row shows nickel–zinc ferrite and iron.</figcaption>
+    </figure>
+  </header>
+  <section id="tune">
+    <h2>Turn the ellipse into a line</h2>
+    <p>I wired the coil in series with a resistor and a capacitor. The oscilloscope plotted the source voltage against a signal proportional to the current. At resonance the signals lined up, and the ellipse collapsed into a straight line.</p>
+    <figure class="instrument" hidden>
+      <div class="scope">
+        <svg viewBox="0 0 360 280" role="img" aria-label="Normalized voltage plotted against current at 3 kHz">
+          <defs><pattern id="grid" x="5" y="15" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0H25" stroke="#395464" stroke-width="1" fill="none"/></pattern></defs>
+          <rect width="360" height="280" fill="url(#grid)"/>
+          <path d="M180 12V268M12 140H348" fill="none" stroke="#93aab4" stroke-width=".85"/>
+          <path id="trace" fill="none" stroke="#a0eed9" stroke-width="2.5" stroke-linejoin="round"/>
+          <text x="13" y="23">3 kHz</text><text x="187" y="23">Voltage</text><text x="347" y="157" text-anchor="end">Current</text>
+          <text x="13" y="263" id="phase"></text>
+        </svg>
+      </div>
+      <div class="controls">
+        <div class="samples" role="group" aria-label="Material inside the coil">
+          <button type="button" aria-pressed="false">Empty coil</button>
+          <button type="button" aria-pressed="true">Aluminum alloy</button>
+          <button type="button" aria-pressed="false">Brass</button>
+          <button type="button" aria-pressed="false">Ferrite</button>
+        </div>
+        <p>With aluminum alloy selected, tune until the ellipse becomes a line. Switch to brass and try again. The slider snaps near resonance.</p>
+        <div class="dial"><label for="capacitance">Capacitance</label><output for="capacitance" id="cap-value"></output></div>
+        <input id="capacitance" type="range" min="30" max="115" step="0.01" value="96.50">
+        <div class="dial"><span id="direction" role="status"></span><button type="button" id="auto">Tune to resonance</button></div>
+        <dl class="readings" aria-live="polite" aria-atomic="true">
+          <div><dt>Inductance <i>L</i></dt><dd id="inductance"></dd></div>
+          <div><dt>Coil resistance <i>R</i></dt><dd id="resistance"></dd></div>
+        </dl>
+      </div>
+      <figcaption>This reconstruction uses coil readings from my 3 kHz pilot test and assumes a 10 Ω series resistor. Both axes are normalized. At resonance, <i>L</i> = 1 / [(2π<i>f</i>)²<i>C</i>].</figcaption>
+    </figure>
+    <p>The capacitance that straightened the trace told me the coil’s inductance. At that setting, I divided the source voltage by the current to find the total resistance, then subtracted the known series resistance.</p>
+    <details class="bench">
+      <summary>Explore the instruments on my test bench</summary>
+      <figure class="bench-tour">
+        <div class="bench-photo" role="group" aria-label="Numbered instruments on the bench">
+          <img src="bench.png" width="500" height="379" loading="lazy" alt="The original setup, with two adjustable boxes at the front, an oscilloscope in the middle and the upright coil beside five rods on the right.">
+        </div>
+        <figcaption>
+          <p class="bench-hint" hidden>Choose a number in the photo.</p>
+          <ol class="bench-parts">
+            <li data-x="358" data-y="260"><b>Capacitance box</b> I turned these dials until the trace became a line.</li>
+            <li data-x="206" data-y="270"><b>Resistance box</b> I divided the voltage across this box by its resistance to get the current through the coil.</li>
+            <li data-x="297" data-y="124"><b>Oscilloscope</b> I used one voltage signal for each axis. The trace on the screen shows how far the two signals are out of step.</li>
+            <li data-x="77" data-y="230"><b>Bench multimeter</b> The meter gives a numerical reading of voltage. The oscilloscope shows how the signals line up.</li>
+            <li data-x="183" data-y="137"><b>Signal generator</b> I kept the frequency fixed while tuning the capacitor, then repeated the measurement at a different frequency.</li>
+            <li data-x="376" data-y="121"><b>Coil</b> Alternating current in 1,220 turns of wire created a changing magnetic field inside the tube.</li>
+            <li data-x="417" data-y="164"><b>Five rods</b> I tested copper, brass, aluminum alloy, iron and nickel–zinc ferrite. None needed an electrical connection to the circuit.</li>
+          </ol>
+          <div class="bench-pager" hidden>
+            <button type="button" aria-label="Previous instrument">←</button>
+            <span></span>
+            <button type="button" aria-label="Next instrument">→</button>
+          </div>
+        </figcaption>
+      </figure>
+    </details>
+  </section>
+  <section id="sweep">
+    <h2>Two rods, two ways to read the signal</h2>
+    <p>In a separate series of tests, I measured each rod at six frequencies. Each point shows how much the rod changed the reading relative to the empty coil at the same frequency.</p>
+    <figure class="measurement" hidden>
+      <div class="key"><span>Aluminum alloy</span><span>Brass</span></div>
+      <div class="plots">
+        <div><b>Inductance decrease (mH)</b><svg id="L" viewBox="0 0 360 198" role="img" aria-label="Decrease in inductance at six frequencies, larger for the aluminum alloy"></svg></div>
+        <div><b>Resistance increase (Ω)</b><svg id="R" viewBox="0 0 360 198" role="img" aria-label="Increase in effective resistance at six frequencies, larger for brass"></svg></div>
+      </div>
+      <div id="baseline">
+        <div class="lab-control"><label for="frequency">Frequency</label><input id="frequency" type="range" min="0" max="5" value="4" step="1" aria-controls="L R baseline-result"><output for="frequency" id="frequency-value">3.0 kHz</output></div>
+        <div class="results" aria-live="polite"></div>
+        <details id="reference-check">
+          <summary>Why measure the empty coil six times?</summary>
+          <div class="reference-pair">
+            <table class="resonance">
+              <caption>Capacitor setting at resonance and apparent inductance</caption>
+              <thead>
+                <tr><th scope="col">Sample</th><th scope="col">kHz</th><th scope="col"><i>C</i> (nF)</th><th scope="col"><i>L</i> (mH)</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Empty coil</th><td id="empty-f"></td><td id="empty-c"></td><td id="empty-l"></td></tr>
+                <tr><th scope="row">Aluminum alloy</th><td id="alloy-f"></td><td id="alloy-c"></td><td id="alloy-l"></td></tr>
+              </tbody>
+            </table>
+            <div>
+              <label><input type="checkbox" id="fixed-reference" aria-controls="empty-f empty-c empty-l baseline-result">Try using the 1.0 kHz reference every time</label>
+              <div id="baseline-result" role="status" aria-atomic="true">
+                <strong id="baseline-delta"></strong>
+                <p id="baseline-effect"></p>
+              </div>
+            </div>
+          </div>
+          <p class="small">I subtracted the empty coil’s inductance from the reading with the rod. I converted the capacitor settings on slide 54 of my presentation from µF to nF. The plots always use the matched readings from Table 3 of my report.</p>
+        </details>
+      </div>
+      <figcaption>Choose a point or move the slider. The lines connect measurements. The values in MS/m give the estimated conductivity in millions of siemens per meter.</figcaption>
+    </figure>
+    <p>At <span id="comparison-frequency">3.0 kHz</span>, the drop in inductance was <b id="gap-L">0.31 mH</b> greater for aluminum alloy. The rise in resistance was <b id="gap-R">4.3 Ω</b> greater for brass.</p>
+    <p>The changing magnetic field induces loops of current inside the rod. These eddy currents oppose the field change and dissipate energy, reducing the coil’s inductance and increasing its effective resistance.</p>
+    <p>In my model, the coil’s resistance rises and then falls as conductivity increases. Two conductivities can therefore give the same resistance. At each frequency I used both resistance and inductance to find the closest point on the model curve. The six estimates averaged <b>26.9 MS/m for the aluminum alloy</b> and <b>13.8 MS/m for brass</b>.</p>
+    <details>
+      <summary>Six measurements and the inferred conductivities</summary>
+      <div class="tables">
+        <table>
+          <caption>Aluminum alloy</caption>
+          <thead><tr><th scope="col">kHz</th><th scope="col">ΔL (mH)</th><th scope="col">ΔR (Ω)</th><th scope="col">σ (MS/m)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1.0</th><td>−5.10</td><td>+6.6</td><td>26.3</td></tr>
+            <tr><th scope="row">1.5</th><td>−5.37</td><td>+8.3</td><td>26.4</td></tr>
+            <tr><th scope="row">2.0</th><td>−5.61</td><td>+9.7</td><td>26.6</td></tr>
+            <tr><th scope="row">2.5</th><td>−5.70</td><td>+11.0</td><td>26.9</td></tr>
+            <tr><th scope="row">3.0</th><td>−5.95</td><td>+12.2</td><td>27.4</td></tr>
+            <tr><th scope="row">3.5</th><td>−6.11</td><td>+13.4</td><td>27.8</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>Brass</caption>
+          <thead><tr><th scope="col">kHz</th><th scope="col">ΔL (mH)</th><th scope="col">ΔR (Ω)</th><th scope="col">σ (MS/m)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1.0</th><td>−4.60</td><td>+8.6</td><td>13.3</td></tr>
+            <tr><th scope="row">1.5</th><td>−4.95</td><td>+11.1</td><td>13.3</td></tr>
+            <tr><th scope="row">2.0</th><td>−5.24</td><td>+13.0</td><td>13.5</td></tr>
+            <tr><th scope="row">2.5</th><td>−5.45</td><td>+15.0</td><td>13.9</td></tr>
+            <tr><th scope="row">3.0</th><td>−5.64</td><td>+16.5</td><td>14.3</td></tr>
+            <tr><th scope="row">3.5</th><td>−5.83</td><td>+18.2</td><td>14.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">I treated both conductors as having relative permeability near one. The conductivity estimates depend on the field model and the sample geometry. Their slight drift with frequency is one reason I report the average.</p>
+    </details>
+  </section>
+  <section id="ferrite">
+    <h2>What changed with ferrite?</h2>
+    <p>Nickel–zinc ferrite responds strongly to a magnetic field but carries very little current. In the 3 kHz pilot test it more than doubled the inductance, from 34.239 to 76.112 mH. Resistance rose by only 0.612 Ω.</p>
+    <p>In a separate sweep from 1 to 5 kHz, even the <b>empty coil</b> gave different readings, rising from 33.42 to 37.17 mH. The turns of wire also act as a small capacitor. Its effect grows with frequency.</p>
+    <p>I corrected for this effect and accounted for the finite length of the rod. My estimate of relative permeability, a measure of the material’s magnetic response, was <b>200 ± 20</b>. An independent magnetometer measurement gave 208.</p>
+    <details class="core-data" id="core-readings">
+      <summary>Compare nine frequencies and check the capacitance correction</summary>
+      <div class="core-pair">
+        <figure id="core-comparison" hidden>
+          <strong>Inductance added by the ferrite (mH)</strong>
+          <svg id="core-plot" viewBox="0 0 360 198" role="img" aria-label="Ferrite minus empty-coil inductance at nine frequencies" aria-describedby="core-result"></svg>
+          <div class="core-key">
+            <span>Measured</span>
+            <label><input type="checkbox" id="core-correct" aria-controls="core-plot core-result"> Show corrected estimates</label>
+          </div>
+          <figcaption id="core-result" aria-live="polite" aria-atomic="true"></figcaption>
+        </figure>
+        <table>
+          <caption>Apparent inductance at 0.05 A RMS, before correction</caption>
+          <thead><tr><th scope="col">kHz</th><th scope="col">Empty (mH)</th><th scope="col">Ferrite (mH)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1.0</th><td>33.42</td><td>70.5</td></tr>
+            <tr><th scope="row">1.2</th><td>33.53</td><td>70.7</td></tr>
+            <tr><th scope="row">1.4</th><td>33.69</td><td>70.8</td></tr>
+            <tr><th scope="row">1.6</th><td>33.70</td><td>71.2</td></tr>
+            <tr><th scope="row">1.8</th><td>33.70</td><td>71.5</td></tr>
+            <tr><th scope="row">2.0</th><td>33.75</td><td>72.0</td></tr>
+            <tr><th scope="row">3.0</th><td>34.45</td><td>76.1</td></tr>
+            <tr><th scope="row">4.0</th><td>35.53</td><td>82.4</td></tr>
+            <tr><th scope="row">5.0</th><td>37.17</td><td>91.9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">The nonlinear fit in my report gave an increase of <b>36.27 mH</b>. This comparison refits each column using <span class="core-equation">1/L = a + bf²</span>, assuming constant inductance and stray capacitance in each setup. It removes the fitted <i>bf²</i> term and inverts each result before subtracting the empty-coil value.</p>
+    </details>
+    <p>Iron conducts electricity and responds strongly to a magnetic field. For that case I used a finite element calculation to examine both effects together.</p>
+    <p class="more"><a href="../../honors/media/electromagnetism.webp">First prize in the USTC electromagnetism essay competition ↗</a></p>
+  </section>
+  <footer class="article-nav">
+    <a href="../../#award-electromagnetism">← Back to honors</a>
+    <a href="../flight/">A wing that folds as it flaps →</a>
+    <a href="../../research/flames/">Flame experiments →</a>
+  </footer>
+</main>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
