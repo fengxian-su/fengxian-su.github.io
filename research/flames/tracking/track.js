@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const zh = document.documentElement?.lang === 'zh-Hans';
+  const tr = (en, cn) => zh ? cn : en;
   const points = [
     [96, 59.031, 1.949, 318.13, 319.15, 230.95, 381.23, 419.26, 369.65],
     [99, 58.822, 1.892, 320.39, 319.26, 236.61, 379.82, 420.95, 369.65],
@@ -86,12 +88,12 @@
     const [n, a, ratio, x, y, lx, ly, rx, ry] = points[i];
     const blank = a === null;
     slider.value = i;
-    attr(slider, {'aria-valuetext':'Frame '+n+(blank?', no visible cap':', half-angle '+a.toFixed(1)+' degrees')});
+    attr(slider, {'aria-valuetext':zh?'第 '+n+' 帧'+(blank?'，火焰帽已不可见':'，半角 '+a.toFixed(1)+'°'):'Frame '+n+(blank?', no visible cap':', half-angle '+a.toFixed(1)+' degrees')});
     $('.tr-f').textContent = n;
     $('.tr-index').textContent = n+' / 255';
     $('.tr-theta').textContent = blank ? '—' : a.toFixed(1)+'°';
     $('.tr-ratio').textContent = blank ? '—' : ratio.toFixed(2);
-    hint.textContent = blank ? 'No cap is visible in frame 255, so neither quantity can be measured.' : hintText;
+    hint.textContent = blank ? tr('No cap is visible in frame 255, so neither quantity can be measured.', '第 255 帧已看不到火焰帽，无法测出半角和半径比。') : hintText;
     attr($('.tr-rule'),{d:'M'+sx(n)+' 12V161'});
     $('.tr-point').style.display = blank ? 'none' : '';
     $('.tr-layer').style.display = blank || !checkbox.checked ? 'none' : '';
@@ -114,7 +116,7 @@
       if (index === 48) update(0);
       timer = setInterval(() => { update(index+1); if(index===48) playback(false); },135);
     }
-    const action = active ? 'Pause frames' : 'Play frames';
+    const action = active ? tr('Pause frames', '暂停逐帧播放') : tr('Play frames', '逐帧播放');
     attr(play,{'aria-label':action,title:action});
     attr(play.querySelector('path'),{d:active?'M4 2H8V16H4ZM11 2H15V16H11Z':'M4 2 16 9 4 16Z'});
   }
@@ -134,5 +136,7 @@
   });
   chart.addEventListener('pointermove',e=>{ if(chart.hasPointerCapture(e.pointerId)) seek(e); });
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) playback(false); });
-  update(0);
+  const start=typeof location!=='undefined' && location.hash==='#tracking' && location.search
+    ? new URLSearchParams(location.search).get('trace') : null;
+  update(/^\d{1,2}$/.test(start) && +start<points.length ? Number(start) : 0);
 })();

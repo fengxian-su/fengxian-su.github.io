@@ -59,7 +59,7 @@
   grid-template-columns:minmax(0, 1fr);
   place-items:center;
   overflow:hidden;
-  background:#f5f6f6;
+  background:white;
   cursor:zoom-in;
   border-radius:3px;
 }
@@ -86,6 +86,10 @@
   box-shadow:0 0 0 .6px #eaa419b0;
   mix-blend-mode:multiply;
   pointer-events:none;
+}
+/* A yellow outline is visible on the athletics certificate's deep red paper. */
+.marked-notice[data-dark]::after {
+  background:transparent; mix-blend-mode:normal; box-shadow:0 0 0 2px #ffe56a;
 }
 .awaiting-photo .marked-notice::after, .viewer-media[data-unavailable] .marked-notice::after,
 .viewer-media[aria-busy="true"] .marked-notice::after { display:none; }
@@ -123,6 +127,26 @@
 .honor-media.is-ready figure > a,
 .honor-media.is-ready figure img { height:var(--photo-size); }
 .honor-media.is-ready figure img { max-height:none; }
+/* A scholarship is a single dated spread. Its English page lines up with
+   the Chinese page down to the table rows. No additional slider per language. */
+.bilingual-sheet {
+  display:block;
+  position:relative;
+  width:min(100%,calc(var(--photo-size) * var(--spread-ratio)));
+  margin:auto;
+  overflow:hidden;
+}
+.honor-media figure .bilingual-sheet img,
+.honor-media.is-ready figure .bilingual-sheet img {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+}
+.honor-media figure[data-sheet-kind] > a { border-radius:0; }
+.english-leaf { display:none; }
+.honor-media figure[data-sheet-kind=stack] img { object-position:center center; }
+.honor-media figure > a:focus-visible { outline-offset:-2px; }
 .marked-notice[data-sideways] { overflow:hidden; }
 .honor-media figure > a, .honor-image-state { grid-area:1/1; }
 .honor-media .awaiting-photo img { opacity:0; }
@@ -185,15 +209,20 @@
 .honor-transport { display:flex; align-items:center; color:var(--link); }
 .honor-transport button { display:grid; place-items:center; min-width:36px; min-height:40px; font:20px/1 var(--sans); }
 .honor-transport button:hover { background:#eff4f7; border-radius:3px; }
+.honor-rotation svg { width:15px; height:15px; fill:currentColor; }
+.honor-rotation:not(.stopped) .play-symbol, .honor-rotation.stopped .pause-symbol { display:none; }
 @media screen and (min-width:961px) {
   /* Reserve the two columns before the carousel script is ready. */
   .honor-layout {
     display:grid;
-    grid-template-columns:minmax(0, 1.32fr) minmax(0, 1fr);
+    grid-template-columns:clamp(456px, 48%, 512px) minmax(0, 1fr);
     align-items:start;
-    gap:clamp(30px, 4.5vw, 64px);
-    --photo-size:clamp(310px, min(43vw, 64vh), 515px);
+    gap:clamp(24px, 2.5vw, 34px);
+    --photo-size:clamp(340px, min(40vw, 62vh), 424px);
   }
+  .honor-layout .honor-title { font-size:17.5px; }
+  .honor-layout .honor-summary { font-size:12.5px; }
+  .honor-layout .honor-year { font-size:12.5px; white-space:nowrap; }
   .honor-layout .honor-row > summary {
     grid-template-columns:minmax(0, 1fr) auto;
     padding:10px 8px 10px 10px;
@@ -208,17 +237,43 @@
   .is-split .honor-row > .honor-content { display:none; }
   .is-split .honor-preview { position:sticky; top:16px; }
   .honor-preview .honor-content { padding-bottom:0; }
-  .honor-preview .honor-controls { padding-right:90px; }
+  .honor-preview .honor-controls { padding-right:126px; }
 }
-@media screen and (min-width: 961px) and (max-width: 1090px) {
-  .honor-title { font-size:16.5px; }
-  .honor-summary { font-size:12.5px; }
+@media screen and (min-width: 961px) and (max-width: 1119px) {
+  .honor-layout .honor-title { font-size:16.5px; }
+  .honor-layout .honor-summary { font-size:12px; white-space:normal; }
   .honor-layout { column-gap:26px; }
+  .honor-layout .honor-row > summary { padding-inline:7px 2px; column-gap:6px; }
 }
 @media screen and (max-width:960px) {
   .honor-row > summary { min-height:46px; }
   .honor-row .honor-controls { border:0; justify-content:center; }
   .honor-row .honor-media:not(.honor-series) .honor-controls { display:none; }
+  .honor-row .honor-media.is-ready { margin-top:5px; }
+  .honor-row .honor-media.is-ready .honor-controls { grid-row:1; }
+  .honor-row .honor-media.is-ready figure { grid-row:2; }
+  .honor-media.is-ready figure[data-sheet-kind=stack] {
+    --photo-size:clamp(320px,min(155vw,72svh),620px);
+  }
+}
+@media screen and (max-width:580px) {
+  /* Reflow both leaves of the same file for a phone. The same cached SVG
+     supplies both panels and the uninterrupted full-width comparison. */
+  .honor-media figure[data-sheet-kind=parallel],
+  .honor-media.is-ready figure[data-sheet-kind=parallel] { grid-template-rows:auto; }
+  .honor-media.is-ready figure[data-sheet-kind=parallel] > a { height:auto; container-type:normal; }
+  .honor-media figure .bilingual-sheet { width:min(100%,402px); }
+  .honor-media figure .bilingual-sheet img,
+  .honor-media.is-ready figure .bilingual-sheet img { width:var(--spread-size); max-width:none; }
+  .bilingual-sheet .english-leaf {
+    display:block; width:100%; margin-top:10px;
+    aspect-ratio:var(--leaf-ratio);
+    background-repeat:no-repeat;
+    background-position:right top;
+    background-size:var(--spread-size) auto;
+  }
+  .awaiting-photo .english-leaf { visibility:hidden; }
+  .honor-summary { white-space:normal; }
 }
 @media screen and (max-width:540px) {
   .honor-title { font-size:17px; }

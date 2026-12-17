@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="email=no">
   <title>Fengxian Su · 苏凤贤</title>
-  <meta name="description" content="Fengxian Su, visiting student researcher at UC Berkeley and mechanics undergraduate at USTC. He develops a cut-cell finite element method for fracture and has also worked on combustion and robotics.">
+  <meta name="description" content="Fengxian Su, visiting student researcher at UC Berkeley and mechanics undergraduate at USTC. His work spans computational solid mechanics, fluid mechanics, combustion and robotics.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/fs.svg">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/profile-honors.css">
@@ -13,6 +15,9 @@
   <link rel="stylesheet" href="assets/publications.css">
   <link rel="stylesheet" href="assets/photos.css">
   <link rel="stylesheet" href="assets/leadership.css">
+  <link rel="stylesheet" href="assets/homepage.css">
+  <link rel="stylesheet" href="assets/cnf-figures.css">
+  <link rel="stylesheet" href="assets/flame-trials.css">
   <link rel="stylesheet" href="assets/handout.css" media="print">
   <noscript><style>
     .phone,.mobile-product .try-it,#badge-preview{display:none}
@@ -41,29 +46,25 @@
 <body>
 <main class="home" id="profile">
   <nav class="contents" aria-label="Homepage">
-    <div class="sections">
+    <button class="menu-toggle" type="button" hidden aria-expanded="false" aria-controls="section-links"><span>Sections</span><i aria-hidden="true"></i></button>
+    <div class="sections" id="section-links">
       <a href="#education">Education</a>
       <a href="#honors">Honors</a>
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#innovation">Leadership</a>
-      <a href="#activities">Cycling</a>
-    </div>
-    <div class="contact">
-      <a href="mailto:fengxian@berkeley.edu"><span class="envelope" aria-hidden="true"></span>fengxian@berkeley.edu</a>
-      <a href="files/Fengxian_Su_CV.pdf" aria-label="Curriculum vitae (PDF)">CV</a>
+      <a href="#mentors">Mentors</a>
     </div>
   </nav>
 
   <header class="intro">
-    <img class="portrait" src="images/fengxian.jpg" width="512" height="512"
-      srcset="images/small/fengxian-176.webp 176w, images/small/fengxian-320.webp 320w, images/fengxian.jpg 512w"
-      sizes="(max-width: 490px) 24vw, (max-width: 960px) 109px, (max-width: 1100px) 128px, 146px"
-      alt="Fengxian Su">
+    <span class="portrait"><img src="images/fengxian-library.jpg" width="1125" height="2000"
+      fetchpriority="high" alt="Fengxian Su"></span>
     <div class="identity">
       <h1>Fengxian Su <span lang="zh-CN">苏凤贤</span></h1>
-      <p class="intro-lines"><span>I&nbsp;develop a <span class="keep">cut-cell</span> finite element method for fracture.</span> <span>I&nbsp;have also worked on combustion and robotics.</span></p>
+      <p class="intro-lines"><span>I’m a visiting student researcher at <strong>UC Berkeley</strong> and a mechanics undergraduate at <strong>USTC</strong>.</span> <span>My work spans computational solid mechanics, fluid mechanics, combustion and robotics.</span></p>
       <p class="application">Applying to PhD programs for fall 2027.</p>
+      <p class="profile-email"><span class="envelope" aria-hidden="true"></span><span>fengxian@berkeley.edu</span></p>
     </div>
     <img class="landscape" src="images/campanile.jpg" width="1590" height="693" fetchpriority="high"
       srcset="images/small/campanile-530.webp 530w, images/small/campanile-796.webp 796w, images/small/campanile-1060.webp 1060w, images/campanile.jpg 1590w"
@@ -103,7 +104,7 @@
                 <span>Comprehensive rank <b>1/137</b></span>
                 <details class="rank-note">
                   <summary aria-label="How is the comprehensive rank calculated?"><span aria-hidden="true">!</span></summary>
-                  <p><span><b>137:</b> all undergraduates who entered USTC’s School of Engineering Science in 2023</span><span><b>Comprehensive rank:</b> grades, research, competitions, leadership, sports and arts</span></p>
+                  <p><span>Both rankings cover the <b>137 students</b> who entered USTC’s School of Engineering Science in 2023.</span><span>The <b>comprehensive rank</b> considers coursework, research, leadership, competitions, sports and the arts.</span></p>
                 </details>
               </div>
             </div>
@@ -121,7 +122,7 @@
       <h3>Scholarships</h3>
         <details class="honor-row" name="honor" id="award-national-scholarship" data-cover="0">
           <summary aria-controls="evidence-national-scholarship">
-            <span class="honor-label"><span class="honor-title">National Scholarship</span> <small class="honor-summary">(China’s top government scholarship)</small></span>
+            <span class="honor-label"><span class="honor-title">National Scholarship</span> <small class="honor-summary">(China’s highest student honor)</small></span>
             <span class="honor-year">2025, 2026</span>
           </summary>
           <div class="honor-content" id="evidence-national-scholarship">
@@ -130,10 +131,10 @@
                 <button type="button" class="honor-date" title="2026" aria-pressed="true" aria-controls="award-photo-national-scholarship-0">2026</button>
                 <button type="button" class="honor-date" title="2025" aria-pressed="false" aria-controls="award-photo-national-scholarship-1">2025</button>
                 <output aria-live="polite" aria-atomic="true">1 / 2</output>
-                <a class="honor-view-full" href="honors/media/national-2026.jpg" target="_blank" rel="noopener">Enlarge</a>
+                <a class="honor-view-full" href="honors/sheets/national-2026.svg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-national-scholarship-0"><a href="honors/media/national-2026.jpg" target="_blank" rel="noopener"><span class="marked-notice" style="--ratio:0.66666667;--fit-by-height:66.666667cqh;--mark-left:22.167969%;--mark-top:39.518229%;--mark-w:7.421875%;--mark-h:1.953125%"><img src="honors/media/national-2026.jpg" alt="2026 China National Scholarship nominations from the School of Engineering Science. Fengxian Su is highlighted." width="1024" height="1536" loading="lazy"></span></a></figure>
-              <figure id="award-photo-national-scholarship-1"><a href="honors/media/national-2025.jpg" target="_blank" rel="noopener"><span class="marked-notice" style="--ratio:0.90142180;--fit-by-height:90.142180cqh;--mark-left:10.199790%;--mark-top:51.658768%;--mark-w:5.678233%;--mark-h:2.274882%"><img src="honors/media/national-2025.jpg" alt="2025 China National Scholarship nominations from the School of Engineering Science. Fengxian Su is highlighted." width="951" height="1055" loading="lazy"></span></a></figure>
+              <figure id="award-photo-national-scholarship-0" data-sheet-kind="parallel" data-source-0="honors/media/national-2026.jpg"><a href="honors/sheets/national-2026.svg" target="_blank" rel="noopener" data-print-source="honors/media/national-2026.jpg" data-pair-focus="0.6383,0.4046"><span class="bilingual-sheet" style="--leaf-ratio:0.66666667;--spread-ratio:1.36523438;--spread-size:204.785156%"><img src="honors/sheets/national-2026.svg" alt="2026 China National Scholarship nominations from the School of Engineering Science. Fengxian Su is highlighted. English translation alongside the original." width="2097" height="1536" loading="lazy"><span class="english-leaf" aria-hidden="true" style="background-image:url(honors/sheets/national-2026.svg)"></span></span></a></figure>
+              <figure id="award-photo-national-scholarship-1" data-sheet-kind="parallel" data-source-0="honors/media/national-2025.jpg"><a href="honors/sheets/national-2025.svg" target="_blank" rel="noopener" data-print-source="honors/media/national-2025.jpg" data-pair-focus="0.5701,0.528"><span class="bilingual-sheet" style="--leaf-ratio:0.90142180;--spread-ratio:1.84644550;--spread-size:204.837014%"><img src="honors/sheets/national-2025.svg" alt="2025 China National Scholarship nominations from the School of Engineering Science. Fengxian Su is highlighted. English translation alongside the original." width="1948" height="1055" loading="lazy"><span class="english-leaf" aria-hidden="true" style="background-image:url(honors/sheets/national-2025.svg)"></span></span></a></figure>
             </div>
           </div>
         </details>
@@ -146,24 +147,24 @@
             <div class="honor-media">
               <div class="honor-controls" role="group" aria-label="Award photos" hidden>
                 <span class="honor-date">2026–27</span>
-                <a class="honor-view-full" href="honors/media/guo-notice.jpg" target="_blank" rel="noopener">Enlarge</a>
+                <a class="honor-view-full" href="honors/sheets/guo-moruo.svg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-guo-moruo-0"><a href="honors/media/guo-notice.jpg" target="_blank" rel="noopener"><span class="marked-notice" style="--ratio:1.11111111;--fit-by-height:111.111111cqh;--mark-left:33.017241%;--mark-top:46.168582%;--mark-w:6.637931%;--mark-h:3.065134%"><img src="honors/media/guo-notice.jpg" alt="USTC School of Engineering Science nominations for the 2026–27 Guo Moruo Scholarship. Three students are listed in Category A. Fengxian Su is highlighted." width="1160" height="1044" loading="lazy"></span></a></figure>
+              <figure id="award-photo-guo-moruo-0" data-sheet-kind="parallel" data-source-0="honors/media/guo-notice.jpg"><a href="honors/sheets/guo-moruo.svg" target="_blank" rel="noopener" data-print-source="honors/media/guo-notice.jpg" data-pair-focus="0.6892,0.4737"><span class="bilingual-sheet" style="--leaf-ratio:1.11111111;--spread-ratio:2.27586207;--spread-size:204.827586%"><img src="honors/sheets/guo-moruo.svg" alt="USTC School of Engineering Science nominations for the 2026–27 Guo Moruo Scholarship. Three students are listed in Category A. Fengxian Su is highlighted. English translation alongside the original." width="2376" height="1044" loading="lazy"><span class="english-leaf" aria-hidden="true" style="background-image:url(honors/sheets/guo-moruo.svg)"></span></span></a></figure>
             </div>
           </div>
         </details>
         <details class="honor-row" name="honor" id="award-yang-yongman" data-cover="0">
           <summary aria-controls="evidence-yang-yongman">
-            <span class="honor-label"><span class="honor-title">Yang Yongman Scholarship</span> <small class="honor-summary">(sole recipient in Engineering Science)</small></span>
+            <span class="honor-label"><span class="honor-title">Yang Yongman Scholarship</span> <small class="honor-summary">(17 recipients at USTC)</small></span>
             <span class="honor-year">2024</span>
           </summary>
           <div class="honor-content" id="evidence-yang-yongman">
             <div class="honor-media">
               <div class="honor-controls" role="group" aria-label="Award photos" hidden>
                 <span class="honor-date">2024</span>
-                <a class="honor-view-full" href="honors/media/yang-notice.png" target="_blank" rel="noopener">Enlarge</a>
+                <a class="honor-view-full" href="honors/sheets/yang-yongman.svg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-yang-yongman-0"><a href="honors/media/yang-notice.png" target="_blank" rel="noopener"><span class="marked-notice" style="--ratio:0.75426279;--fit-by-height:75.426279cqh;--mark-left:25.398936%;--mark-top:58.876630%;--mark-w:7.047872%;--mark-h:2.206620%"><img src="honors/media/yang-notice.png" alt="USTC’s award decision listing the 17 recipients of the 2024 Yang Yongman Scholarship. Fengxian Su is highlighted." width="752" height="997" loading="lazy"></span></a></figure>
+              <figure id="award-photo-yang-yongman-0" data-sheet-kind="parallel" data-source-0="honors/media/yang-decision-2024.png"><a href="honors/sheets/yang-yongman.svg" target="_blank" rel="noopener" data-print-source="honors/media/yang-decision-2024.png" data-pair-focus="0.6823,0.5921"><span class="bilingual-sheet" style="--leaf-ratio:0.70685484;--spread-ratio:1.44758065;--spread-size:204.791786%"><img src="honors/sheets/yang-yongman.svg" alt="USTC’s award decision listing the 17 recipients of the 2024 Yang Yongman Scholarship. Fengxian Su is highlighted. English translation alongside the original." width="3590" height="2480" loading="lazy"><span class="english-leaf" aria-hidden="true" style="background-image:url(honors/sheets/yang-yongman.svg)"></span></span></a></figure>
             </div>
           </div>
         </details>
@@ -175,47 +176,44 @@
           <div class="honor-content" id="evidence-excellent-student">
             <div class="honor-media">
               <div class="honor-controls" role="group" aria-label="Award photos" hidden>
-                <button type="button" class="honor-date" title="2025" aria-pressed="true" aria-controls="award-photo-excellent-student-0">2025</button>
-                <button type="button" class="honor-date" title="2026" aria-pressed="false" aria-controls="award-photo-excellent-student-1">2026</button>
+                <button type="button" class="honor-date" title="2026" aria-pressed="true" aria-controls="award-photo-excellent-student-1">2026</button>
+                <button type="button" class="honor-date" title="2025" aria-pressed="false" aria-controls="award-photo-excellent-student-0">2025</button>
                 <output aria-live="polite" aria-atomic="true">1 / 2</output>
-                <a class="honor-view-full" href="honors/media/excellent-gold.jpg" target="_blank" rel="noopener">Enlarge</a>
+                <a class="honor-view-full" href="honors/sheets/gold-2026.svg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-excellent-student-0"><a href="honors/media/excellent-gold.jpg" target="_blank" rel="noopener"><img src="honors/media/excellent-gold.jpg" alt="Open USTC scholarship booklet showing Fengxian Su’s Gold award." width="2208" height="1899" loading="lazy"></a></figure>
-              <figure id="award-photo-excellent-student-1"><a href="honors/media/excellent-2026.jpg" target="_blank" rel="noopener"><span class="marked-notice" style="--ratio:1.07349896;--fit-by-height:107.349896cqh;--mark-left:37.126326%;--mark-top:56.211180%;--mark-w:5.014465%;--mark-h:1.759834%"><img src="honors/media/excellent-2026.jpg" alt="2026 Excellent Student Scholarship list for the School of Engineering Science. The first tier is Gold. Fengxian Su is highlighted." width="1037" height="966" loading="lazy"></span></a></figure>
+              <figure id="award-photo-excellent-student-1" data-sheet-kind="parallel" data-source-0="honors/media/excellent-2026.jpg"><a href="honors/sheets/gold-2026.svg" target="_blank" rel="noopener" data-print-source="honors/media/excellent-2026.jpg" data-pair-focus="0.6813,0.5708"><span class="bilingual-sheet" style="--leaf-ratio:1.07349896;--spread-ratio:2.19875776;--spread-size:204.821601%"><img src="honors/sheets/gold-2026.svg" alt="2026 Excellent Student Scholarship list for the School of Engineering Science. The first tier is Gold. Fengxian Su is highlighted. English translation alongside the original." width="2124" height="966" loading="lazy"><span class="english-leaf" aria-hidden="true" style="background-image:url(honors/sheets/gold-2026.svg)"></span></span></a></figure>
+              <figure id="award-photo-excellent-student-0" data-sheet-kind="parallel" data-source-0="honors/media/excellent-gold.jpg"><a href="honors/sheets/gold-2025.svg" target="_blank" rel="noopener" data-print-source="honors/media/excellent-gold.jpg" data-pair-focus="0.7559,0.3797"><span class="bilingual-sheet" style="--leaf-ratio:0.61084781;--spread-ratio:1.25118483;--spread-size:204.827586%"><img src="honors/sheets/gold-2025.svg" alt="Open USTC scholarship booklet showing Fengxian Su’s Gold award. English translation alongside the original." width="2376" height="1899" loading="lazy"><span class="english-leaf" aria-hidden="true" style="background-image:url(honors/sheets/gold-2025.svg)"></span></span></a></figure>
             </div>
           </div>
         </details>
         <details class="honor-row" name="honor" id="award-sdl" data-cover="0">
           <summary aria-controls="evidence-sdl">
-            <span class="honor-label"><span class="honor-title">SDL Science and Technology Innovation Scholarship</span></span>
+            <span class="honor-label"><span class="honor-title" title="SDL Science and Technology Innovation Scholarship">SDL Innovation Scholarship</span> <small class="honor-summary">(6 undergraduates)</small></span>
             <span class="honor-year">2025</span>
           </summary>
           <div class="honor-content" id="evidence-sdl">
             <div class="honor-media">
               <div class="honor-controls" role="group" aria-label="Award photos" hidden>
                 <span class="honor-date">2025</span>
-                <a class="honor-view-full" href="honors/media/sdl-notice.png" target="_blank" rel="noopener">Enlarge</a>
+                <a class="honor-view-full" href="honors/sheets/sdl.svg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-sdl-0"><a href="honors/media/sdl-notice.png" target="_blank" rel="noopener"><span class="marked-notice" style="--ratio:0.66034483;--fit-by-height:66.034483cqh;--mark-left:42.819843%;--mark-top:49.051724%;--mark-w:6.657963%;--mark-h:1.810345%"><img src="honors/media/sdl-notice.png" alt="USTC’s June 2026 decision for the 2025 SDL Scholarship, listing six undergraduate and twelve graduate recipients. Fengxian Su is highlighted." width="766" height="1160" loading="lazy"></span></a></figure>
+              <figure id="award-photo-sdl-0" data-sheet-kind="parallel" data-source-0="honors/media/sdl-notice.png"><a href="honors/sheets/sdl.svg" target="_blank" rel="noopener" data-print-source="honors/media/sdl-notice.png" data-pair-focus="0.7578,0.4991"><span class="bilingual-sheet" style="--leaf-ratio:0.66034483;--spread-ratio:1.35258621;--spread-size:204.830287%"><img src="honors/sheets/sdl.svg" alt="USTC’s June 2026 decision for the 2025 SDL Scholarship, listing six undergraduate and twelve graduate recipients. Fengxian Su is highlighted. English translation alongside the original." width="1569" height="1160" loading="lazy"><span class="english-leaf" aria-hidden="true" style="background-image:url(honors/sheets/sdl.svg)"></span></span></a></figure>
             </div>
           </div>
         </details>
       <h3>Prizes</h3>
         <details class="honor-row" name="honor" id="award-raicom" data-cover="0">
           <summary aria-controls="evidence-raicom">
-            <span class="honor-label"><span class="honor-title">National First Prize</span> <small class="honor-summary">(RAICOM robotics contest, 3D printing)</small></span>
+            <span class="honor-label"><span class="honor-title">National First Prize</span> <small class="honor-summary">(RAICOM · 3D printing)</small></span>
             <span class="honor-year">2024</span>
           </summary>
           <div class="honor-content" id="evidence-raicom">
             <div class="honor-media">
               <div class="honor-controls" role="group" aria-label="Award photos" hidden>
-                <button type="button" class="honor-dot" title="Team" aria-pressed="true" aria-controls="award-photo-raicom-0">Team</button>
-                <button type="button" class="honor-dot" title="Certificate" aria-pressed="false" aria-controls="award-photo-raicom-1">Certificate</button>
-                <output aria-live="polite" aria-atomic="true">1 / 2</output>
-                <a class="honor-view-full" href="honors/media/raicom-team.jpg" target="_blank" rel="noopener">Enlarge</a>
+                <span class="honor-date">2024</span>
+                <a class="honor-view-full" href="honors/sheets/raicom.svg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-raicom-0"><a href="honors/media/raicom-team.jpg" target="_blank" rel="noopener"><img src="honors/media/raicom-team.jpg" alt="Five USTC students and two teachers stand with the USTC flag in front of the RAICOM 2024 national final banner." width="1461" height="1080" loading="lazy"></a></figure>
-              <figure id="award-photo-raicom-1"><a href="honors/media/raicom-national.jpg" target="_blank" rel="noopener"><span class="marked-notice" style="--ratio:1.41442716;--fit-by-height:141.442716cqh;--mark-left:41.800000%;--mark-top:37.057992%;--mark-w:7.800000%;--mark-h:4.101839%"><img src="honors/media/raicom-national.jpg" alt="RAICOM national final certificate listing Fengxian Su on the five-person USTC team." width="1000" height="707" loading="lazy"></span></a></figure>
+              <figure id="award-photo-raicom-0" data-aliases="award-photo-raicom-1" data-sheet-kind="stack" data-source-0="honors/media/raicom-team.jpg" data-source-1="honors/media/raicom-national.jpg"><a href="honors/sheets/raicom.svg" target="_blank" rel="noopener"><img src="honors/sheets/raicom.svg" alt="The USTC team at the 2024 RAICOM national final in Beijing, above its national first-prize certificate." width="1461" height="2131" loading="lazy"></a><span id="award-photo-raicom-1" hidden></span></figure>
             </div>
           </div>
         </details>
@@ -227,14 +225,12 @@
           <div class="honor-content" id="evidence-cupt">
             <div class="honor-media">
               <div class="honor-controls" role="group" aria-label="Award photos" hidden>
-                <button type="button" class="honor-date" title="2025" aria-pressed="true" aria-controls="award-photo-cupt-0">2025</button>
-                <button type="button" class="honor-date" title="2024" aria-pressed="false" aria-controls="award-photo-cupt-1">2024</button>
+                <button type="button" class="honor-dot" title="Provincial" aria-pressed="true" aria-controls="award-photo-cupt-0">Provincial</button>
                 <button type="button" class="honor-dot" title="Campus" aria-pressed="false" aria-controls="award-photo-cupt-2">Campus</button>
-                <output aria-live="polite" aria-atomic="true">1 / 3</output>
-                <a class="honor-view-full" href="honors/media/cupt-2025.jpg" target="_blank" rel="noopener">Enlarge</a>
+                <output aria-live="polite" aria-atomic="true">1 / 2</output>
+                <a class="honor-view-full" href="honors/sheets/physicstournament.svg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-cupt-0"><a href="honors/media/cupt-2025.jpg" target="_blank" rel="noopener"><span class="marked-notice" style="--ratio:1.38585394;--fit-by-height:138.585394cqh;--mark-left:40.248963%;--mark-top:51.236343%;--mark-w:10.373444%;--mark-h:5.117884%"><img src="honors/media/cupt-2025.jpg" alt="Certificate for USTC Team 3 naming Fengxian Su in the 2025 Anhui provincial undergraduate physics tournament." width="2410" height="1739" loading="lazy"></span></a></figure>
-              <figure id="award-photo-cupt-1"><a href="honors/media/cupt-2024.jpg" target="_blank" rel="noopener"><span class="marked-notice" data-sideways="true" style="--ratio:1.36642599;--fit-by-height:136.642599cqh;--mark-left:49.405548%;--mark-top:50.361011%;--mark-w:9.247028%;--mark-h:5.234657%"><img src="honors/media/cupt-2024.jpg" alt="Anhui certificate for the 2024 physics tournament." width="554" height="757" loading="lazy"></span></a></figure>
+              <figure id="award-photo-cupt-0" data-aliases="award-photo-cupt-1" data-sheet-kind="stack" data-source-0="honors/media/cupt-2025.jpg" data-source-1="honors/media/cupt-2024.jpg"><a href="honors/sheets/physicstournament.svg" target="_blank" rel="noopener"><img src="honors/sheets/physicstournament.svg" alt="Anhui Physics Tournament first-prize certificates, 2025 above 2024. Fengxian Su is highlighted on both." width="2410" height="3532" loading="lazy"></a><span id="award-photo-cupt-1" hidden></span></figure>
               <figure id="award-photo-cupt-2"><a href="honors/media/cupt-campus.jpg" target="_blank" rel="noopener"><span class="marked-notice" data-sideways="true" style="--ratio:1.36043784;--fit-by-height:136.043784cqh;--mark-left:37.356322%;--mark-top:39.874902%;--mark-w:8.908046%;--mark-h:4.691165%"><img src="honors/media/cupt-campus.jpg" alt="USTC’s April 2024 certificate for the campus physics tournament." width="1279" height="1740" loading="lazy"></span></a></figure>
             </div>
           </div>
@@ -247,13 +243,10 @@
           <div class="honor-content" id="evidence-isffst">
             <div class="honor-media">
               <div class="honor-controls" role="group" aria-label="Award photos" hidden>
-                <button type="button" class="honor-dot" title="Talk" aria-pressed="true" aria-controls="award-photo-isffst-0">Talk</button>
-                <button type="button" class="honor-dot" title="Certificate" aria-pressed="false" aria-controls="award-photo-isffst-1">Certificate</button>
-                <output aria-live="polite" aria-atomic="true">1 / 2</output>
-                <a class="honor-view-full" href="honors/media/isffst-talk.jpg" target="_blank" rel="noopener">Enlarge</a>
+                <span class="honor-date">2025</span>
+                <a class="honor-view-full" href="honors/sheets/isffst.svg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-isffst-0"><a href="honors/media/isffst-talk.jpg" target="_blank" rel="noopener"><img src="honors/media/isffst-talk.jpg" alt="Fengxian Su speaks at the lectern beside his title slide, Study on the Effects and Mechanism of High-Frequency Ultrasound Fire Suppression." width="1999" height="1331" loading="lazy"></a></figure>
-              <figure id="award-photo-isffst-1"><a href="honors/media/oral-certificate.jpg" target="_blank" rel="noopener"><span class="marked-notice" style="--ratio:0.70679183;--fit-by-height:70.679183cqh;--mark-left:19.062500%;--mark-top:52.181115%;--mark-w:29.765625%;--mark-h:4.251795%"><img src="honors/media/oral-certificate.jpg" alt="Award certificate naming Fengxian Su and Xishi Wang and the presentation on high-frequency ultrasound fire suppression." width="1280" height="1811" loading="lazy"></span></a></figure>
+              <figure id="award-photo-isffst-0" data-aliases="award-photo-isffst-1" data-sheet-kind="stack" data-source-0="honors/media/isffst-talk.jpg" data-source-1="honors/media/oral-certificate.jpg"><a href="honors/sheets/isffst.svg" target="_blank" rel="noopener"><img src="honors/sheets/isffst.svg" alt="Fengxian Su presenting at ISFFST in Fuzhou, above his 2025 Outstanding Oral Presentation Award certificate." width="1999" height="4183" loading="lazy"></a><span id="award-photo-isffst-1" hidden></span></figure>
             </div>
           </div>
         </details>
@@ -270,11 +263,11 @@
                 <span class="honor-date">2025</span>
                 <a class="honor-view-full" href="honors/media/mechanics-national.jpg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-zhou-peiyuan-0"><a href="honors/media/mechanics-national.jpg" target="_blank" rel="noopener"><img src="honors/media/mechanics-national.jpg" alt="National Excellence Award certificate for the space-orbit design team event." width="2453" height="1709" loading="lazy"></a></figure>
+              <figure id="award-photo-zhou-peiyuan-0"><a href="honors/media/mechanics-national.jpg" target="_blank" rel="noopener"><span class="marked-notice" style="--ratio:1.43534231;--fit-by-height:143.534231cqh;--mark-left:9.498573%;--mark-top:29.842013%;--mark-w:12.474521%;--mark-h:7.138678%"><img src="honors/media/mechanics-national.jpg" alt="National Excellence Award certificate for the space-orbit design team event." width="2453" height="1709" loading="lazy"></span></a></figure>
             </div>
           </div>
         </details>
-        <details class="honor-row" name="honor" id="award-undergraduate-research" data-cover="1">
+        <details class="honor-row" name="honor" id="award-undergraduate-research" data-cover="0">
           <summary aria-controls="evidence-undergraduate-research">
             <span class="honor-label"><span class="honor-title">Outstanding Undergraduate Research Project</span></span>
             <span class="honor-year">2026</span>
@@ -282,13 +275,10 @@
           <div class="honor-content" id="evidence-undergraduate-research">
             <div class="honor-media">
               <div class="honor-controls" role="group" aria-label="Award photos" hidden>
-                <button type="button" class="honor-dot" title="Award" aria-pressed="true" aria-controls="award-photo-undergraduate-research-0">Award</button>
-                <button type="button" class="honor-dot" title="Experiments" aria-pressed="false" aria-controls="award-photo-undergraduate-research-1">Experiments</button>
-                <output aria-live="polite" aria-atomic="true">1 / 2</output>
-                <a class="honor-view-full" href="honors/media/research-program.jpg" target="_blank" rel="noopener">Enlarge</a>
+                <span class="honor-date">2026</span>
+                <a class="honor-view-full" href="honors/sheets/undergraduate-research.svg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-undergraduate-research-0"><a href="honors/media/research-program.jpg" target="_blank" rel="noopener"><img src="honors/media/research-program.jpg" alt="USTC certificate recognizing Fengxian Su’s undergraduate research project at university level." width="2426" height="1728" loading="lazy"></a></figure>
-              <figure id="award-photo-undergraduate-research-1"><a href="research/flames/film-strip.webp" target="_blank" rel="noopener"><img src="research/flames/film-strip.webp" alt="Schlieren images show the sound field turning. Three rows below show three different flames going out." width="864" height="864" loading="lazy"></a></figure>
+              <figure id="award-photo-undergraduate-research-1" data-aliases="award-photo-undergraduate-research-0" data-sheet-kind="stack" data-source-0="research/flames/film-strip.webp" data-source-1="honors/media/research-program.jpg"><a href="honors/sheets/undergraduate-research.svg" target="_blank" rel="noopener"><img src="honors/sheets/undergraduate-research.svg" alt="Schlieren images and three flame extinction experiments, above the USTC undergraduate research award." width="2426" height="4183" loading="lazy"></a><span id="award-photo-undergraduate-research-0" hidden></span></figure>
             </div>
           </div>
         </details>
@@ -301,22 +291,20 @@
             <div class="honor-media">
               <div class="honor-controls" role="group" aria-label="Award photos" hidden>
                 <button type="button" class="honor-dot" title="Camp" aria-pressed="true" aria-controls="award-photo-x-challenge-0">Camp</button>
-                <button type="button" class="honor-dot" title="Award" aria-pressed="false" aria-controls="award-photo-x-challenge-1">Award</button>
                 <button type="button" class="honor-dot" title="Motion" aria-pressed="false" aria-controls="award-photo-x-challenge-2">Motion</button>
                 <button type="button" class="honor-dot" title="CAD" aria-pressed="false" aria-controls="award-photo-x-challenge-3">CAD</button>
                 <button type="button" class="honor-dot" title="Summit" aria-pressed="false" aria-controls="award-photo-x-challenge-4">Summit</button>
-                <output aria-live="polite" aria-atomic="true">1 / 5</output>
-                <a class="honor-view-full" href="honors/media/x-challenge-pitch.jpg" target="_blank" rel="noopener">Enlarge</a>
+                <output aria-live="polite" aria-atomic="true">1 / 4</output>
+                <a class="honor-view-full" href="honors/sheets/x-challenge.svg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-x-challenge-0"><a href="honors/media/x-challenge-pitch.jpg" target="_blank" rel="noopener"><img src="honors/media/x-challenge-pitch.jpg" alt="Fengxian Su presents a hand-drawn poster titled Light weight Bionic aircraft to seated participants." width="1600" height="1067" loading="lazy"></a></figure>
-              <figure id="award-photo-x-challenge-1"><a href="honors/media/x-challenge.jpg" target="_blank" rel="noopener"><img src="honors/media/x-challenge.jpg" alt="Certificate naming Fengxian Su and the biomimetic flapping-wing project." width="1290" height="1518" loading="lazy"></a></figure>
+              <figure id="award-photo-x-challenge-0" data-aliases="award-photo-x-challenge-1" data-sheet-kind="stack" data-source-0="honors/media/x-challenge-pitch.jpg" data-source-1="honors/media/x-challenge.jpg"><a href="honors/sheets/x-challenge.svg" target="_blank" rel="noopener"><img src="honors/sheets/x-challenge.svg" alt="Fengxian Su presenting the flapping-wing project at X-Challenge, above the Most Popular Project certificate." width="1600" height="2969" loading="lazy"></a><span id="award-photo-x-challenge-1" hidden></span></figure>
               <figure id="award-photo-x-challenge-2"><a href="honors/work/bat-linkage.webp" target="_blank" rel="noopener" aria-label="Open animation. A jointed black linkage on a workbench moves between three wing positions."><picture><source media="(prefers-reduced-motion: reduce)" srcset="design/flight/raised.webp"><img src="honors/work/bat-linkage.webp" alt="A jointed black linkage on a workbench moves between three wing positions." width="1120" height="630" loading="lazy"></picture></a></figure>
               <figure id="award-photo-x-challenge-3"><a href="honors/work/bat-cad.webp" target="_blank" rel="noopener"><img src="honors/work/bat-cad.webp" alt="Two articulated wing frames meet at the central gears." width="819" height="456" loading="lazy"></a></figure>
               <figure id="award-photo-x-challenge-4"><a href="honors/media/x-fusion-talk.jpg" target="_blank" rel="noopener"><img src="honors/media/x-fusion-talk.jpg" alt="Fengxian Su speaking into a microphone at the X-Fusion lectern." width="1200" height="799" loading="lazy"></a></figure>
             </div>
           </div>
         </details>
-        <details class="honor-row" name="honor" id="award-electromagnetism" data-cover="1">
+        <details class="honor-row" name="honor" id="award-electromagnetism" data-cover="0">
           <summary aria-controls="evidence-electromagnetism">
             <span class="honor-label"><span class="honor-title">First Prize in Electromagnetism</span> <small class="honor-summary">(USTC paper contest)</small></span>
             <span class="honor-year">2025</span>
@@ -324,19 +312,17 @@
           <div class="honor-content" id="evidence-electromagnetism">
             <div class="honor-media">
               <div class="honor-controls" role="group" aria-label="Award photos" hidden>
-                <button type="button" class="honor-dot" title="Award" aria-pressed="true" aria-controls="award-photo-electromagnetism-0">Award</button>
-                <button type="button" class="honor-dot" title="Test" aria-pressed="false" aria-controls="award-photo-electromagnetism-1">Test</button>
+                <button type="button" class="honor-dot" title="Award" aria-pressed="true" aria-controls="award-photo-electromagnetism-1">Award</button>
                 <button type="button" class="honor-dot" title="Data" aria-pressed="false" aria-controls="award-photo-electromagnetism-2">Data</button>
-                <output aria-live="polite" aria-atomic="true">1 / 3</output>
-                <a class="honor-view-full" href="honors/media/electromagnetism.jpg" target="_blank" rel="noopener">Enlarge</a>
+                <output aria-live="polite" aria-atomic="true">1 / 2</output>
+                <a class="honor-view-full" href="honors/sheets/electromagnetism.svg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-electromagnetism-0"><a href="honors/media/electromagnetism.jpg" target="_blank" rel="noopener"><img src="honors/media/electromagnetism.jpg" alt="USTC certificate recognizing Fengxian Su in the university-wide electromagnetism essay competition." width="2503" height="1675" loading="lazy"></a></figure>
-              <figure id="award-photo-electromagnetism-1"><a href="honors/work/rod-test.webp" target="_blank" rel="noopener" aria-label="Open animation. Four trials with brass, aluminum alloy, nickel–zinc ferrite and iron rods."><picture><source media="(prefers-reduced-motion: reduce)" srcset="design/rlc/rod-still.webp"><img src="honors/work/rod-test.webp" alt="Four trials with brass, aluminum alloy, nickel–zinc ferrite and iron rods." width="480" height="480" loading="lazy"></picture></a></figure>
+              <figure id="award-photo-electromagnetism-1" data-aliases="award-photo-electromagnetism-0" data-sheet-kind="stack" data-source-0="honors/work/rod-test.webp" data-source-1="honors/media/electromagnetism.jpg"><a href="honors/sheets/electromagnetism.svg" target="_blank" rel="noopener"><img src="honors/sheets/electromagnetism.svg" alt="Four test materials in the coil experiment, above the USTC first-prize certificate in electromagnetism." width="2503" height="4208" loading="lazy"></a><span id="award-photo-electromagnetism-0" hidden></span></figure>
               <figure id="award-photo-electromagnetism-2"><a href="honors/work/rod-results.webp" target="_blank" rel="noopener"><img src="honors/work/rod-results.webp" alt="The measured resistance increase is larger for brass than for aluminum alloy from 1 to 3.5 kHz." width="1700" height="942" loading="lazy"></a></figure>
             </div>
           </div>
         </details>
-        <details class="honor-row" name="honor" id="award-club-leader" data-cover="2">
+        <details class="honor-row" name="honor" id="award-club-leader" data-cover="0">
           <summary aria-controls="evidence-club-leader">
             <span class="honor-label"><span class="honor-title">Outstanding Student Club Leader</span> <small class="honor-summary">(USTC Cycling)</small></span>
             <span class="honor-year">2025</span>
@@ -344,16 +330,14 @@
           <div class="honor-content" id="evidence-club-leader">
             <div class="honor-media">
               <div class="honor-controls" role="group" aria-label="Award photos" hidden>
-                <button type="button" class="honor-dot" title="Award" aria-pressed="true" aria-controls="award-photo-club-leader-0">Award</button>
+                <button type="button" class="honor-dot" title="Ride" aria-pressed="true" aria-controls="award-photo-club-leader-2">Ride</button>
                 <button type="button" class="honor-dot" title="Workshop" aria-pressed="false" aria-controls="award-photo-club-leader-1">Workshop</button>
-                <button type="button" class="honor-dot" title="Ride" aria-pressed="false" aria-controls="award-photo-club-leader-2">Ride</button>
                 <button type="button" class="honor-dot" title="Race" aria-pressed="false" aria-controls="award-photo-club-leader-3">Race</button>
-                <output aria-live="polite" aria-atomic="true">1 / 4</output>
-                <a class="honor-view-full" href="honors/media/club-leader.jpg" target="_blank" rel="noopener">Enlarge</a>
+                <output aria-live="polite" aria-atomic="true">1 / 3</output>
+                <a class="honor-view-full" href="honors/sheets/club-leader.svg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-club-leader-0"><a href="honors/media/club-leader.jpg" target="_blank" rel="noopener"><img src="honors/media/club-leader.jpg" alt="Certificate recognizing Fengxian Su’s work with the USTC Cycling Association." width="2467" height="1699" loading="lazy"></a></figure>
+              <figure id="award-photo-club-leader-2" data-aliases="award-photo-club-leader-0" data-sheet-kind="stack" data-source-0="activities/cycling/quanjiao.jpg" data-source-1="honors/media/club-leader.jpg"><a href="honors/sheets/club-leader.svg" target="_blank" rel="noopener"><img src="honors/sheets/club-leader.svg" alt="The USTC cycling club on its ride to Quanjiao, above Fengxian Su’s student club leadership certificate." width="2467" height="3579" loading="lazy"></a><span id="award-photo-club-leader-0" hidden></span></figure>
               <figure id="award-photo-club-leader-1"><a href="images/cycling_repair.webp" target="_blank" rel="noopener"><img src="images/cycling_repair.webp" alt="A volunteer checking a bicycle wheel at the club’s campus repair stand." width="1200" height="726" loading="lazy"></a></figure>
-              <figure id="award-photo-club-leader-2"><a href="activities/cycling/quanjiao.jpg" target="_blank" rel="noopener"><img src="activities/cycling/quanjiao.jpg" alt="The club holding its flag at the entrance to Huanglishu Village." width="1400" height="1050" loading="lazy"></a></figure>
               <figure id="award-photo-club-leader-3"><a href="activities/cycling/eight-trainers.jpg" target="_blank" rel="noopener"><img src="activities/cycling/eight-trainers.jpg" alt="Eight bikes on stationary trainers, arranged in two rows with fans in front." width="1360" height="765" loading="lazy"></a></figure>
             </div>
           </div>
@@ -369,7 +353,7 @@
                 <span class="honor-date">2025</span>
                 <a class="honor-view-full" href="honors/media/engineering-art.jpg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-engineering-arts-0"><a href="honors/media/engineering-art.jpg" target="_blank" rel="noopener"><img src="honors/media/engineering-art.jpg" alt="Certificate for the work titled Aerodynamic Cycling." width="2448" height="1713" loading="lazy"></a></figure>
+              <figure id="award-photo-engineering-arts-0"><a href="honors/media/engineering-art.jpg" target="_blank" rel="noopener"><span class="marked-notice" style="--ratio:1.42907180;--fit-by-height:142.907180cqh;--mark-left:18.055556%;--mark-top:40.105079%;--mark-w:9.640523%;--mark-h:4.845301%"><img src="honors/media/engineering-art.jpg" alt="Certificate for the work titled Aerodynamic Cycling." width="2448" height="1713" loading="lazy"></span></a></figure>
             </div>
           </div>
         </details>
@@ -384,7 +368,7 @@
                 <span class="honor-date">2024</span>
                 <a class="honor-view-full" href="honors/media/relay.jpg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-relay-0"><a href="honors/media/relay.jpg" target="_blank" rel="noopener"><img src="honors/media/relay.jpg" alt="Handwritten relay certificate for Fengxian Su from the USTC Sports Committee." width="2459" height="1705" loading="lazy"></a></figure>
+              <figure id="award-photo-relay-0"><a href="honors/media/relay.jpg" target="_blank" rel="noopener"><span class="marked-notice" style="--ratio:1.44222874;--fit-by-height:144.222874cqh;--mark-left:19.398129%;--mark-top:41.407625%;--mark-w:10.492070%;--mark-h:4.868035%"><img src="honors/media/relay.jpg" alt="Handwritten relay certificate for Fengxian Su from the USTC Sports Committee." width="2459" height="1705" loading="lazy"></span></a></figure>
             </div>
           </div>
         </details>
@@ -399,7 +383,7 @@
                 <span class="honor-date">2025</span>
                 <a class="honor-view-full" href="honors/media/hurdles.jpg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-hurdles-0"><a href="honors/media/hurdles.jpg" target="_blank" rel="noopener"><img src="honors/media/hurdles.jpg" alt="Individual result showing eighth place in the men’s undergraduate 110 m hurdles." width="1290" height="1700" loading="lazy"></a></figure>
+              <figure id="award-photo-hurdles-0"><a href="honors/media/hurdles.jpg" target="_blank" rel="noopener"><span class="marked-notice" data-dark style="--ratio:0.75882353;--fit-by-height:75.882353cqh;--mark-left:51.937984%;--mark-top:50.000000%;--mark-w:11.705426%;--mark-h:3.764706%"><img src="honors/media/hurdles.jpg" alt="Individual result showing eighth place in the men’s undergraduate 110 m hurdles." width="1290" height="1700" loading="lazy"></span></a></figure>
             </div>
           </div>
         </details>
@@ -411,15 +395,13 @@
           <div class="honor-content" id="evidence-tug-of-war">
             <div class="honor-media">
               <div class="honor-controls" role="group" aria-label="Award photos" hidden>
-                <button type="button" class="honor-dot" title="Team" aria-pressed="true" aria-controls="award-photo-tug-of-war-0">Team</button>
-                <button type="button" class="honor-dot" title="Certificate 2025" aria-pressed="false" aria-controls="award-photo-tug-of-war-1">Certificate 2025</button>
-                <button type="button" class="honor-dot" title="Certificate 2026" aria-pressed="false" aria-controls="award-photo-tug-of-war-2">Certificate 2026</button>
-                <output aria-live="polite" aria-atomic="true">1 / 3</output>
-                <a class="honor-view-full" href="honors/media/tug-team.jpg" target="_blank" rel="noopener">Enlarge</a>
+                <button type="button" class="honor-date" title="2025" aria-pressed="true" aria-controls="award-photo-tug-of-war-0">2025</button>
+                <button type="button" class="honor-date" title="2026" aria-pressed="false" aria-controls="award-photo-tug-of-war-2">2026</button>
+                <output aria-live="polite" aria-atomic="true">1 / 2</output>
+                <a class="honor-view-full" href="honors/sheets/tug-2025.svg" target="_blank" rel="noopener">Enlarge</a>
               </div>
-              <figure id="award-photo-tug-of-war-0"><a href="honors/media/tug-team.jpg" target="_blank" rel="noopener"><img src="honors/media/tug-team.jpg" alt="Thirteen students stand in front of the banner of the School of Engineering Science’s fourth tug-of-war competition, one holding the team sign." width="1440" height="1080" loading="lazy"></a></figure>
-              <figure id="award-photo-tug-of-war-1"><a href="honors/media/tug-2025.jpg" target="_blank" rel="noopener"><img src="honors/media/tug-2025.jpg" alt="School of Engineering Science certificate for the fourth tug-of-war competition." width="1878" height="1280" loading="lazy"></a></figure>
-              <figure id="award-photo-tug-of-war-2"><a href="honors/media/tug-2026.jpg" target="_blank" rel="noopener"><img src="honors/media/tug-2026.jpg" alt="School of Engineering Science certificate for the fifth tug-of-war competition." width="1861" height="1280" loading="lazy"></a></figure>
+              <figure id="award-photo-tug-of-war-0" data-aliases="award-photo-tug-of-war-1" data-sheet-kind="stack" data-source-0="honors/media/tug-team.jpg" data-source-1="honors/media/tug-2025.jpg"><a href="honors/sheets/tug-2025.svg" target="_blank" rel="noopener"><img src="honors/sheets/tug-2025.svg" alt="The 2025 class team at the fourth annual tug-of-war competition, above its certificate from the same event." width="1878" height="2712" loading="lazy"></a><span id="award-photo-tug-of-war-1" hidden></span></figure>
+              <figure id="award-photo-tug-of-war-2"><a href="honors/media/tug-2026.jpg" target="_blank" rel="noopener"><span class="marked-notice" style="--ratio:1.45390625;--fit-by-height:145.390625cqh;--mark-left:15.905427%;--mark-top:38.437500%;--mark-w:11.391725%;--mark-h:5.703125%"><img src="honors/media/tug-2026.jpg" alt="School of Engineering Science certificate for the fifth tug-of-war competition." width="1861" height="1280" loading="lazy"></span></a></figure>
             </div>
           </div>
         </details>
@@ -430,6 +412,7 @@
         <h3 id="honor-preview-title" tabindex="-1"></h3>
         <div class="honor-transport" role="group" aria-label="Award slideshow">
           <button class="honor-prev" type="button" aria-label="Previous award" title="Previous award">←</button>
+          <button class="honor-rotation" type="button" aria-label="Pause slideshow" title="Pause slideshow"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause-symbol" d="M5 3h3v14H5zM12 3h3v14h-3z"/><path class="play-symbol" d="M5 3v14l12-7z"/></svg></button>
           <button class="honor-next" type="button" aria-label="Next award" title="Next award">→</button>
         </div>
       </div>
@@ -447,51 +430,89 @@
       <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 2h4v12H1zM8 2h4v12H8zM15 2h4v12h-4z"/></svg>
       <span class="study-view-label">Compare all</span>
     </label>
-    <button id="research-tour" hidden type="button" aria-haspopup="dialog" aria-label="Play all three research films, 1 minute 36 seconds">Play all <span>(1:36)</span></button>
+    <button id="research-tour" hidden type="button" aria-haspopup="dialog" aria-label="Play all three research films, 2 minutes 24 seconds">Play all <span>(2:24)</span></button>
   </div>
   <article id="fracture" class="study" aria-labelledby="fracture-name">
     <header class="study-header">
       <div class="field"><span aria-hidden="true">01</span>Computational solid mechanics</div>
       <h3 id="fracture-name">A cut-cell finite element method for phase-field fracture</h3>
-      <p class="meta">With Prof. Panayiotis Papadopoulos, UC Berkeley, since&nbsp;Feb&nbsp;2026</p>
+      <p class="meta">With Prof. Panayiotis Papadopoulos · UC Berkeley · Since Feb&nbsp;2026</p>
     </header>
-    <figure class="reel" aria-label="A cut-cell finite element method for phase-field fracture · Four clips">
-      <div class="film-mat">
-        <div class="film-frame" style="--ratio:1152/576">
-          <video preload="none" muted playsinline controls width="1152" height="720" src="videos/fracture-tour.mp4" data-poster="videos/fracture-scene-1.jpg" aria-label="A cut-cell finite element method for phase-field fracture · Four captioned clips"></video>
-          <button type="button" class="present" hidden aria-label="Present the cut-cell method from the beginning">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg>
-            Present
-          </button>
-        </div>
+    <div class="study-stage" id="stage-fracture">
+      <div class="result-switch" role="group" aria-label="Study view" hidden>
+        <button type="button" aria-pressed="true" aria-controls="film-fracture"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 13 8l-9 5.5Z"/></svg>Film <span>1:15</span></button>
+        <button type="button" aria-pressed="false" aria-controls="data-fracture"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.5V14h12.5M4 10l3-4 3 2 4-6"/></svg>Force curves</button>
       </div>
-      <div class="story-controls" hidden>
-        <button type="button" class="playback" aria-label="Play clips"><span></span></button>
-        <div class="scenes">
-          <button type="button" class="chapter" data-clip="branching" data-look="The upper branch runs farther here. In the experiment, the lower one did." data-frame="168" data-poster="videos/fracture-hold-branching.webp" aria-pressed="true" aria-label="1. Branching" data-caption="A crack splits between two rows of holes. Only the upper branch reaches the last hole."><img src="images/small/fracture-scene-1-384.webp" loading="lazy" alt="" width="120" height="78"><span>Branching</span></button>
-          <button type="button" class="chapter" data-clip="mesh" data-look="The gray arc is the edge of a hole. The smallest cells cluster around the crack tip." data-frame="285" data-poster="videos/fracture-hold-mesh.webp" aria-pressed="false" aria-label="2. Mesh" data-caption="The grid refines where the crack grows. Two new faces open behind the tip."><img src="videos/fracture-scene-2.webp" loading="lazy" alt="" width="120" height="78"><span>Mesh</span></button>
-          <button type="button" class="chapter" data-clip="oscillation" data-look="Follow the white gap from left to right as the crack begins to oscillate." data-frame="543" data-poster="videos/fracture-hold-oscillation.webp" aria-pressed="false" aria-label="3. Soft solids" data-caption="A crack in a stretched sheet outruns shear waves and starts to oscillate."><img src="videos/fracture-scene-3.webp" loading="lazy" alt="" width="120" height="78"><span>Soft solids</span></button>
-          <button type="button" class="chapter" data-clip="pressure" data-look="The white lines mark the boundaries. Beyond each line, the material is seven times as stiff." data-frame="717" data-poster="videos/fracture-hold-pressure.webp" aria-pressed="false" aria-label="4. Fluid pressure" data-caption="Fluid pushes the crack open. Stiff layers turn its path at both ends."><img src="videos/fracture-scene-4.webp" loading="lazy" alt="" width="120" height="78"><span>Fluid pressure</span></button>
+      <figure class="reel" id="film-fracture" data-frames="1794" aria-label="A cut-cell finite element method for phase-field fracture · Five clips">
+        <div class="film-mat">
+          <div class="film-frame" style="--ratio:1408/704">
+            <video preload="none" muted playsinline controls width="1408" height="848" src="videos/fracture-tour.mp4" data-poster="videos/fracture-scene-1.jpg" aria-label="A cut-cell finite element method for phase-field fracture · Five captioned clips"></video>
+            <button type="button" class="present" hidden aria-label="Present the cut-cell method from the beginning">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg>
+              Present
+            </button>
+          </div>
         </div>
+        <div class="story-controls" hidden>
+          <button type="button" class="playback" aria-label="Play clips"><span></span></button>
+          <div class="scenes">
+            <button type="button" class="chapter" data-clip="mesh" data-start="0" data-look="Follow the red band around the crack tip. The cells get smaller where the damage grows." data-frame="121" data-poster="videos/fracture-hold-mesh.webp" aria-pressed="true" aria-label="1. Mesh" data-caption="As the crack advances, the grid refines around its tip and stays coarse farther away."><img src="images/small/fracture-scene-1-384.webp" loading="lazy" alt="" width="120" height="60"><span>Mesh</span></button>
+            <button type="button" class="chapter" data-clip="branching" data-start="289" data-look="Trace the white opening from the left edge. The crack changes direction as it reaches each hole." data-frame="493" data-poster="videos/fracture-hold-branching.webp" aria-pressed="false" aria-label="2. Pores" data-caption="A crack links neighboring holes as it crosses a porous plate."><img src="videos/fracture-scene-2.webp" loading="lazy" alt="" width="120" height="60"><span>Pores</span></button>
+            <button type="button" class="chapter" data-clip="lattice" data-start="620" data-look="Trace the gap from right to left. The broken struts on either side mark the path of the crack." data-frame="1007" data-poster="videos/fracture-hold-lattice.webp" aria-pressed="false" aria-label="3. Lattice" data-caption="As the plates pull apart, individual struts break and a crack spreads through the lattice."><img src="videos/fracture-scene-3.webp" loading="lazy" alt="" width="120" height="60"><span>Lattice</span></button>
+            <button type="button" class="chapter" data-clip="oscillation" data-start="1108" data-look="Follow the white gap from left to right. Its edges turn wavy as the crack advances." data-frame="1428" data-poster="videos/fracture-hold-oscillation.webp" aria-pressed="false" aria-label="4. Soft solids" data-caption="A crack starts straight, then oscillates as it crosses a stretched sheet."><img src="videos/fracture-scene-4.webp" loading="lazy" alt="" width="120" height="60"><span>Soft solids</span></button>
+            <button type="button" class="chapter" data-clip="pressure" data-start="1473" data-look="The white lines mark the boundaries. Beyond each line, the material is seven times as stiff." data-frame="1722" data-poster="videos/fracture-hold-pressure.webp" aria-pressed="false" aria-label="5. Pressure" data-caption="Fluid pressure opens the crack. Both tips turn as they enter stiffer layers."><img src="videos/fracture-scene-5.webp" loading="lazy" alt="" width="120" height="60"><span>Pressure</span></button>
+          </div>
+        </div>
+        <figcaption>
+          <p class="scene-caption">As the crack advances, the grid refines around its tip and stays coarse farther away.</p>
+          <div class="cutcell-guide">
+            <h4 data-clips="mesh">Adaptive refinement</h4>
+            <p>Cells get smaller around the advancing crack tip.</p>
+            <h4 data-clips="branching lattice">Complex geometry</h4>
+            <p>Cut cells trace the holes in a porous plate and the thin struts of a lattice.</p>
+            <h4 data-clips="oscillation pressure">New crack surfaces</h4>
+            <p>Splitting cells creates faces that open wide in soft solids or carry fluid pressure in hydraulic fractures.</p>
+            <h4>Design optimization</h4>
+            <p>Reusing one grid across designs avoids remeshing noise in data for machine learning.</p>
+          </div>
+        </figcaption>
+      </figure>
+      <div class="result-panel" id="data-fracture" role="group" aria-label="Three-hole plate" data-study="fracture" data-observations="[[0.005,10.5282,10.5309,16818],[0.01,21.0559,21.0612,16818],[0.015,31.5826,31.5905,16818],[0.02,42.1077,42.1182,16818],[0.025,52.6308,52.6438,16818],[0.03,63.1512,63.1669,16818],[0.035,73.6686,73.6868,16818],[0.04,84.1823,84.2031,16818],[0.045,94.6919,94.7152,16818],[0.05,105.197,105.223,16818],[0.055,115.696,115.725,16818],[0.06,126.19,126.221,16818],[0.065,136.678,136.711,16818],[0.07,147.159,147.194,16818],[0.075,157.63,157.67,17208],[0.08,168.095,168.138,17208],[0.085,178.552,178.597,17208],[0.09,189.0,189.048,17208],[0.095,199.438,199.489,17308],[0.1,209.867,209.919,17308],[0.105,220.286,220.339,17019],[0.11,230.693,230.748,17019],[0.115,241.087,241.144,17019],[0.12,251.47,251.528,17019],[0.125,261.843,261.9,16818],[0.13,272.199,272.257,16818],[0.135,282.54,282.6,16818],[0.14,292.796,292.928,18765],[0.145,303.105,303.241,19638],[0.15,313.399,313.537,19638],[0.155,323.676,323.816,19638],[0.16,333.936,334.078,19638],[0.165,344.178,344.321,19638],[0.17,354.419,354.545,18012],[0.175,364.627,364.75,17306],[0.18,374.812,374.933,17306],[0.185,384.973,385.095,17512],[0.19,395.112,395.235,17512],[0.195,405.228,405.351,17512],[0.2,415.32,415.443,17570],[0.205,425.387,425.509,17338],[0.21,435.428,435.549,17338],[0.215,445.443,445.561,17179],[0.22,455.421,455.543,17396],[0.225,465.373,465.496,17396],[0.23,475.292,475.415,17453],[0.235,485.178,485.301,17586],[0.24,495.028,495.15,17586],[0.245,504.838,504.96,17760],[0.25,514.608,514.727,17602],[0.255,524.332,524.448,17639],[0.26,534.005,534.119,17554],[0.265,543.58,543.731,18404],[0.27,553.128,553.276,18488],[0.275,562.597,562.741,18435],[0.28,571.963,572.103,18477],[0.285,581.183,581.322,18719],[0.29,590.177,590.318,18787],[0.295,598.769,598.914,18314],[0.3,606.511,606.67,18754],[0.305,612.469,612.655,19207],[0.31,616.896,617.061,19974],[0.315,620.657,620.785,20778],[0.32,623.583,623.676,21317],[0.325,625.509,625.582,22150],[0.33,626.289,626.36,23082],[0.335,625.799,625.877,23608],[0.34,623.849,623.995,25051],[0.345,620.373,620.526,25894],[0.35,615.269,615.405,26882],[0.355,608.391,608.542,28167],[0.36,599.762,599.882,29285],[0.365,589.318,589.412,30708],[0.37,577.076,577.143,32092],[0.375,563.009,563.122,33817],[0.38,547.31,547.402,35227],[0.385,530.125,530.187,36324],[0.39,511.614,511.677,37564],[0.395,492.073,492.112,38735],[0.4,471.745,471.757,39339],[0.405,450.857,450.884,40787],[0.41,429.707,429.724,41681],[0.415,408.587,408.576,42843],[0.42,387.661,387.654,43741],[0.425,367.197,367.154,44528],[0.43,347.299,347.25,45415],[0.435,328.109,328.063,46355],[0.44,309.714,309.667,46550],[0.445,292.166,292.111,46313],[0.45,275.462,275.425,47278],[0.455,259.629,259.602,47377],[0.46,244.63,244.608,47255],[0.465,230.431,230.417,47275],[0.47,216.976,216.981,47708],[0.475,204.226,204.246,47826],[0.48,192.099,192.137,47742],[0.485,180.531,180.594,47661],[0.49,169.446,169.541,47885],[0.495,158.769,158.894,48194],[0.5,148.386,148.559,48151],[0.505,138.198,138.408,48387],[0.51,128.014,128.27,48605],[0.515,117.564,117.92,50246],[0.52,106.422,106.881,50549],[0.525,93.1568,93.8692,50796],[0.53,69.8956,71.7483,52262],[0.535,44.522,44.7855,51244],[0.54,44.917,45.181,49239],[0.545,45.327,45.5897,46845],[0.55,45.7366,45.9989,45085],[0.555,46.1457,46.4079,43351],[0.56,46.5544,46.8168,40264],[0.565,46.9628,47.2253,37762],[0.57,47.3709,47.6335,37762],[0.575,47.7786,48.0412,37762],[0.58,48.1859,48.4487,37762],[0.585,48.5928,48.8557,37762],[0.59,48.9993,49.2625,37762],[0.595,49.4055,49.6689,37762],[0.6,49.8114,50.0749,37762],[0.605,50.2168,50.4806,37762],[0.61,50.6219,50.886,37762],[0.615,51.0267,51.291,37762],[0.62,51.431,51.6956,37762],[0.625,51.8349,52.0998,37762],[0.63,52.2385,52.5037,37762],[0.635,52.6417,52.9072,37762],[0.64,53.0446,53.3103,37762],[0.645,53.447,53.713,37762],[0.65,53.8491,54.1154,37762],[0.655,54.2508,54.5174,37762],[0.66,54.6521,54.919,37762],[0.665,55.053,55.3202,37762],[0.67,55.4535,55.7211,37762],[0.675,55.8536,56.1216,37762],[0.68,56.2534,56.5217,37762],[0.685,56.6528,56.9214,37762],[0.69,57.0518,57.3208,37762],[0.695,57.4504,57.7197,37762],[0.7,57.8486,58.1183,37762],[0.705,58.2464,58.5166,37762],[0.71,58.6438,58.9145,37762],[0.715,59.0408,59.312,37762],[0.72,59.4374,59.709,37762],[0.725,59.8336,60.1057,37762],[0.73,60.2294,60.5021,37762],[0.735,60.6248,60.8981,37762],[0.74,61.0198,61.2937,37762],[0.745,61.4143,61.6888,37762],[0.75,61.8085,62.0836,37762],[0.755,62.2023,62.4779,37762],[0.76,62.5957,62.8716,37762],[0.765,62.9886,63.265,37762],[0.77,63.3811,63.6581,37762],[0.775,63.7732,64.0508,37762],[0.78,64.1648,64.443,37762],[0.785,64.5561,64.8349,37762],[0.79,64.9469,65.2264,37762],[0.795,65.3374,65.6174,37762],[0.8,65.7273,66.0079,37762],[0.805,66.1169,66.398,37762],[0.81,66.506,66.7878,37762],[0.815,66.8947,67.1773,37762],[0.82,67.2829,67.5663,37762],[0.825,67.6707,67.9549,37762],[0.83,68.0581,68.3431,37762],[0.835,68.445,68.7308,37762],[0.84,68.8314,69.118,37762],[0.845,69.2175,69.5046,37762],[0.85,69.603,69.8909,37762],[0.855,69.9881,70.2768,37762],[0.86,70.3727,70.6622,37762],[0.865,70.7569,71.0471,37762],[0.87,71.1407,71.4314,37762],[0.875,71.5239,71.8155,37762],[0.88,71.9067,72.1991,37762],[0.885,72.2891,72.5823,37762],[0.89,72.6709,72.9651,37762],[0.895,73.0523,73.3474,37762],[0.9,73.4333,73.7292,37762],[0.905,73.8137,74.1105,37762],[0.91,74.1936,74.4914,37762],[0.915,74.5731,74.8717,37762],[0.92,74.9521,75.2516,37762],[0.925,75.3306,75.6309,37762],[0.93,75.7086,76.0097,37762],[0.935,76.0861,76.3881,37762],[0.94,76.4631,76.766,37762],[0.945,76.8396,77.1435,37762],[0.95,77.2156,77.5203,37762],[0.955,77.5911,77.8966,37762],[0.96,77.9661,78.2724,37762],[0.965,78.3406,78.6478,37762],[0.97,78.7146,79.0228,37762],[0.975,79.0881,79.3973,37762],[0.98,79.461,79.7713,37762],[0.985,79.8334,80.1448,37762],[0.99,80.2053,80.5177,37762],[0.995,80.5767,80.8901,37762],[1.0,80.9476,81.2619,37762],[1.005,81.3179,81.6333,37762],[1.01,81.6876,82.0041,37762],[1.015,82.0569,82.3744,37762],[1.02,82.4256,82.7442,37762],[1.025,82.7938,83.1134,37762],[1.03,83.1614,83.4821,37762],[1.035,83.5284,83.8502,37762],[1.04,83.8949,84.2177,37762],[1.045,84.2609,84.5847,37762],[1.05,84.6263,84.951,37762],[1.055,84.9911,85.3169,37762],[1.06,85.3554,85.6822,37762],[1.065,85.7191,86.047,37762],[1.07,86.0823,86.4111,37762],[1.075,86.4448,86.7746,37762],[1.08,86.8068,87.1376,37762],[1.085,87.1682,87.5001,37762],[1.09,87.529,87.8621,37762],[1.095,87.8893,88.2234,37762],[1.1,88.2489,88.5842,37762],[1.105,88.608,88.9444,37762],[1.11,88.9665,89.304,37762],[1.115,89.3243,89.663,37762],[1.12,89.6816,90.0213,37762],[1.125,90.0383,90.379,37762],[1.13,90.3943,90.7362,37762],[1.135,90.7498,91.0928,37762],[1.14,91.1046,91.4486,37762],[1.145,91.4588,91.804,37762],[1.15,91.8124,92.1586,37762],[1.155,92.1654,92.5127,37762],[1.16,92.5178,92.8661,37762],[1.165,92.8695,93.2189,37762],[1.17,93.2206,93.5709,37762],[1.175,93.571,93.9224,37762],[1.18,93.9208,94.2732,37762],[1.185,94.27,94.6234,37762],[1.19,94.6185,94.9729,37762],[1.195,94.9664,95.3218,37762],[1.2,95.3136,95.6701,37762],[1.205,95.6601,96.0177,37762],[1.21,96.006,96.3647,37762],[1.215,96.3513,96.711,37762],[1.22,96.6958,97.0567,37762],[1.225,97.0397,97.4017,37762],[1.23,97.3829,97.7461,37762],[1.235,97.7255,98.0898,37762],[1.24,98.0673,98.4328,37762],[1.245,98.4085,98.7752,37762],[1.25,98.749,99.1169,37762],[1.255,99.0888,99.4579,37762],[1.26,99.4279,99.7982,37762],[1.265,99.7663,100.138,37762],[1.27,100.104,100.477,37762],[1.275,100.441,100.815,37762],[1.28,100.766,101.152,39360],[1.285,101.102,101.489,39360],[1.29,101.438,101.825,39360],[1.295,101.772,102.16,39360],[1.3,102.105,102.495,39472],[1.305,102.438,102.829,39472],[1.31,102.76,103.162,38608],[1.315,103.095,103.494,38608],[1.32,103.427,103.826,38776],[1.325,103.758,104.156,38776],[1.33,104.087,104.486,38776],[1.335,104.412,104.815,38990],[1.34,104.74,105.144,38990],[1.345,105.067,105.472,38943],[1.35,105.392,105.799,38951],[1.355,105.717,106.125,39030],[1.36,106.042,106.45,39109],[1.365,106.363,106.775,39512],[1.37,106.686,107.099,39512],[1.375,107.009,107.422,39502],[1.38,107.33,107.745,39502],[1.385,107.65,108.066,39618],[1.39,107.97,108.387,39628],[1.395,108.288,108.707,39623],[1.4,108.606,109.026,39698],[1.405,108.923,109.344,39772],[1.41,109.238,109.662,39778],[1.415,109.554,109.978,39872],[1.42,109.868,110.294,39898],[1.425,110.181,110.609,40436],[1.43,110.494,110.923,40437],[1.435,110.805,111.236,40505],[1.44,111.116,111.549,40558],[1.445,111.427,111.86,40467],[1.45,111.736,112.171,40546],[1.455,112.044,112.481,40692],[1.46,112.346,112.789,40571],[1.465,112.656,113.097,40506],[1.47,112.964,113.404,40511],[1.475,113.27,113.711,40527],[1.48,113.572,114.016,40753],[1.485,113.875,114.32,40595],[1.49,114.178,114.624,41118],[1.495,114.479,114.926,41286],[1.5,114.78,115.228,41428],[1.505,115.079,115.529,41486],[1.51,115.378,115.828,41272],[1.515,115.675,116.127,41208],[1.52,115.972,116.425,41329],[1.525,116.267,116.722,41432],[1.53,116.562,117.017,41394],[1.535,116.855,117.312,41466],[1.54,117.148,117.606,41604],[1.545,117.439,117.899,41604],[1.55,117.729,118.19,41710],[1.555,118.019,118.481,41721],[1.56,118.306,118.771,42105],[1.565,118.593,119.059,42327],[1.57,118.879,119.347,42431],[1.575,119.165,119.633,42431],[1.58,119.449,119.919,42304],[1.585,119.732,120.203,42381],[1.59,120.013,120.486,42295],[1.595,120.294,120.768,42169],[1.6,120.574,121.048,42189],[1.605,120.852,121.328,42263],[1.61,121.128,121.606,42675],[1.615,121.402,121.883,42799],[1.62,121.675,122.159,42937],[1.625,121.948,122.433,42947],[1.63,122.218,122.706,43315],[1.635,122.489,122.977,43283],[1.64,122.75,123.247,43046],[1.645,123.02,123.515,43072],[1.65,123.284,123.781,42901],[1.655,123.549,124.045,43206],[1.66,123.811,124.307,43488],[1.665,124.069,124.567,43988],[1.67,124.325,124.823,43972],[1.675,124.576,125.074,43993],[1.68,124.818,125.317,44094],[1.685,125.051,125.55,43940],[1.69,125.267,125.764,43691],[1.695,125.449,125.947,43764],[1.7,125.575,126.063,45116],[1.705,125.548,126.01,45838],[1.71,124.95,125.286,46346],[1.715,120.457,119.971,47118],[1.72,107.909,106.889,50202],[1.725,92.8176,91.7979,56104],[1.73,78.8643,78.0172,60922],[1.735,66.9696,66.3301,65834],[1.74,57.1089,56.6484,69737],[1.745,48.9738,48.6738,72983],[1.75,42.2754,42.0991,73810],[1.755,36.74,36.6611,71333],[1.76,32.13,32.1444,69024],[1.765,28.2939,28.3767,66834],[1.77,25.081,25.2202,65066],[1.775,22.3797,22.5641,63175],[1.78,20.0969,20.3193,61983],[1.785,18.1472,18.4139,60811],[1.79,16.4936,16.7897,59400],[1.795,15.079,15.3993,58894],[1.8,13.8626,14.2041,58249],[1.805,12.8128,13.1724,57621],[1.81,11.9032,12.2782,57023],[1.815,11.1131,11.5001,56400],[1.82,10.4157,10.8204,56346],[1.825,9.80724,10.2244,55851],[1.83,9.26222,9.69973,55555],[1.835,8.78669,9.23641,55342],[1.84,8.36509,8.82569,55193],[1.845,7.98999,8.46036,54795],[1.85,7.65448,8.13429,54317],[1.855,7.35385,7.84242,54015],[1.86,7.08516,7.58033,53920],[1.865,6.84047,7.34418,53851],[1.87,6.62101,7.13079,53656],[1.875,6.42212,6.93754,53505],[1.88,6.23889,6.76193,53410],[1.885,6.07176,6.60187,53181],[1.89,5.91985,6.45558,53318],[1.895,5.7794,6.32156,53252],[1.9,5.65541,6.1984,52909],[1.905,5.53726,6.08487,53105],[1.91,5.42712,5.97995,53056],[1.915,5.3235,5.88295,53010],[1.92,5.23361,5.79284,52687],[1.925,5.14487,5.70899,52885],[1.93,5.06035,5.63067,52650],[1.935,4.98711,5.55746,52634],[1.94,4.91193,5.48872,52452],[1.945,4.84757,5.42413,52657],[1.95,4.78027,5.36313,52616],[1.955,4.72239,5.3055,52401],[1.96,4.66895,5.25077,52525],[1.965,4.61184,5.19879,52449],[1.97,4.5619,5.14922,52605],[1.975,4.50704,5.10191,52304],[1.98,4.46122,5.05672,52346],[1.985,4.41839,5.01327,52349],[1.99,4.3706,4.97155,52310],[1.995,4.32838,4.93143,52526],[2.0,4.28996,4.8926,52551]]" hidden>
+        <div class="result-heading"><h4>Three-hole plate</h4><span class="point-index"></span></div>
+        <div class="plot-wrap"><svg class="data-plot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392 214" aria-hidden="true" focusable="false"></svg></div>
+        <div class="readings">
+          <div><span>Pin displacement</span><strong></strong></div>
+          <div><span>Cut-cell</span><strong></strong></div>
+          <div><span>COMSOL</span><strong></strong></div>
+        </div>
+        <div class="scrubber">
+          <button type="button" aria-label="Previous measurement">−</button>
+          <input class="data-range" type="range" min="1" max="400" value="66" step="1" aria-label="Pin displacement">
+          <button type="button" aria-label="Next measurement">+</button>
+        </div>
+        <p class="point-info"></p>
+        <p class="plot-note">Across 400 load steps, my solver used <strong>6.3%</strong> as many degrees of freedom on average as the body-fitted COMSOL model. The two force curves differed by <strong>0.17%</strong> in relative L² norm.</p>
+        <p class="plot-foot">The lower plot shows the force difference (cut-cell minus COMSOL) for this quasi-static test. The dynamic simulations remain qualitative.</p>
       </div>
-      <figcaption class="scene-caption">A crack splits between two rows of holes. Only the upper branch reaches the last hole.</figcaption>
-    </figure>
+    </div>
     <div class="study-body">
       <div class="study-copy">
-        <h4>The challenge</h4>
-        <p>A growing crack needs a fine mesh near its tip and two distinct faces behind it.</p>
-        <h4>My method</h4>
-        <p>I developed a cut-cell method that uses a phase field to refine a Cartesian grid locally. Splitting the cells creates crack faces that can open or carry fluid pressure.</p>
-        <h4>Three-hole plate benchmark</h4>
-        <p>My solver used on average <strong>6.3%</strong> as many degrees of freedom as a body-fitted COMSOL model. The force–displacement curves differed by <strong>0.17%</strong> in relative L² norm over 400 load steps.</p>
+        <h4>The problem</h4>
+        <p>In phase-field fracture, a crack appears as a narrow band of damage. How can we resolve that band without refining the entire mesh?</p>
+        <h4>What I did</h4>
+        <p>I extended our group’s cut-cell finite element method to quasi-static fracture. My solver cuts cells where the solid’s boundary crosses a Cartesian grid and refines cells where damage grows.</p>
+        <h4>Why it matters</h4>
+        <p>For a three-hole plate, my solver used just <strong>6.3%</strong> of the degrees of freedom of a body-fitted COMSOL model on average. The relative L² difference between the force curves was <strong>0.17%</strong>.</p>
+        <h4>What’s next</h4>
+        <p>The dynamic results are still qualitative. I’ll vary the grid spacing and time step separately to see which features of the crack path persist.</p>
       </div>
       <div class="study-actions">
-        <details class="study-output" open><summary>Key papers (2)</summary><ul><li><details class="pub-preview"><summary><img class="pub-thumb" src="research/fracture/lab/cut_crack.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[1]</span> A cut-cell finite element method with phase-field modeling for fracture simulation<small>IJNME · Manuscript in preparation</small></span></summary><figure>
+        <details class="study-output" open><summary>Key papers (2)</summary><ul><li><details class="pub-preview"><summary><img class="pub-thumb" src="research/fracture/lab/cut_crack.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[1]</span> A cut-cell finite element method for quasi-static phase-field fracture<small>IJNME · Manuscript in preparation</small></span></summary><figure>
             <img src="research/fracture/lab/cut_crack.jpg" width="1920" height="1080" alt="A three-hole plate on the left and a close-up of a crack with two blue faces on the right. The cells are smallest near the tip." loading="lazy" decoding="async">
             <figcaption>The cut-cell mesh resolves the two crack faces (blue) at 0.45 mm of pin displacement.</figcaption>
-          </figure></details></li><li><details class="pub-preview"><summary><img class="pub-thumb" src="images/icces-talk.jpg" width="824" height="592" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[2]</span> A <span class="keep">RACCOON-based</span> diagnostic study of AT1, AT2, and <span class="keep">PF-CZM</span> <span class="keep">phase-field</span> fracture under finite <span class="keep">pre-stretch</span><small>2026 · ICCES · in press · with Prof. Heng’an Wu, USTC</small></span></summary><figure>
-            <img src="images/icces-talk.jpg" width="824" height="592" alt="Fengxian Su pointing to an image of a crack in a stretched gel during his ICCES talk." loading="lazy" decoding="async">
-            <figcaption>Presenting the study at ICCES 2026 in Hong Kong. The slide shows the gel experiment that motivated it.</figcaption>
+          </figure></details></li><li><details class="pub-preview"><summary><img class="pub-thumb" src="images/field/fracture-talk.webp" width="1537" height="1023" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[2]</span> A <span class="keep">RACCOON-based</span> diagnostic study of AT1, AT2, and <span class="keep">PF-CZM</span> <span class="keep">phase-field</span> fracture under finite <span class="keep">pre-stretch</span><small>ICCES 2026 · In press · USTC</small></span></summary><figure>
+            <img src="images/field/fracture-talk.webp" width="1537" height="1023" alt="Fengxian Su comparing phase-field models at ICCES 2026 in Hong Kong." loading="lazy" decoding="async">
+            <figcaption>Comparing AT1, AT2 and PF-CZM at ICCES in Hong Kong. My USTC study tracked damage before the crack began to grow.</figcaption>
           </figure></details></li></ul></details>
         <a class="read-story" href="https://cutcell-fracture.github.io/" target="_blank" rel="noopener" aria-label="Open the CutCell project site (password required)" title="Password required">Project website</a>
       </div>
@@ -502,43 +523,97 @@
     <header class="study-header">
       <div class="field"><span aria-hidden="true">02</span>Fluid mechanics &amp; combustion</div>
       <h3 id="flames-name">Ultrasonic extinction of small flames</h3>
-      <p class="meta">With Prof. Xishi Wang, USTC, Oct&nbsp;2024&nbsp;– Oct&nbsp;2025</p>
+      <p class="meta">With Xishi Wang and Xinyan Huang · USTC · Started Oct&nbsp;2024</p>
     </header>
-    <figure class="reel" aria-label="Ultrasonic extinction of small flames · Four clips">
-      <div class="film-frame" style="--ratio:960/720">
-        <video preload="none" muted playsinline controls width="960" height="864" src="videos/flames-tour.mp4" data-poster="videos/flames-scene-1.jpg" aria-label="Ultrasonic extinction of small flames · Four captioned clips"></video>
-        <button type="button" class="present" hidden aria-label="Present the ultrasound study from the beginning">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg>
-          Present
-        </button>
+    <div class="study-stage" id="stage-flames">
+      <div class="result-switch" role="group" aria-label="Study view" hidden>
+        <button type="button" aria-pressed="true" aria-controls="film-flames"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 13 8l-9 5.5Z"/></svg>Videos <span>3</span></button>
+        <button type="button" aria-pressed="false" aria-controls="data-flames"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2h13v12h-13zM2 12l4-5 3 3 2-2 3.5 4M10 5h1"/></svg>Figures <span>7</span></button>
       </div>
-      <div class="story-controls" hidden>
-        <button type="button" class="playback" aria-label="Play clips"><span></span></button>
-        <div class="scenes">
-          <button type="button" class="chapter" data-clip="sound" data-look="Start at the dark transducer on the left. Look for faint curved bands just to its right." data-frame="68" data-poster="videos/flames-hold-sound.webp" aria-pressed="true" aria-label="1. Sound field" data-caption="The curved bands reveal changes in air density in the 38 kHz sound field."><img src="images/small/flames-scene-1-384.webp" loading="lazy" alt="" width="120" height="78"><span>Sound field</span></button>
-          <button type="button" class="chapter" data-clip="candle" data-look="The wick stands upright. The flame bends almost sideways, away from the source on the left." data-frame="276" data-poster="videos/flames-hold-candle.webp" aria-pressed="false" aria-label="2. Candle" data-caption="As the candle enters the field, the flame bends away from the source and goes out."><img src="videos/flames-scene-2.webp" loading="lazy" alt="" width="120" height="78"><span>Candle</span></button>
-          <button type="button" class="chapter" data-clip="burner" data-look="The burner is the short dark tube at the bottom. Watch the gap open above its rim." data-frame="559" data-poster="videos/flames-hold-burner.webp" aria-pressed="false" aria-label="3. Bunsen burner" data-caption="The flame lifts off the rim of the Bunsen burner and goes out."><img src="videos/flames-scene-3.webp" loading="lazy" alt="" width="120" height="78"><span>Burner</span></button>
-          <button type="button" class="chapter" data-clip="droplet" data-look="Look for a faint blue crescent below the drop. The liquid stays on its support as the flame fades." data-frame="608" data-poster="videos/flames-hold-droplet.webp" aria-pressed="false" aria-label="4. Droplet" data-caption="The blue flame goes out while liquid ethanol remains on the support."><img src="videos/flames-scene-4.webp" loading="lazy" alt="" width="120" height="78"><span>Droplet</span></button>
+      <figure class="reel" id="film-flames" data-trials="true" aria-label="Ultrasonic extinction of small flames">
+        <div class="film-frame" style="--ratio:960/720">
+          <video preload="none" muted playsinline controls width="960" height="864" src="videos/flames-tour.mp4" data-poster="videos/flames-scene-1.jpg" aria-label="Ultrasonic extinction of small flames · Four captioned clips"></video>
+          <button type="button" class="present" hidden aria-label="Present the ultrasound study from the beginning">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg>
+            Present
+          </button>
         </div>
+        <div class="story-controls" hidden>
+          <button type="button" class="playback" aria-label="Play clips"><span></span></button>
+          <div class="scenes">
+            <button type="button" class="chapter" data-clip="sound" data-look="Start at the dark transducer on the left. Look for faint curved bands just to its right." data-frame="68" data-poster="videos/flames-hold-sound.webp" aria-pressed="true" aria-label="1. Sound field" data-caption="The curved bands reveal changes in air density in the 38 kHz sound field."><img src="images/small/flames-scene-1-384.webp" loading="lazy" alt="" width="120" height="78"><span>Sound field</span></button>
+            <button type="button" class="chapter" data-clip="candle" data-look="The wick stands upright. The flame bends almost sideways, away from the source on the left." data-frame="276" data-poster="videos/flames-hold-candle.webp" aria-pressed="false" aria-label="2. Candle" data-caption="As the candle enters the field, the flame bends away from the source and goes out."><img src="videos/flames-scene-2.webp" loading="lazy" alt="" width="120" height="78"><span>Candle</span></button>
+            <button type="button" class="chapter" data-clip="burner" data-look="The burner is the short dark tube at the bottom. Watch the gap open above its rim." data-frame="559" data-poster="videos/flames-hold-burner.webp" aria-pressed="false" aria-label="3. Bunsen burner" data-caption="The flame lifts off the rim of the Bunsen burner and goes out."><img src="videos/flames-scene-3.webp" loading="lazy" alt="" width="120" height="78"><span>Burner</span></button>
+            <button type="button" class="chapter" data-clip="droplet" data-look="Look for a faint blue crescent below the drop. The liquid stays on its support as the flame fades." data-frame="608" data-poster="videos/flames-hold-droplet.webp" aria-pressed="false" aria-label="4. Droplet" data-caption="The blue flame goes out while liquid ethanol remains on the support."><img src="videos/flames-scene-4.webp" loading="lazy" alt="" width="120" height="78"><span>Droplet</span></button>
+          </div>
+        </div>
+        <div class="flame-trials">
+          <div class="trial-plates" role="group" aria-label="Flame regimes and droplet oscillations">
+            <button type="button" aria-haspopup="dialog" aria-label="Enlarge top and front views of the flame" data-figure="2" data-ids="2" data-label="2" data-src="research/flames/cnf-droplet-regimes.svg">
+              <img src="research/flames/cnf-droplet-regimes.svg" width="943" height="776" loading="lazy" decoding="async" alt="Top and front views of four flame regimes around a burning ethanol droplet.">
+            </button>
+            <button type="button" aria-haspopup="dialog" aria-label="Enlarge droplet oscillations and motion curves" data-figure="S3" data-ids="S3 S4" data-label="SM3–1 &amp; SM3–2" data-src="research/flames/cnf/S3-S4.svg">
+              <img src="research/flames/cnf/S3-S4.svg" width="2400" height="1733" loading="lazy" decoding="async" alt="High-speed sequences of an oscillating droplet above angular and radial motion over time.">
+            </button>
+          </div>
+          <div class="trial-group">
+            <div class="trial-row">
+              <div class="trial">
+                <video width="1068" height="800" preload="none" controls muted playsinline poster="research/flames/experiments/candle.webp" src="research/flames/experiments/candle.mp4" data-frames="147" aria-label="Candle flame under ultrasound"></video>
+                <button class="trial-open" type="button" aria-label="Enlarge candle experiment" aria-haspopup="dialog" hidden><span>Candle</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
+              </div>
+              <div class="trial">
+                <video width="1420" height="1244" preload="none" controls muted playsinline poster="research/flames/experiments/bunsen.webp" src="research/flames/experiments/bunsen.mp4" data-frames="223" aria-label="Bunsen burner flame under ultrasound"></video>
+                <button class="trial-open" type="button" aria-label="Enlarge bunsen burner experiment" aria-haspopup="dialog" hidden><span>Bunsen burner</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
+              </div>
+              <div class="trial">
+                <video width="880" height="798" preload="none" controls muted playsinline poster="research/flames/experiments/droplet.webp" src="research/flames/experiments/droplet.mp4" data-frames="145" aria-label="Droplet flame under ultrasound"></video>
+                <button class="trial-open" type="button" aria-label="Enlarge droplet experiment" aria-haspopup="dialog" hidden><span>Droplet</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
+              </div>
+            </div>
+            <div class="trial-tools" hidden>
+              <button type="button" class="trial-play" aria-label="Play three experiments together" title="Play three experiments together"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 20 12 6 20.5Z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+              <input class="trial-seek" type="range" min="0" max="223" step="1" value="0" aria-label="Seek through the three experiments">
+              <span class="trial-time" aria-hidden="true">0.0 / 7.4 s</span>
+              <button type="button" class="trial-expand" aria-haspopup="dialog" aria-label="Enlarge all three experiments" title="Enlarge all three experiments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
+            </div>
+            <span class="trial-error" role="status" hidden>Playback paused. Select a video to view it individually.</span>
+          </div>
+          <button type="button" class="trial-film" aria-haspopup="dialog" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v10H1zM6 6l4 2-4 2z"/></svg>Full film <span>0:32</span></button>
+        </div>
+        <button class="trial-back" type="button" hidden>← Three experiments</button>
+        <figcaption class="scene-caption">The curved bands reveal changes in air density in the 38 kHz sound field.</figcaption>
+      </figure>
+      <div class="result-panel" id="data-flames" data-study="flames" role="group" aria-label="Combustion and Flame figures" hidden>
+        <button type="button" class="cnf-screen" aria-label="Enlarge figure" aria-haspopup="dialog">
+          <span class="cnf-status" role="status" hidden></span>
+        </button>
+        <div class="cnf-controls">
+          <button type="button" class="cnf-prev" aria-label="Previous figure" aria-keyshortcuts="ArrowLeft" title="Previous figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="cnf-play" aria-label="Play slideshow" title="Play slideshow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 20 12 6 20.5Z"/><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+          <button type="button" class="cnf-next" aria-label="Next figure" aria-keyshortcuts="ArrowRight" title="Next figure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          <span class="cnf-position" aria-atomic="true" aria-live="polite"></span>
+          <button type="button" class="cnf-expand" aria-label="Enlarge figure" title="Enlarge figure" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg><span>Expand</span></button>
+        </div>
+        <div class="cnf-strip"><div class="cnf-set" role="group" aria-label="Main text"><span>Main text</span><button type="button" data-figure="1" data-src="research/flames/cnf/1.webp" data-ids="1" data-label="1" data-thumb="research/flames/cnf/1-thumb.webp" data-alt="Droplet combustion rig, ultrasound transducer, cameras and schlieren optics." aria-label="Figure 1" title="Fig. 1"></button><button type="button" data-figure="2" data-src="research/flames/cnf/2.webp" data-ids="2" data-label="2" data-thumb="research/flames/cnf/2-thumb.webp" data-alt="Top and front views of four ethanol flame regimes with droplet size and burning rate measurements." aria-label="Figure 2" title="Fig. 2"></button><button type="button" data-figure="3" data-src="research/flames/cnf/3.webp" data-ids="3" data-label="3" data-thumb="research/flames/cnf/3-thumb.webp" data-alt="Infrared sequences and temperature profiles for the four ethanol flame regimes." aria-label="Figure 3" title="Fig. 3"></button><button type="button" data-figure="4" data-src="research/flames/cnf/4-5-6.svg" data-ids="4 5 6" data-label="4–6" data-thumb="research/flames/cnf/4-5-6-thumb.svg" data-alt="Schlieren images and acoustic forcing above measured and predicted flame-cap angles and burning rates." aria-label="Figure 4–6" title="Fig. 4–6"></button></div><div class="cnf-set" role="group" aria-label="Supplement"><span>Supplement</span><button type="button" data-figure="S1" data-src="research/flames/cnf/S1.webp" data-ids="S1" data-label="SM1–1" data-thumb="research/flames/cnf/S1-thumb.webp" data-alt="Fifteen schlieren frames show a candle flame bending and going out under ultrasound." aria-label="Figure SM1–1" title="Fig. SM1–1"></button><button type="button" data-figure="S2" data-src="research/flames/cnf/S2.webp" data-ids="S2" data-label="SM2–1" data-thumb="research/flames/cnf/S2-thumb.webp" data-alt="Fifteen schlieren frames show a Bunsen burner flame stretching, breaking up and going out." aria-label="Figure SM2–1" title="Fig. SM2–1"></button><button type="button" data-figure="S3" data-src="research/flames/cnf/S3-S4.svg" data-ids="S3 S4" data-label="SM3–1 &amp; SM3–2" data-thumb="research/flames/cnf/S3-S4-thumb.svg" data-alt="High-speed droplet images above records of angular and radial motion with and without ultrasound." aria-label="Figure SM3–1 &amp; SM3–2" title="Fig. SM3–1 &amp; SM3–2"></button></div></div>
       </div>
-      <figcaption class="scene-caption">The curved bands reveal changes in air density in the 38 kHz sound field.</figcaption>
-    </figure>
+    </div>
     <div class="study-body">
       <div class="study-copy">
         <h4>The experiment</h4>
-        <p>I used schlieren imaging to visualize a 38 kHz sound field. We filmed it putting out a candle, a Bunsen burner and an ethanol droplet: solid, gaseous and liquid fuels.</p>
-        <h4>Partial extinction</h4>
-        <p>In droplet tests I found a regime in which only a cap of flame survives, on the side away from the sound source. I developed a reduced-order theory of its shape.</p>
+        <p>I used schlieren imaging to visualize a 38 kHz sound field. We filmed flames going out on a candle, a Bunsen burner and an ethanol droplet.</p>
+        <h4>A surviving cap</h4>
+        <p>I found that a small flame cap could survive on the far side of the droplet. At 17 mm from the source, the burning-rate constant fell to <strong>16.8%</strong> of its value without ultrasound.</p>
         <h4>Prediction</h4>
-        <p>Calibrated at 16 mm, the theory predicted the cap’s half-angle at seven other distances with a root-mean-square error of <strong>0.9°</strong>.</p>
+        <p>I calibrated my model of the flame cap at 16 mm. At seven other distances, the root-mean-square error in its predicted half-angle was <strong>0.9°</strong>.</p>
       </div>
       <div class="study-actions">
-        <details class="study-output" open><summary>Key papers (3)</summary><ul><li><details class="pub-preview"><summary><img class="pub-thumb" src="research/flames/flame-cap-angle.webp" width="995" height="789" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[3]</span> Extinction of small flames by high-frequency ultrasound: experiments and a reduced-order framework for single-droplet combustion<small>Combustion and Flame · Second round of revision</small></span></summary><figure>
-            <img src="research/flames/flame-cap-angle.webp" width="995" height="789" alt="The predicted half-angle rises from 35° at 12 mm to 50° at 19 mm. Seven red measurements follow the blue curve." loading="lazy" decoding="async">
-            <figcaption>Flame half-angle at eight distances. Calibration at 16 mm gave an RMS error of 0.9° at the other seven.</figcaption>
-          </figure></details></li><li><details class="pub-preview"><summary><img class="pub-thumb" src="research/flames/film-strip.webp" width="864" height="864" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[4]</span> Ultrasound at 36–42 kHz can extinguish small flames<small>2027 · European Combustion Meeting · Abstract submitted</small></span></summary><figure>
-            <img src="research/flames/film-strip.webp" width="864" height="864" alt="Twelve frames in four rows show the sound field, a candle, a gas burner and a suspended ethanol droplet." loading="lazy" decoding="async">
-            <figcaption>Sound field, candle, Bunsen burner and ethanol droplet. Time runs from left to right.</figcaption>
+        <details class="study-output" open><summary>Key papers (3)</summary><ul><li><details class="pub-preview"><summary><img class="pub-thumb" src="research/flames/cnf-droplet-regimes.svg" width="943" height="776" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[3]</span> Extinction of small flames by high-frequency ultrasound: experiments and a reduced-order framework for single-droplet combustion<small>Combustion and Flame · Second round of revision</small></span></summary><figure>
+            <img src="research/flames/cnf-droplet-regimes.svg" width="943" height="776" data-figure="Combustion and Flame" alt="The top row shows a droplet burning without ultrasound. The following rows show ignition failure, partial-cap extinction and full-wrap suppression at three transducer distances." loading="lazy" decoding="async">
+            <figcaption>Top and front views of a droplet flame without ultrasound and at three transducer distances.</figcaption>
+          </figure></details></li><li><details class="pub-preview"><summary><img class="pub-thumb" src="research/flames/ecm-ultrasound-comparison.svg" width="1020" height="695" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[4]</span> Ultrasound at 36–42 kHz can extinguish small flames<small>2027 · European Combustion Meeting · Abstract submitted</small></span></summary><figure>
+            <img src="research/flames/ecm-ultrasound-comparison.svg" width="1020" height="695" data-figure="European Combustion Meeting 2027" alt="The candle flame bends, the Bunsen flame lifts from the burner and a cap of flame remains on one side of the droplet." loading="lazy" decoding="async">
+            <figcaption>Candle, Bunsen burner and droplet flames with ultrasound off (top) and on (bottom).</figcaption>
           </figure></details></li><li><details class="pub-preview"><summary><img class="pub-thumb" src="honors/media/oral-presentation.webp" width="599" height="355" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[5]</span> Study on the effects and mechanism of high-frequency ultrasound fire suppression<small>2025 · ISFFST · Outstanding Oral Presentation Award</small></span></summary><figure>
             <img src="honors/media/oral-presentation.webp" width="599" height="355" alt="Fengxian Su speaking at the lectern in Fuzhou with the experimental results projected beside him." loading="lazy" decoding="async">
             <figcaption>The Fuzhou presentation showed how ultrasound bends and extinguishes small flames.</figcaption>
@@ -552,36 +627,64 @@
     <header class="study-header">
       <div class="field"><span aria-hidden="true">03</span>Robotics &amp; dynamics</div>
       <h3 id="walker-name">A four-legged passive dynamic walker</h3>
-      <p class="meta">With Jianxun Ren, Tsinghua University, Sep&nbsp;2023&nbsp;– Sep&nbsp;2024</p>
+      <p class="meta">Advised by Jianxun Ren, Tsinghua University · Sep&nbsp;2023 – Sep&nbsp;2024</p>
     </header>
-    <figure class="reel" aria-label="A four-legged passive dynamic walker · Four clips">
-      <div class="film-frame" style="--ratio:960/720">
-        <video preload="none" muted playsinline controls width="960" height="864" src="videos/walker-tour.mp4" data-poster="videos/walker-scene-1.jpg" aria-label="A four-legged passive dynamic walker · Four captioned clips"></video>
-        <button type="button" class="present" hidden aria-label="Present the walking robot study from the beginning">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg>
-          Present
-        </button>
+    <div class="study-stage" id="stage-walker">
+      <div class="result-switch" role="group" aria-label="Study view" hidden>
+        <button type="button" aria-pressed="true" aria-controls="film-walker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 13 8l-9 5.5Z"/></svg>Film <span>0:37</span></button>
+        <button type="button" aria-pressed="false" aria-controls="data-walker"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.5V14h12.5M4 10l3-4 3 2 4-6"/></svg>Walking speeds</button>
       </div>
-      <div class="story-controls" hidden>
-        <button type="button" class="playback" aria-label="Play clips"><span></span></button>
-        <div class="scenes">
-          <button type="button" class="chapter" data-clip="descent" data-look="The walker travels downhill to the left. The ruler stays fixed along the ramp." data-frame="76" data-poster="videos/walker-hold-descent.webp" aria-pressed="true" aria-label="1. Descent" data-caption="Gravity powers every step. The walker descends the ramp without motors or a battery."><img src="images/small/walker-scene-1-384.webp" loading="lazy" alt="" width="120" height="78"><span>Descent</span></button>
-          <button type="button" class="chapter" data-clip="assembly" data-look="The two top bars connect the legs. The holes below let me change the height of the frame." data-frame="198" data-poster="videos/walker-hold-assembly.webp" aria-pressed="false" aria-label="2. Assembly" data-caption="A rod links the front and rear legs on each side so they swing as a pair."><img src="videos/walker-scene-2.webp" loading="lazy" alt="" width="120" height="78"><span>Assembly</span></button>
-          <button type="button" class="chapter" data-clip="rear" data-look="Look at the gap under the feet on the right as the walker leans left." data-frame="445" data-poster="videos/walker-hold-rear.webp" aria-pressed="false" aria-label="3. Rear view" data-caption="In slow motion, the body rocks onto one pair of feet and lifts the other pair."><img src="videos/walker-scene-3.webp" loading="lazy" alt="" width="120" height="78"><span>Rear view</span></button>
-          <button type="button" class="chapter" data-clip="side" data-look="Follow the blue bar and the two feet below it. Both legs on this side swing together." data-frame="628" data-poster="videos/walker-hold-side.webp" aria-pressed="false" aria-label="4. Side view" data-caption="The supporting feet roll forward on curved soles as the free legs swing past."><img src="videos/walker-scene-4.webp" loading="lazy" alt="" width="120" height="78"><span>Side view</span></button>
+      <figure class="reel" id="film-walker" data-frames="898" aria-label="A four-legged passive dynamic walker · Two clips">
+        <div class="film-frame" style="--ratio:1232/720">
+          <video preload="none" muted playsinline controls width="1232" height="864" src="videos/walker-tour.mp4" data-poster="videos/walker-scene-1.jpg" aria-label="A four-legged passive dynamic walker · Two captioned clips"></video>
+          <button type="button" class="present" hidden aria-label="Present the walking robot study from the beginning">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg>
+            Present
+          </button>
         </div>
+        <div class="story-controls" hidden>
+          <button type="button" class="playback" aria-label="Play clips"><span></span></button>
+          <div class="scenes">
+            <button type="button" class="chapter" data-clip="tracking" data-start="0" data-look="Follow the green marker on the front foot. The peaks in the middle plot mark the lift in each step." data-frame="300" data-poster="videos/walker-hold-tracking.webp" aria-pressed="true" aria-label="1. Tracking" data-caption="I tracked the feet and frame. The plots show the front foot’s height and velocity during each step."><img src="images/small/walker-scene-1-462.webp" loading="lazy" alt="" width="154" height="90"><span>Tracking</span></button>
+            <button type="button" class="chapter" data-clip="descent" data-start="706" data-look="The walker travels downhill to the left. The ruler stays fixed along the ramp." data-frame="782" data-poster="videos/walker-hold-descent-wide.webp" aria-pressed="false" aria-label="2. Descent" data-caption="Gravity powers every step. The walker descends the ramp without motors or a battery."><img src="videos/walker-scene-2.webp" loading="lazy" alt="" width="154" height="90"><span>Descent</span></button>
+          </div>
+        </div>
+        <figcaption class="scene-caption">I tracked the feet and frame. The plots show the front foot’s height and velocity during each step.</figcaption>
+      </figure>
+      <div class="result-panel" id="data-walker" role="group" aria-label="Hip height and speed" data-study="walker" data-observations="[[1,14.231,14.231],[2,15.213,13.575],[3,14.231,12.005],[4,13.471,14.706],[5,14.347,13.169]]" hidden>
+        <div class="result-heading"><h4>Hip height and speed</h4><span class="point-index"></span></div>
+        <div class="plot-wrap"><svg class="data-plot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392 214" aria-hidden="true" focusable="false"></svg></div>
+        <div class="readings">
+          <div><span>Trial</span><strong></strong></div>
+          <div><span>80 mm hip</span><strong></strong></div>
+          <div><span>90 mm hip</span><strong></strong></div>
+        </div>
+        <div class="scrubber">
+          <button type="button" aria-label="Previous measurement">−</button>
+          <input class="data-range" type="range" min="1" max="5" value="3" step="1" aria-label="Trial">
+          <button type="button" aria-label="Next measurement">+</button>
+        </div>
+        <p class="point-info"></p>
+        <p class="plot-note">Each dot is a timed 40 cm descent. The 80 mm setting was faster on average, but the speeds overlapped. At 100 mm the walker could no longer take a step.</p>
+        <p class="plot-foot">Sole radius 105 mm. Five trials at each height.</p>
       </div>
-      <figcaption class="scene-caption">Gravity powers every step. The walker descends the ramp without motors or a battery.</figcaption>
-    </figure>
+    </div>
     <div class="study-body">
       <div class="study-copy">
         <h4>The challenge</h4>
-        <p>My first prototype stalled. To walk downhill under gravity, it had to lift its feet without motors.</p>
+        <p>My first prototype stalled on the ramp. How could gravity lift a pair of feet clear of the ground on every step?</p>
         <h4>My design</h4>
-        <p>I gave each foot two curved surfaces at different heights. As the body rocks sideways, one pair of legs carries the weight while the other swings forward.</p>
+        <p>I gave each foot two curved surfaces at different heights. As the body rocks sideways, one pair of legs bears the weight and the other swings forward. No motors or batteries are needed.</p>
         <h4>Ramp tests</h4>
-        <p>My model predicted a minimum slope of <strong>8°</strong>. In ramp tests the prototype kept walking on slopes down to <strong>7.3°</strong>. The foot design is part of our granted invention patent, on which I am the first inventor.</p>
+        <p>My model predicted a minimum slope of <strong>8°</strong>. The walker kept moving down slopes as shallow as <strong>7.3°</strong>. I’m the first inventor on the granted patent for the walker.</p>
       </div>
+      <figure class="gait-note">
+        <div class="gait-pair">
+          <img width="1048" height="401" src="research/walker/weight-transfer.jpg" alt="My five sketches of the walker rocking left, level, right, level and left again." loading="lazy" decoding="async">
+          <img width="920" height="248" src="research/walker/support-frames.webp" alt="Five corresponding poses from a continuous front-view trial." loading="lazy" decoding="async">
+        </div>
+        <figcaption><strong>One gait cycle</strong>Compare my sketches with the test footage. The blue bar tilts toward the feet carrying the load.</figcaption>
+      </figure>
       <div class="study-actions">
         <details class="study-output" open><summary>Patent</summary><ul><li><details class="pub-preview"><summary><img class="pub-thumb" src="research/walker/patent-geometry.webp" width="1033" height="564" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[6]</span> A four-legged passive dynamic walking robot<small>2025 · Chinese invention patent ZL202510372088.8 · First inventor</small></span></summary><figure>
             <img src="research/walker/patent-geometry.webp" width="1033" height="564" alt="Patent drawings show the complete four-legged walker and a single leg with adjustment holes and a stepped foot." loading="lazy" decoding="async">
@@ -603,14 +706,14 @@
           <summary>
             <img src="research/fracture/lab/cut_crack.jpg" width="1920" height="1080" class="pub-cover" alt="" loading="lazy" decoding="async">
             <span class="pub-info">
-              <span class="pub-title">A cut-cell finite element method with phase-field modeling for fracture simulation</span>
+              <span class="pub-title">A cut-cell finite element method for quasi-static phase-field fracture</span>
               <span class="authors"><strong>Fengxian Su</strong> and P. Papadopoulos</span>
               <span class="journal"><span class="pub-status">Manuscript in preparation</span> for the <i>International Journal for Numerical Methods in Engineering</i></span>
             </span>
             <span class="pub-action" aria-hidden="true"></span>
           </summary>
           <div class="pub-detail">
-          <div class="pub-insight"><h4>Main contribution</h4><p>The method couples cut-cell elasticity with phase-field fracture on a Cartesian grid and cuts the crack into two faces. In quasi-static benchmarks it matches body-fitted finite elements with fewer degrees of freedom.</p></div>
+          <div class="pub-insight"><h4>Main contribution</h4><p>I coupled a phase-field fracture model to cut-cell finite elements on a Cartesian grid. The phase field guides refinement near the tip. Cutting the cells creates two distinct crack faces. On a three-hole plate, the mean number of unknowns was 38,473, compared with 610,183 in a body-fitted model.</p><h4 class="related-study">Related work on design changes</h4><p>I trained neural networks on pairs of designs with slightly different hole positions or notch depths. Matching the grids improved predictions of displacement changes. Changes in peak force remained hard to predict.</p></div>
           <figure>
             <img src="research/fracture/lab/cut_crack.jpg" width="1920" height="1080" alt="A three-hole plate on the left and a close-up of a crack with two blue faces on the right. The cells are smallest near the tip." loading="lazy" decoding="async">
             <figcaption>The cut-cell mesh resolves the two crack faces (blue) at 0.45 mm of pin displacement.</figcaption>
@@ -618,22 +721,22 @@
           </div>
         </details>
       </li>
-      <li class="pub" id="pub-icces" data-short="2026 · ICCES · in press · with Prof. Heng’an Wu, USTC">
+      <li class="pub" id="pub-icces" data-short="ICCES 2026 · In press · USTC">
         <details class="pub-preview">
           <summary>
-            <img src="images/icces-talk.jpg" width="824" height="592" class="pub-cover" alt="" loading="lazy" decoding="async">
+            <img src="images/field/fracture-talk.webp" width="1537" height="1023" class="pub-cover" alt="" loading="lazy" decoding="async">
             <span class="pub-info">
               <span class="pub-title">A <span class="keep">RACCOON-based</span> diagnostic study of AT1, AT2, and <span class="keep">PF-CZM</span> <span class="keep">phase-field</span> fracture under finite <span class="keep">pre-stretch</span></span>
               <span class="authors"><strong>Fengxian Su</strong></span>
-              <span class="journal"><i>Proc. ICCES 2026</i> (Springer)&nbsp;· Talk in Hong Kong&nbsp;· DOI&nbsp;<span class="pub-doi">10.1007/978-3-032-41740-4_36</span>&nbsp;· <span class="pub-status">In press</span></span>
+              <span class="journal"><i>Proceedings of ICCES 2026</i> (Springer)&nbsp;· Hong Kong, August 2026&nbsp;· DOI&nbsp;<span class="pub-doi">10.1007/978-3-032-41740-4_36</span>&nbsp;· <span class="pub-status">In press</span></span>
             </span>
             <span class="pub-action" aria-hidden="true"></span>
           </summary>
           <div class="pub-detail">
-          <div class="pub-insight"><h4>Main contribution</h4><p>Across 465 quasi-static simulations, I compared the damage predicted by AT1, AT2 and PF-CZM while pre-stretching soft sheets. The comparison identifies how much damage each model introduces before the dynamic fracture calculation begins. I presented this sole-author study in Hong Kong.</p></div>
+          <div class="pub-insight"><h4>Main contribution</h4><p>With Prof. Heng’an Wu at USTC, I ran 465 simulations to compare AT1, AT2 and PF-CZM. I measured how much damage each model predicted while a soft sheet was stretched, before the crack began to move. This sets the initial state for high-speed fracture simulations. I presented this work in Hong Kong.</p></div>
           <figure>
-            <img src="images/icces-talk.jpg" width="824" height="592" alt="Fengxian Su pointing to an image of a crack in a stretched gel during his ICCES talk." loading="lazy" decoding="async">
-            <figcaption>Presenting the study at ICCES 2026 in Hong Kong. The slide shows the gel experiment that motivated it.</figcaption>
+            <img src="images/field/fracture-talk.webp" width="1537" height="1023" alt="Fengxian Su comparing phase-field models at ICCES 2026 in Hong Kong." loading="lazy" decoding="async">
+            <figcaption>Comparing AT1, AT2 and PF-CZM at ICCES in Hong Kong. My USTC study tracked damage before the crack began to grow.</figcaption>
           </figure>
           </div>
         </details>
@@ -646,7 +749,7 @@
       <li class="pub" id="pub-cnf" data-short="Combustion and Flame · Second round of revision">
         <details class="pub-preview">
           <summary>
-            <img src="research/flames/flame-cap-angle.webp" width="995" height="789" class="pub-cover" alt="" loading="lazy" decoding="async">
+            <img src="research/flames/cnf-droplet-regimes.svg" width="943" height="776" class="pub-cover" alt="" loading="lazy" decoding="async">
             <span class="pub-info">
               <span class="pub-title">Extinction of small flames by high-frequency ultrasound: experiments and a reduced-order framework for single-droplet combustion</span>
               <span class="authors"><strong>Fengxian Su</strong>, Z. Wang, H. Yu, Z. Zhang, and X. Wang</span>
@@ -657,8 +760,8 @@
           <div class="pub-detail">
           <div class="pub-insight"><h4>Main contribution</h4><p>A 38 kHz sound field extinguished candle, Bunsen burner and ethanol droplet flames. In some tests, a cap of flame survived on one side of the droplet. A model calibrated at 16 mm predicted its half-angle at seven other distances with a root-mean-square error of 0.9°.</p></div>
           <figure>
-            <img src="research/flames/flame-cap-angle.webp" width="995" height="789" alt="The predicted half-angle rises from 35° at 12 mm to 50° at 19 mm. Seven red measurements follow the blue curve." loading="lazy" decoding="async">
-            <figcaption>Flame half-angle at eight distances. Calibration at 16 mm gave an RMS error of 0.9° at the other seven.</figcaption>
+            <img src="research/flames/cnf-droplet-regimes.svg" width="943" height="776" data-figure="Combustion and Flame" alt="The top row shows a droplet burning without ultrasound. The following rows show ignition failure, partial-cap extinction and full-wrap suppression at three transducer distances." loading="lazy" decoding="async">
+            <figcaption>Top and front views of a droplet flame without ultrasound and at three transducer distances.</figcaption>
           </figure>
           </div>
         </details>
@@ -666,7 +769,7 @@
       <li class="pub" id="pub-ecm" data-short="2027 · European Combustion Meeting · Abstract submitted">
         <details class="pub-preview">
           <summary>
-            <img src="research/flames/film-strip.webp" width="864" height="864" class="pub-cover" alt="" loading="lazy" decoding="async">
+            <img src="research/flames/ecm-ultrasound-comparison.svg" width="1020" height="695" class="pub-cover" alt="" loading="lazy" decoding="async">
             <span class="pub-info">
               <span class="pub-title">Ultrasound at 36–42 kHz can extinguish small flames</span>
               <span class="authors"><strong>Fengxian Su</strong>, Z. Wang, and X. Wang</span>
@@ -677,8 +780,8 @@
           <div class="pub-detail">
           <div class="pub-insight"><h4>Main contribution</h4><p>The submitted abstract describes flame extinction at ultrasonic frequencies from 36 to 42 kHz. The experiments compare a candle, a Bunsen burner and a suspended ethanol droplet.</p></div>
           <figure>
-            <img src="research/flames/film-strip.webp" width="864" height="864" alt="Twelve frames in four rows show the sound field, a candle, a gas burner and a suspended ethanol droplet." loading="lazy" decoding="async">
-            <figcaption>Sound field, candle, Bunsen burner and ethanol droplet. Time runs from left to right.</figcaption>
+            <img src="research/flames/ecm-ultrasound-comparison.svg" width="1020" height="695" data-figure="European Combustion Meeting 2027" alt="The candle flame bends, the Bunsen flame lifts from the burner and a cap of flame remains on one side of the droplet." loading="lazy" decoding="async">
+            <figcaption>Candle, Bunsen burner and droplet flames with ultrasound off (top) and on (bottom).</figcaption>
           </figure>
           </div>
         </details>
@@ -730,18 +833,80 @@
       </li>
     </ol>
   </div>
-  <p class="reviewing"><strong>Peer review</strong> <span><i>International Journal of Wildland Fire</i> · Reviewer, 2026</span></p>
+  <p class="reviewing"><strong>Peer review</strong> <span><i>International Journal of Wildland Fire</i> and <i>Fire Technology</i> · Reviewer, 2026</span></p>
 </section>
 
 <section id="innovation" aria-labelledby="leadership-title">
   <h2 id="leadership-title">Leadership</h2>
+  <article id="matchbox" class="venture badges">
+    <div class="venture-story">
+      <h3>MatchBox</h3>
+      <p class="meta"><strong>Stanford ME310</strong> with Prof. Mark Cutkosky, Sep&nbsp;2025&nbsp;– Jun&nbsp;2026</p>
+      <p>At <strong>Stanford EXPE</strong>, two strangers could spot each other when their badges flashed the same color. Their wristbands suggested a shared interest to start a conversation.</p>
+      <p>I interviewed three attendees and two organizers. One organizer worried about repeated requests from strangers, so we made contact sharing a two-way decision.</p>
+      <p>I led a five-person ME310 team building MindPen, a smart pen. I then joined Team Wearables and helped test MatchBox with groups of <span class="keep">20–30</span> at Stanford.</p>
+      <div class="project-links"><a class="read-story" href="design/matchbox/" data-demo-article="matchbox" aria-label="MatchBox project page">Project page</a></div>
+    </div>
+    <div class="badge-product">
+      <div class="mode-switch" hidden>
+        <button type="button" aria-controls="campus-video" aria-pressed="true">Campus film (16 s)</button>
+        <button type="button" aria-controls="badge-preview" aria-pressed="false">Try the wristbands</button>
+      </div>
+      <figure id="campus-video">
+        <video controls playsinline muted loop preload="none" width="1280" height="720" data-poster="design/matchbox/campus-match.jpg" src="design/matchbox/campus-match.mp4" aria-label="MatchBox badges and wristbands connecting two people on campus"></video>
+        <figcaption>MatchBox in action on the Stanford campus.</figcaption>
+      </figure>
+      <div id="badge-preview" hidden>
+        <iframe id="matchbox-demo" loading="lazy" title="Interactive MatchBox wristbands" data-demo="design/matchbox/demo/"></iframe>
+        <p class="try-it">Tap Alice’s wristband, then Bob’s, to exchange email addresses.</p>
+      </div>
+    </div>
+    <figure class="venture-photo" id="photo-matchbox-team" data-collection="MatchBox">
+      <a href="images/field/expe-team.webp" data-view><img width="1706" height="1279" src="images/field/expe-team.webp" loading="lazy" alt="Our design team in orange shirts at the final exhibition."></a>
+      <figcaption>Team Wearables at Stanford EXPE, June 2026.</figcaption>
+    </figure>
+    <div class="album" role="group" aria-label="MatchBox at Stanford">
+        <figure id="photo-matchbox-expe" data-label="EXPE" data-thumb="images/contact/matchbox-expe.webp" data-print-photo>
+          <a href="design/matchbox/at-expe.jpg" data-zoom><img width="1438" height="1078" src="design/matchbox/at-expe.jpg" loading="lazy" alt="A teammate talks to two visitors at Stanford EXPE. One holds a badge beside the four-step guide."></a>
+          <figcaption>Showing visitors how to accept a match at Stanford EXPE.</figcaption>
+        </figure>
+        <figure id="photo-matchbox-booth" data-label="Booth" data-thumb="images/contact/matchbox-booth.webp" hidden>
+          <a href="images/field/expe-demo.webp" data-zoom><img width="1706" height="1279" src="images/field/expe-demo.webp" loading="lazy" alt="A visitor showing a MatchBox wristband at our booth."></a>
+          <figcaption>Trying the wristband in Stanford’s Building 550 at EXPE.</figcaption>
+        </figure>
+        <figure id="photo-matchbox-stage" data-label="On stage" data-thumb="images/contact/matchbox-stage.webp" hidden>
+          <a href="images/field/expe-talk.webp" data-zoom><img width="1800" height="1350" src="images/field/expe-talk.webp" loading="lazy" alt="Our ME310 team presenting the results of our conversation study at Stanford."></a>
+          <figcaption>Presenting our study of conversation prompts at Stanford.</figcaption>
+        </figure>
+        <figure id="photo-matchbox-testing" data-label="Testing" data-thumb="images/contact/matchbox-testing.webp" hidden>
+          <a href="design/matchbox/conversation.jpg" data-zoom><img width="1012" height="746" src="design/matchbox/conversation.jpg" loading="lazy" alt="Participants wearing badges during testing."></a>
+          <figcaption>Testing the badges before EXPE.</figcaption>
+        </figure>
+        <figure id="photo-matchbox-quad" data-label="Quad" data-thumb="images/contact/matchbox-quad.webp" hidden>
+          <a href="design/matchbox/stanford-quad.jpg" data-zoom><img width="1600" height="1200" src="design/matchbox/stanford-quad.jpg" loading="lazy" alt="Students from ME310 gathered under a stone archway."></a>
+          <figcaption>With our ME310 classmates in Stanford’s Main Quad.</figcaption>
+        </figure>
+        <figure id="photo-matchbox-wristbands" data-label="Bands" data-thumb="images/contact/matchbox-wristbands.webp" data-print-photo hidden>
+          <a href="design/matchbox/matched-bands.webp" data-zoom><img width="1440" height="816" src="design/matchbox/matched-bands.webp" loading="lazy" alt="Two working wristbands display different names and the same topic, Mechatronics."></a>
+          <figcaption>Each wearer can press the blue button to accept the match.</figcaption>
+        </figure>
+        <div class="album-sheet" role="group" aria-label="Choose a photograph" id="matchbox-photos" hidden></div>
+        <div class="album-nav" hidden>
+          <button type="button" data-advance="-1" aria-label="Previous photo">←</button>
+          <output>1 / 6</output>
+          <button type="button" data-advance="1" aria-label="Next photo">→</button>
+          <button type="button" class="browse-photos" aria-controls="matchbox-photos" aria-expanded="false" aria-label="Browse all photos" title="Browse all photos"></button>
+          <button type="button" class="cycle-photos" aria-label="Pause photos"><span></span></button>
+        </div>
+      </div>
+  </article>
   <article id="scimeet" class="venture meeting">
     <div class="venture-story">
       <h3>SciMeet <span lang="zh-CN">科遇</span></h3>
       <p class="meta">Founder and CEO, Jun&nbsp;2026&nbsp;– present</p>
-      <p>At my first symposium, two talks on acoustic fire suppression were scheduled in different sessions. Mine was in the graduate forum. The other was under forest fires.</p>
-      <p>I recruited three teammates at USTC to build SciMeet. It finds related talks across sessions, recommends people to meet and suggests a question to start the conversation.</p>
-      <p>By October, SciMeet was the official app for <strong>three conferences</strong>. At ISFFST in August, 237 users made <strong>6,927 visits</strong>. At ECCSM-23, over <strong>600 participants</strong> could search nine tracks in one place. It was our first profitable launch.</p>
+      <p>At my first symposium, I nearly missed a talk on acoustic fire suppression, the very subject of my own talk. Mine was in the graduate forum. The other was filed under forest fires.</p>
+      <p>I brought three USTC teammates together to build SciMeet. It uses AI to find related talks across sessions and suggest people to meet.</p>
+      <p>Nine months later, I returned to the symposium with SciMeet. Its 237 users made <strong>6,927 visits</strong>. By October, we had served as the official app for <strong>three conferences</strong>. The third, ECCSM-23, was our first profitable event.</p>
       <div class="project-links"><a class="read-story" href="design/scimeet/" aria-label="SciMeet project page">Project page</a></div>
     </div>
     <div class="mobile-product">
@@ -766,7 +931,7 @@
           <figcaption>Pitching SciMeet at USTC’s Institute of Advanced Technology.</figcaption>
         </figure>
         <figure id="photo-scimeet-check-in" data-label="Check-in" data-thumb="images/contact/scimeet-check-in.webp" hidden>
-          <a href="images/scimeet-live.jpg" data-zoom><img width="1380" height="1035" src="images/scimeet-live.jpg" loading="lazy" alt="A conference attendee getting started on a phone."></a>
+          <a href="images/field/scimeet-checkin.webp" data-zoom><img width="1800" height="1350" src="images/field/scimeet-checkin.webp" loading="lazy" alt="A conference attendee getting started on a phone."></a>
           <figcaption>Trying the app at registration, INESST, July 2026.</figcaption>
         </figure>
         <figure id="photo-scimeet-team" data-label="Team" data-thumb="images/contact/scimeet-team.webp" hidden>
@@ -778,7 +943,7 @@
           <figcaption>Introducing SciMeet at our first conference, July 2026.</figcaption>
         </figure>
         <figure id="photo-scimeet-isffst" data-label="ISFFST" data-thumb="images/contact/scimeet-isffst.webp" hidden>
-          <a href="images/scimeet-isffst.jpg" data-zoom><img width="920" height="690" src="images/scimeet-isffst.jpg" loading="lazy" alt="Four team members standing in front of the ISFFST program."></a>
+          <a href="images/field/scimeet-hefei.webp" data-zoom><img width="1536" height="1152" src="images/field/scimeet-hefei.webp" loading="lazy" alt="Four team members standing in front of the ISFFST program."></a>
           <figcaption>Back at ISFFST as the conference app team, August 2026.</figcaption>
         </figure>
         <figure id="photo-scimeet-bay-area" data-label="Bay Area" data-thumb="images/contact/scimeet-bay-area.webp" hidden>
@@ -795,94 +960,142 @@
         </div>
       </div>
   </article>
-  <article id="matchbox" class="venture badges">
-    <div class="venture-story">
-      <h3>MatchBox</h3>
-      <p class="meta"><strong>Stanford ME310</strong> with Prof. Mark Cutkosky, Sep&nbsp;2025&nbsp;– Jun&nbsp;2026</p>
-      <p>At <strong>Stanford EXPE</strong>, two strangers could spot each other when their badges flashed the same color. Their wristbands suggested a shared interest to start a conversation.</p>
-      <p>An organizer I interviewed worried about repeated requests from strangers. We designed the wristbands to share email addresses only when both people accept.</p>
-      <p>I started the project, led one of its groups and ran the needfinding and a user test with <span class="keep">20–30</span> participants.</p>
-      <div class="project-links"><a class="read-story" href="design/matchbox/" data-demo-article="matchbox" aria-label="MatchBox project page">Project page</a></div>
-    </div>
-    <div class="badge-product">
-      <div class="mode-switch" hidden>
-        <button type="button" aria-controls="campus-video" aria-pressed="true">Campus film (16 s)</button>
-        <button type="button" aria-controls="badge-preview" aria-pressed="false">Try the wristbands</button>
-      </div>
-      <figure id="campus-video">
-        <video controls playsinline muted loop preload="none" width="1280" height="720" data-poster="design/matchbox/campus-match.jpg" src="design/matchbox/campus-match.mp4" aria-label="MatchBox badges and wristbands connecting two people on campus"></video>
-        <figcaption>MatchBox in action on the Stanford campus.</figcaption>
-      </figure>
-      <div id="badge-preview" hidden>
-        <iframe id="matchbox-demo" loading="lazy" title="Interactive MatchBox wristbands" data-demo="design/matchbox/demo/"></iframe>
-        <p class="try-it">Tap Alice’s wristband, then Bob’s, to exchange email addresses.</p>
-      </div>
-    </div>
-    <figure class="venture-photo" id="photo-matchbox-team" data-collection="MatchBox">
-      <a href="design/matchbox/team-wearables.jpg" data-view><img width="1440" height="1080" src="design/matchbox/team-wearables.jpg" loading="lazy" alt="Our design team in orange shirts at the final exhibition."></a>
-      <figcaption>Team Wearables at Stanford EXPE, June 2026.</figcaption>
-    </figure>
-    <div class="album" role="group" aria-label="MatchBox at Stanford">
-        <figure id="photo-matchbox-expe" data-label="EXPE" data-thumb="images/contact/matchbox-expe.webp" data-print-photo>
-          <a href="design/matchbox/at-expe.jpg" data-zoom><img width="1438" height="1078" src="design/matchbox/at-expe.jpg" loading="lazy" alt="A teammate talks to two visitors at Stanford EXPE. One holds a badge beside the four-step guide."></a>
-          <figcaption>Showing visitors how to accept a match at Stanford EXPE.</figcaption>
-        </figure>
-        <figure id="photo-matchbox-booth" data-label="Booth" data-thumb="images/contact/matchbox-booth.webp" hidden>
-          <a href="design/matchbox/booth-pairing.jpg" data-zoom><img width="1320" height="990" src="design/matchbox/booth-pairing.jpg" loading="lazy" alt="A visitor showing a MatchBox wristband at our booth."></a>
-          <figcaption>Trying the wristband in Stanford’s Building 550 at EXPE.</figcaption>
-        </figure>
-        <figure id="photo-matchbox-stage" data-label="On stage" data-thumb="images/contact/matchbox-stage.webp" hidden>
-          <a href="design/matchbox/study-results.jpg" data-zoom><img width="1440" height="1080" src="design/matchbox/study-results.jpg" loading="lazy" alt="Our ME310 team on stage presenting the study results."></a>
-          <figcaption>Presenting our conversation study at Stanford.</figcaption>
-        </figure>
-        <figure id="photo-matchbox-testing" data-label="Testing" data-thumb="images/contact/matchbox-testing.webp" hidden>
-          <a href="design/matchbox/conversation.jpg" data-zoom><img width="1012" height="746" src="design/matchbox/conversation.jpg" loading="lazy" alt="Participants wearing badges during testing."></a>
-          <figcaption>Testing the badges before EXPE.</figcaption>
-        </figure>
-        <figure id="photo-matchbox-quad" data-label="Quad" data-thumb="images/contact/matchbox-quad.webp" hidden>
-          <a href="design/matchbox/stanford-quad.jpg" data-zoom><img width="1600" height="1200" src="design/matchbox/stanford-quad.jpg" loading="lazy" alt="Students from ME310 gathered under a stone archway."></a>
-          <figcaption>With our ME310 classmates in Stanford’s Main Quad.</figcaption>
-        </figure>
-        <figure id="photo-matchbox-wristbands" data-label="Bands" data-thumb="images/contact/matchbox-wristbands.webp" data-print-photo hidden>
-          <a href="design/matchbox/matched-bands.webp" data-zoom><img width="1440" height="816" src="design/matchbox/matched-bands.webp" loading="lazy" alt="Two working wristbands display different names and the same topic, Mechatronics."></a>
-          <figcaption>Each wearer can press the blue button to accept the match.</figcaption>
-        </figure>
-        <div class="album-sheet" role="group" aria-label="Choose a photograph" id="matchbox-photos" hidden></div>
-        <div class="album-nav" hidden>
-          <button type="button" data-advance="-1" aria-label="Previous photo">←</button>
-          <output>1 / 6</output>
-          <button type="button" data-advance="1" aria-label="Next photo">→</button>
-          <button type="button" class="browse-photos" aria-controls="matchbox-photos" aria-expanded="false" aria-label="Browse all photos" title="Browse all photos"></button>
-          <button type="button" class="cycle-photos" aria-label="Pause photos"><span></span></button>
-        </div>
-      </div>
-  </article>
-</section>
 
-<section id="activities" aria-labelledby="cycling-title">
-  <h2 id="cycling-title">Cycling</h2>
-  <article id="cycling" aria-label="USTC Cycling Association">
-    <div class="ride-grid">
-      <figure><a href="activities/cycling/quanjiao-race.jpg" data-zoom data-caption="Racing in the Quanjiao round of the Wanmei Shanshui series, October 20, 2024."><img width="1470" height="980" loading="lazy" src="activities/cycling/quanjiao-race.jpg" alt="On the race course in Quanjiao in a white helmet and a blue and yellow jersey."></a></figure>
-      <figure><a href="activities/cycling/zipeng-podium.jpg" data-zoom data-caption="Our club’s group photo at the Zipeng Mountain round of the Wanmei Shanshui series in Hefei, November 3, 2024."><img width="1500" height="1000" loading="lazy" src="activities/cycling/zipeng-podium.jpg" alt="Twelve people pose with the USTC Cycling Association flag on the podium steps in front of the race banner."></a></figure>
-      <figure><a href="images/hainan-sunset.jpg" data-zoom data-caption="An evening on Hainan’s west coast. We rode nearly 1,000 km in nine days."><img loading="lazy" src="images/hainan-sunset.jpg" width="860" height="1146" alt="With my bike at sunset on the west coast of Hainan, February 2025."></a></figure>
+  <article id="cycling" class="cycling" aria-labelledby="cycling-title">
+    <header id="activities"><h3 id="cycling-title">Cycling</h3></header>
+    <div class="ride-grid" aria-label="Cycling at USTC" role="group">
+      <figure>
+        <a href="images/field/ride-zipeng.webp" data-zoom data-caption="Zipeng Mountain · I took a turn at the front of the second group. After the finish I rode back to campus to help at our bike repair stand.">
+          <img width="1280" height="853" loading="lazy" decoding="async" src="images/field/ride-zipeng.webp" alt="In a blue USTC jersey, leading a group of riders at Zipeng Mountain.">
+        </a>
+        <figcaption>Racing at Zipeng Mountain</figcaption>
+      </figure>
+      <figure>
+        <a href="activities/cycling/zipeng-podium.jpg" data-zoom data-caption="Hefei · November 3, 2024. Our club after the Zipeng Mountain round of the Wanmei Shanshui series.">
+          <img width="1500" height="1000" loading="lazy" decoding="async" src="activities/cycling/zipeng-podium.jpg" alt="Twelve of us on the podium steps holding the USTC Cycling Association flag after the race.">
+        </a>
+        <figcaption>Our cycling club after the race</figcaption>
+      </figure>
+      <figure>
+        <a href="images/field/danzhou.webp" data-zoom data-caption="Danzhou · Day 1 of our Hainan ride. We covered 998.47 km on the loop back to Haikou.">
+          <img width="1350" height="1800" loading="lazy" decoding="async" src="images/field/danzhou.webp" alt="Lifting the front wheel of my bike on the rocky coast of Hainan at sunset.">
+        </a>
+        <figcaption>Sunset in Danzhou</figcaption>
+      </figure>
     </div>
     <div class="ride-roles">
       <div>
-        <h3>Racing for USTC</h3>
-        <p>I won the indoor cycling challenge at the China International Bicycle Fair in Shanghai, placed second in a track race between USTC’s residential colleges and raced in five provincial events. My longest tour was a loop of nearly 1,000 km around Hainan in nine days.</p>
+        <h4>Racing for USTC</h4>
+        <p>I won the indoor cycling challenge at the China International Bicycle Fair in Shanghai. My team took silver in the pursuit at USTC. I also raced in five provincial events and rode <strong>998 km</strong> around Hainan in nine days.</p>
       </div>
       <div>
-        <h3>Leading the cycling association</h3>
-        <p>As president and then vice president, I organized over 20 events in two years. For a 60 km ride in Quanjiao, I arranged 20 free loaner bikes so half our group of 40 could join.</p>
+        <h4>Leading the cycling association</h4>
+        <p>As president and later vice president, I organized <strong>over 20 events</strong>. When 12 of us planned a race trip to Quanjiao, I opened it to the club and arranged 20 free loaner bikes. Forty of us went.</p>
       </div>
     </div>
     <div class="project-links"><a class="read-story" href="activities/cycling/">Cycling and club activities</a></div>
   </article>
 </section>
 
+<section id="mentors" aria-labelledby="mentors-title">
+  <h2 id="mentors-title">Mentors</h2>
+  <div class="mentor-grid" data-collection="Mentors">
+    <figure data-print-photo>
+      <a data-view href="images/mentors/papadopoulos.webp" aria-label="Enlarge photo with Panayiotis Papadopoulos" data-caption="Panayiotis Papadopoulos · UC Berkeley">
+        <img src="images/mentors/papadopoulos.webp" width="1080" height="1282" loading="lazy" decoding="async"
+          srcset="images/mentors/papadopoulos-384.webp 384w, images/mentors/papadopoulos.webp 1080w"
+          sizes="(max-width: 649px) min(31vw, 136px), (max-width: 740px) 135px, (max-width: 1079px) 22vw, min(22vw, 257px)"
+          alt="Fengxian Su with Panayiotis Papadopoulos in his Berkeley office.">
+      </a>
+      <figcaption>
+        <a href="https://me.berkeley.edu/people/panayiotis-papadopoulos/" target="_blank" rel="noopener noreferrer">Panayiotis <span>Papadopoulos</span></a>
+        <span class="mentor-school">UC Berkeley</span>
+        <p>My research advisor on cut-cell methods for phase-field fracture</p>
+      </figcaption>
+    </figure>
+    <figure data-print-photo>
+      <a data-view href="images/mentors/shaofan-li.webp" aria-label="Enlarge photo with Shaofan Li" data-caption="Shaofan Li · UC Berkeley">
+        <img src="images/mentors/shaofan-li.webp" width="1080" height="1441" loading="lazy" decoding="async"
+          srcset="images/mentors/shaofan-li-384.webp 384w, images/mentors/shaofan-li.webp 1080w"
+          sizes="(max-width: 649px) min(31vw, 136px), (max-width: 740px) 135px, (max-width: 1079px) 22vw, min(22vw, 257px)"
+          alt="Fengxian Su with Shaofan Li at ICCES 2026.">
+      </a>
+      <figcaption>
+        <a href="https://ce.berkeley.edu/people/faculty/li" target="_blank" rel="noopener noreferrer">Shaofan <span>Li</span></a>
+        <span class="mentor-school">UC Berkeley</span>
+        <p>We discussed phase-field fracture and peridynamics.</p>
+      </figcaption>
+    </figure>
+    <figure data-print-photo>
+      <a data-view href="images/mentors/cutkosky.webp" aria-label="Enlarge photo with Mark Cutkosky" data-caption="Mark Cutkosky · Stanford University">
+        <img src="images/mentors/cutkosky.webp" width="1080" height="1441" loading="lazy" decoding="async"
+          srcset="images/mentors/cutkosky-384.webp 384w, images/mentors/cutkosky.webp 1080w"
+          sizes="(max-width: 649px) min(31vw, 136px), (max-width: 740px) 135px, (max-width: 1079px) 22vw, min(22vw, 257px)"
+          alt="Mark Cutkosky and Fengxian Su holding a Stanford certificate.">
+      </a>
+      <figcaption>
+        <a href="https://profiles.stanford.edu/mark-cutkosky" target="_blank" rel="noopener noreferrer">Mark <span>Cutkosky</span></a>
+        <span class="mentor-school">Stanford University</span>
+        <p>Advisor to my ME310 team on MatchBox</p>
+      </figcaption>
+    </figure>
+    <figure data-print-photo>
+      <a data-view href="images/mentors/weiping-li.webp" aria-label="Enlarge photo with Weiping Li" data-caption="Weiping Li · USTC">
+        <img src="images/mentors/weiping-li.webp" width="1080" height="1440" loading="lazy" decoding="async"
+          srcset="images/mentors/weiping-li-384.webp 384w, images/mentors/weiping-li.webp 1080w"
+          sizes="(max-width: 649px) min(31vw, 136px), (max-width: 740px) 135px, (max-width: 1079px) 22vw, min(22vw, 257px)"
+          alt="Fengxian Su and Weiping Li with the ME310 certificate outdoors.">
+      </a>
+      <figcaption>
+        <a href="https://sie.ustc.edu.cn/faculty/list.htm#:~:text=%E6%9D%8E%E5%8D%AB%E5%B9%B3" target="_blank" rel="noopener noreferrer">Weiping <span>Li</span></a>
+        <span class="mentor-school">USTC</span>
+        <p>My ME310 instructor and SciMeet advisor</p>
+      </figcaption>
+    </figure>
+    <figure data-print-photo>
+      <a data-view href="images/mentors/hao-yu.webp" aria-label="Enlarge photo with Hao Yu" data-caption="Hao Yu · USTC">
+        <img src="images/mentors/hao-yu.webp" width="957" height="1185" loading="lazy" decoding="async"
+          srcset="images/mentors/hao-yu-384.webp 384w, images/mentors/hao-yu.webp 957w"
+          sizes="(max-width: 649px) min(31vw, 136px), (max-width: 740px) 135px, (max-width: 1079px) 22vw, min(22vw, 257px)"
+          alt="Hao Yu and Fengxian Su in front of engineering journal covers.">
+      </a>
+      <figcaption>
+        <a href="https://faculty.ustc.edu.cn/yuhao/en/index.htm" target="_blank" rel="noopener noreferrer">Hao <span>Yu</span></a>
+        <span class="mentor-school">USTC</span>
+        <p>Co-advisor on my study of high-speed fracture in soft materials</p>
+      </figcaption>
+    </figure>
+    <figure data-print-photo>
+      <a data-view href="images/mentors/xinyan-huang.webp" aria-label="Enlarge photo with Xinyan Huang" data-caption="Xinyan Huang · Hong Kong PolyU">
+        <img src="images/mentors/xinyan-huang.webp" width="1080" height="1441" loading="lazy" decoding="async"
+          srcset="images/mentors/xinyan-huang-384.webp 384w, images/mentors/xinyan-huang.webp 1080w"
+          sizes="(max-width: 649px) min(31vw, 136px), (max-width: 740px) 135px, (max-width: 1079px) 22vw, min(22vw, 257px)"
+          alt="Fengxian Su with Xinyan Huang and a colleague at PolyU.">
+      </a>
+      <figcaption>
+        <a href="https://www.polyu.edu.hk/beee/people/academic-staff/huang-xinyan/" target="_blank" rel="noopener noreferrer">Xinyan <span>Huang</span></a>
+        <span class="mentor-school">Hong Kong PolyU</span>
+        <p>Co-advisor on my research on ultrasonic flame extinction</p>
+      </figcaption>
+    </figure>
+    <figure data-print-photo>
+      <a data-view href="images/mentors/luoqin-liu.webp" aria-label="Enlarge photo with Luoqin Liu" data-caption="Luoqin Liu · USTC">
+        <img src="images/mentors/luoqin-liu.webp" width="748" height="997" loading="lazy" decoding="async"
+          srcset="images/mentors/luoqin-liu-384.webp 384w, images/mentors/luoqin-liu.webp 748w"
+          sizes="(max-width: 649px) min(31vw, 136px), (max-width: 740px) 135px, (max-width: 1079px) 22vw, min(22vw, 257px)"
+          alt="Fengxian Su with Luoqin Liu on the USTC campus.">
+      </a>
+      <figcaption>
+        <a href="https://faculty.ustc.edu.cn/liuluoqin/en/index.htm" target="_blank" rel="noopener noreferrer">Luoqin <span>Liu</span></a>
+        <span class="mentor-school">USTC</span>
+        <p>My undergraduate class advisor in Modern Mechanics</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
 <footer>
-  <span>Research at UC Berkeley is in progress; mesh convergence of the dynamic simulations is not yet established. Last updated: December 2026.</span>
+  <span>Fengxian Su · December 2026</span>
   <a href="#profile">Back to top</a>
 </footer>
 </main>
@@ -904,6 +1117,10 @@
   </div>
   <p id="viewer-caption" class="viewer-caption" aria-live="polite" aria-atomic="true"><span class="viewer-note"></span></p>
 </dialog>
+<dialog class="trial-viewer" aria-labelledby="trial-title">
+  <header><h2 id="trial-title">Ultrasonic extinction of small flames</h2><form method="dialog"><button type="submit" aria-label="Close experiments" autofocus>×</button></form></header>
+  <div class="trial-stage"></div>
+</dialog>
 <dialog class="theater" aria-labelledby="show-title">
   <header>
     <h2 id="show-title" aria-live="polite" aria-atomic="true"></h2>
@@ -914,9 +1131,9 @@
   <p class="mobile-caption" id="show-caption"></p>
   <div class="transport">
     <button class="playback" type="button" aria-label="Pause presentation" aria-keyshortcuts="K" title="Play or pause (K) · Step one frame (, or .)"><span></span></button>
-    <input type="range" min="0" max="32" value="0" step="0.05" aria-label="Seek through presentation">
+    <input type="range" min="0" max="74.75" value="0" step="any" aria-label="Seek through presentation">
     <span class="seek-hint" hidden aria-hidden="true"></span>
-    <span class="film-time" aria-hidden="true"><span class="time-elapsed">0:00</span><span class="time-total"> / 0:32</span><span class="time-frame"></span></span>
+    <span class="film-time" aria-hidden="true"><span class="time-elapsed">0:00</span><span class="time-total"> / 1:15</span><span class="time-frame"></span></span>
     <button type="button" class="wide" aria-label="Enter fullscreen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6m0 6v6h-6M9 21H3v-6"/></svg></button>
     <button type="button" class="advance">Next project →</button>
   </div>
@@ -927,11 +1144,16 @@
     <span id="frame-note" aria-live="polite" aria-atomic="true" hidden></span>
   </div>
 </dialog>
+<script src="assets/directory-links.js"></script>
+<script src="assets/homepage.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/photos.js"></script>
 <script src="assets/demo-links.js"></script>
 <script src="assets/citations.js"></script>
+<script src="assets/flame-trials.js"></script>
 <script src="assets/home.js"></script>
 <script src="assets/honors.js"></script>
+<script src="assets/cnf-figures.js"></script>
+<script src="assets/results.js"></script>
 </body>
 </html>

@@ -45,11 +45,13 @@
 .weekend figure:first-child .shot { aspect-ratio: 4 / 3; }
 .weekend figure:last-child .shot { aspect-ratio: 3 / 2; }
 
-.club-photos { grid-template-columns: 1fr 1.2fr 1.4fr; margin-bottom: 20px; }
-.club-photos figure { min-width: 0; }
-.club-photos .shot { height: clamp(132px, 20.5vw, 190px); }
-.club-photos .shot img { object-position: 50% 56%; }
-.club-photos figure:first-child img { scale: 1.2; transform-origin: 47% 62%; }
+.club-photos { grid-template-columns: 1fr .92fr 1.19fr; margin-bottom: 20px; }
+.club-photos figure { display: grid; grid-template-rows: repeat(2,clamp(138px,20.4vw,204px)) auto; min-width: 0; }
+.club-photos .shot { margin-bottom: var(--gutter); }
+.club-photos figcaption { margin-top: 0; }
+.club-photos .shot img { object-position: 50% 55%; }
+#repair-day img { object-position: 50% 73%; }
+#fixing-wheel img { object-position: 50% 54%; }
 .cycling .club-side figcaption .shot { display: inline; text-decoration: underline; text-underline-offset: .18em; }
 .cycling .recognition { font: 15px/1.5 var(--sans); }
 .cycling section p.recognition { margin-top: 17px; }
@@ -94,11 +96,12 @@
 @media (max-width: 680px) {
   .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .stats dd { font-size: 25px; }
-  .club-photos { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 18px; gap: 13px var(--gutter); }
-  .club-photos figure { margin-top: 0; }
-  .club-photos figure:last-child { grid-column: span 2; }
-  .club-photos .shot { aspect-ratio: 1.17; height: auto; }
-  .club-photos figure:last-child .shot { aspect-ratio: 16/9; }
+  .club-photos { grid-template-columns: minmax(0,1fr); margin-top: 18px; gap: 20px; }
+  .club-photos figure { margin-top: 0; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto auto; column-gap: var(--gutter); }
+  .club-photos .shot { aspect-ratio: 1.26; }
+  .club-photos figure:nth-child(2) { grid-template-columns: 1.25fr 1fr; }
+  .club-photos figure:nth-child(2) .shot { aspect-ratio: auto; height: min(50vw,286px); }
+  .club-photos figcaption { grid-column: 1/-1; }
 }
 @media (max-width: 530px) {
   .weekend { grid-template-columns: 1fr; gap: 14px; }
@@ -137,6 +140,9 @@
 .race-set figcaption a{text-decoration:underline;text-underline-offset:.17em}
 #road .race-pair{grid-template-columns:.74fr 1fr;height:clamp(158px,45vw,378px)}
 #road .shot:last-child img{object-position:50% 6%}
+#track .race-pair{grid-template-columns:1fr 1.28fr;height:clamp(143px,28vw,264px)}
+#track .shot:first-child img{object-position:10% 50%}
+#track .shot:last-child img{object-position:50% 75%}
 #zipeng .race-pair{grid-template-columns:1.26fr 1fr}
 .drafting{max-width:44rem}
 .drafting summary{display:inline-flex;align-items:center;min-height:44px;gap:8px;color:var(--link);font:600 14px/1.5 var(--sans)}
@@ -251,19 +257,47 @@
 #shanghai .waypoints { display:grid; grid-template-columns:repeat(3,1fr); gap:6px 12px; }
 .cycling .route-photo { margin:0; }
 .cycling .route-photo:not([hidden]) + .route-photo:not([hidden]) { margin-top:20px; }
-.route-photo .shot { background:#f5f7f8; }
-.route-photo .shot img { aspect-ratio:auto; height:auto; object-fit:contain; max-height:330px; }
-.route-photo figcaption { min-height:3em; }
+.route-photo .shot { margin:auto; width:fit-content; max-width:100%; background:#f5f7f8; }
+.route-photo .shot + .shot:not([hidden]) { margin-top:8px; }
+.cycling .route-photo .shot img { width:auto; height:auto; max-width:100%; max-height:340px; object-fit:contain; }
+.route-photo figcaption { min-height:3em; text-align:center; }
 .cycling .route-photo .shot:hover img { transform:none; }
-#west-coast .shot { width:fit-content; margin-inline:auto; background:transparent; }
-#west-coast .shot img { width:auto; max-width:100%; }
-#west-coast figcaption { text-align:center; }
-#east-coast { max-width:334px; margin-inline:auto; }
-#east-coast .shot + .shot { margin-top:7px; }
-#campus-photo .shot { margin:auto; width:min(100%,330px); background:none; position:relative; }
-#campus-photo .shot.cropped { width:min(100%,calc(330px * var(--ratio))); aspect-ratio:var(--ratio); }
-#campus-photo .shot.cropped img { position:absolute; width:var(--w); height:auto; max-height:none; top:var(--top); left:var(--left); border-radius:0; transform:none; }
-#campus-photo figcaption { text-align:center; }
+/* The map, image area and captions stay put as photos change orientation. */
+.ride:has(.waypoints:not([hidden])) .route-photo .shot:not([hidden]) {
+  display:grid; align-items:center; justify-items:center; width:100%; height:clamp(275px,35vw,340px);
+  margin-top:0; background:#f4f6f6;
+}
+.ride:has(.waypoints:not([hidden])) .route-photo .shot img { width:100%; height:100%; min-height:0; }
+.island-days {
+  display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:var(--gutter); margin-top:18px;
+}
+.island-days button {
+  min-width:0; padding:0; color:var(--muted); font:13px/1.5 var(--sans); text-align:center;
+}
+.island-days img { display:block; width:100%; height:auto; aspect-ratio:1.38; object-fit:cover; border-radius:4px; margin-bottom:6px; }
+.island-days button:is(:hover,[aria-pressed=true]) { color:var(--link); }
+.island-days button[aria-pressed=true] { font-weight:600; }
+.island-days button[aria-pressed=true] img { outline:2px solid var(--link); outline-offset:2px; }
+.two-shores { margin-top:36px; display:grid; grid-template-columns:1fr 1fr 1.36fr; align-items:center; column-gap:var(--gutter); }
+.cycling .two-shores figure { margin:0; }
+.two-shores .shot { aspect-ratio:3/4; }
+.two-shores > div { padding-left:clamp(12px,2.4vw,28px); }
+.cycling .two-shores h3 { margin-top:0; }
+@media(max-width:700px) {
+  .ride:has(.waypoints:not([hidden])) .route-photo .shot:not([hidden]) { height:clamp(225px,72vw,320px); }
+  .island-days { margin-top:12px; }
+  .island-days img { aspect-ratio:1; }
+  .two-shores { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:16px; }
+  .two-shores > div { grid-column:1/-1; padding-left:0; }
+  .two-shores figcaption { font-size:12px; }
+}
+@media(max-width:520px) {
+  .island-days { gap:5px; }
+  .island-days button { font-size:11px; }
+  .island-days button > span span { display:none; }
+  .island-days img { aspect-ratio:3/4; }
+  .island-days button[aria-pressed=true] img { outline-offset:1px; }
+}
 @media(max-width:700px){
   .route-spread { grid-template-columns:minmax(0,1fr); gap:18px; }
   .route-spread > div:first-child { width:min(100%,400px); margin-inline:auto; }
@@ -271,7 +305,7 @@
   .route-spread .route { max-height:230px; }
   .waypoints { margin-top:5px; }
   .waypoints button { min-height:40px; }
-  .route-photo figcaption { min-height:0; }
+  .route-photo figcaption { min-height:3.1em; }
 }
 @media(prefers-reduced-motion:no-preference){
   .route-photo:not([hidden]) { animation:reveal-race .2s ease-out; }

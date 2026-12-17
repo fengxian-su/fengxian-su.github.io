@@ -1,4 +1,6 @@
 (() => {
+  const zh = document.documentElement?.lang === 'zh-Hans';
+  const tr = (en, cn) => zh ? cn : en;
   const get = sel => document.querySelector(sel);
   // Pilot run in Table 1. The values are measured inductance (mH) and coil resistance (ohm).
   const pilot = [[34.239, 19.032],[28.276,31.198],[28.602,36.506],[76.112,19.644]];
@@ -21,13 +23,13 @@
     get('#trace').setAttribute('d','M'+points.join('L')+'Z');
     // An X–Y ellipse alone looks identical for equal and opposite phase
     // shifts. Name the leading signal, including the small rounding residual.
-    const gap=near?'Phase gap < 0.4°':(phi<0?'Current leads by ':'Voltage leads by ')+degree.toFixed(1)+'°';
+    const gap=near?tr('Phase gap < 0.4°', '相位差 < 0.4°'):(phi<0?tr('Current leads by ', '电流超前 '):tr('Voltage leads by ', '电压超前 '))+degree.toFixed(1)+'°';
     get('#phase').textContent=gap;
-    get('.scope svg').setAttribute('aria-label','Normalized voltage against current at 3 kHz. '+gap);
-    const direction=near?'At resonance':phi<0?'Increase C ↑':'Decrease C ↓';
+    get('.scope svg').setAttribute('aria-label',tr('Normalized voltage against current at 3 kHz. ', '3 kHz 下归一化的电压与电流关系。')+gap);
+    const direction=near?tr('At resonance', '已谐振'):phi<0?tr('Increase C ↑', '增大 C ↑'):tr('Decrease C ↓', '减小 C ↓');
     if(get('#direction').textContent!==direction)get('#direction').textContent=direction;
     get('#cap-value').textContent=C.toFixed(2)+' nF';
-    dial.setAttribute('aria-valuetext',get('#cap-value').textContent+', '+gap+', '+direction);
+    dial.setAttribute('aria-valuetext',[get('#cap-value').textContent,gap,direction].join(zh?'，':', '));
   }
   function selectSample(i){
     if(i===selected)return;
@@ -55,7 +57,14 @@
     dial.value=resonantSetting();
     draw();
   });
-  selectSample(1);
+  // Keep the pilot and the sweep independent across a change of language.
+  const prefs=location.search ? new URLSearchParams(location.search) : null;
+  const targetC=prefs?.get('nf');
+  const material=prefs?.get('material');
+  const resumeDial=/^[0-3]$/.test(material) && /^\d{2,3}(?:\.\d{1,2})?$/.test(targetC) &&
+    Number(targetC)>=30 && Number(targetC)<=115;
+  if (resumeDial) dial.value=targetC;
+  selectSample(resumeDial ? Number(material) : 1);
   get('.instrument').hidden=false;
 
   // Course report Tables 3 and 4. Keep one copy of the data, legible without
@@ -79,6 +88,17 @@
     [[59.5, 34.753], [72.2,  28.639]]
   ];
   const fixed = get('#fixed-reference');
+  const row=prefs?.get('row'), amount=prefs?.get('quantity');
+  if (/^[1-6]$/.test(row)) frequency.value=String(Number(row)-1);
+  if (/^[1-3]$/.test(amount)) get('input[name="quantity"][value="'+amount+'"]').checked=true;
+  if (prefs?.get('fixed')==='1') {
+    fixed.checked=true;
+    get('#reference-check').open=true;
+  }
+  if (prefs?.get('correct')==='1') {
+    get('#core-correct').checked=true;
+    get('#core-readings').open=true;
+  }
   function compareReference() {
     const i = Number(frequency.value);
     const j = fixed.checked ? 0 : i;
@@ -94,12 +114,12 @@
     const drift = (log[i][0][1]-log[0][0][1]).toFixed(3);
     const delta = (emptyL-alloyL).toFixed(3);
     get('#reference-check').classList.toggle('mismatch',i!==j);
-    get('#baseline-delta').textContent = (i===j ? 'Measured' : 'Mismatched')+' ΔL = −'+delta+' mH';
+    get('#baseline-delta').textContent = (i===j ? tr('Measured', '实测') : tr('Mismatched', '基准频率不匹配'))+' ΔL = −'+delta+' mH';
     get('#baseline-effect').textContent = i===0
-      ? 'Both references agree at 1.0 kHz. Move the frequency slider up to see them diverge.'
+      ? tr('Both references agree at 1.0 kHz. Move the frequency slider up to see them diverge.', '在 1.0 kHz 下，两种基准相同。调高频率可以看到两者的差异。')
       : fixed.checked
-        ? 'Using the 1.0 kHz reading at '+at+' kHz understates the drop by '+drift+' mH.'
-        : 'At '+at+' kHz, even the empty coil reads '+drift+' mH higher than at 1.0 kHz.';
+        ? tr('Using the 1.0 kHz reading at ', '在 ')+at+tr(' kHz understates the drop by ', ' kHz 下沿用 1.0 kHz 的读数，会把降幅低估 ')+drift+tr(' mH.', ' mH。')
+        : tr('At ', '在 ')+at+tr(' kHz, even the empty coil reads ', ' kHz 下，空线圈的电感也比 1.0 kHz 时高 ')+drift+tr(' mH higher than at 1.0 kHz.', ' mH。');
   }
   fixed.addEventListener('change',compareReference);
   const X = k=>38+59*k;

@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const zh = document.documentElement?.lang === 'zh-Hans';
+  const tr = (en, cn) => zh ? cn : en;
   const $ = selector => document.querySelector(selector);
   const group = selector => Array.from(document.querySelectorAll(selector));
   function select(buttons, chosen) {
@@ -19,7 +21,7 @@
     [19, 51.2263, 5.2669, 0.18060, 0.01556]
   ];
   const modes = {
-    angle: { column: 1, low: 30, high: 60, step: 5, unit: '°', label: 'Half-angle', scale: 1 },
+    angle: { column: 1, low: 30, high: 60, step: 5, unit: '°', label: tr('Half-angle', '半角'), scale: 1 },
     rate: { column: 3, low: 8, high: 24, step: 4, unit: '%', label: 'K / K₀', scale: 100 }
   };
   function model(s) {
@@ -47,8 +49,8 @@
     $('#rays').setAttribute('d', 'M' + asPoint(68,-t) + ' L150 88 L' + asPoint(68,t));
     $('#angle-arc').setAttribute('d', 'M172 88 A22 22 0 0 0 ' + asPoint(22, -t));
     $('#angle-text').textContent = angle.toFixed(1) + '°';
-    $('#cap-source').textContent = measured ? 'Measured cap' : 'Predicted cap';
-    $('.geometry svg').setAttribute('aria-label', 'Top view. ' + (measured ? 'Measured' : 'Predicted') +
+    $('#cap-source').textContent = measured ? tr('Measured cap', '实测火焰帽') : tr('Predicted cap', '预测火焰帽');
+    $('.geometry svg').setAttribute('aria-label', zh ? '俯视图。'+(measured?'实测':'预测')+'火焰半角为 '+angle.toFixed(1)+'°，以下游方向为零度。' : 'Top view. ' + (measured ? 'Measured' : 'Predicted') +
       ' flame half-angle ' + angle.toFixed(1) + ' degrees from the downstream axis.');
   }
   function chart() {
@@ -85,12 +87,12 @@
     parts.push('<path id="gap-line" stroke="#185988" stroke-width="1.4"/>',
       '<circle id="selected-model" r="3.5" stroke="white" stroke-width="1.2" fill="#185988"/>',
       '<circle id="selected-point" r="8.4" stroke="#132e42" stroke-width="1.6" fill="none"/>',
-      '<text x="205" y="214" text-anchor="middle">Source distance (mm)</text>');
+      '<text x="205" y="214" text-anchor="middle">' + tr('Source distance (mm)', '声源距离 (mm)') + '</text>');
     // All coordinates and labels above are fixed measurements or computed numbers.
     plot.innerHTML = parts.join('');
     $('#measurement-key').hidden = !reveal.checked;
-    plot.setAttribute('aria-label', label + ' versus source distance. ' +
-      (reveal.checked ? 'Measurements and model.' : 'Only the calibration and model are shown.'));
+    plot.setAttribute('aria-label', label + tr(' versus source distance. ', '随声源距离的变化。') +
+      (reveal.checked ? tr('Measurements and model.', '实测数据与模型预测。') : tr('Only the calibration and model are shown.', '仅显示标定点与模型预测。')));
   }
   function choose() {
     const s = Number(gap.value);
@@ -112,23 +114,24 @@
     $('#gap-line').setAttribute('d', separated ? 'M' + X(s) + ' ' + y(predicted) + 'V' + y(marker) : '');
     $('#trace').setAttribute('d', 'M' + X(s) + ' 21 V172');
     $('#selected-gap').textContent = s + ' mm';
-    gap.setAttribute('aria-valuetext', s + ' millimeters');
-    $('#reading').textContent = visible ? value.toFixed(1) + ' ± ' + sd.toFixed(1) + unit : 'Hidden';
+    gap.setAttribute('aria-valuetext', s + tr(' millimeters', ' 毫米'));
+    $('#reading').textContent = visible ? value.toFixed(1) + ' ± ' + sd.toFixed(1) + unit : tr('Hidden', '已隐藏');
     $('#estimate').textContent = predicted.toFixed(1) + unit;
     const difference = Math.abs(predicted - value);
     const delta = (difference < .05 ? '<0.1' : difference.toFixed(1)) +
-      (mode === 'rate' ? ' percentage points' : '°');
-    $('#test-type').textContent = s === 16 ? 'Calibration at 16 mm' : !visible ? 'Prediction at ' + s + ' mm' :
-      'Model ' + delta + (predicted > value ? ' high' : ' low');
+      (mode === 'rate' ? tr(' percentage points', ' 个百分点') : '°');
+    $('#test-type').textContent = s === 16 ? tr('Calibration at 16 mm', '16 mm 标定点') : !visible ? tr('Prediction at ', '预测位置 ') + s + ' mm' :
+      zh ? '模型'+(predicted > value?'高估 ':'低估 ')+delta : 'Model ' + delta + (predicted > value ? ' high' : ' low');
     geometry(visible ? row[1] : prediction.angle, visible);
     const what = mode === 'rate'
-      ? 'At a predicted half-angle of ' + prediction.angle.toFixed(1) + '°, the cap covers ' +
+      ? zh ? '预测半角为 '+prediction.angle.toFixed(1)+'°，火焰帽覆盖完整球面的 '+(100*prediction.coverage).toFixed(1)+'%。计入气流影响后，预测燃烧速率常数为无超声时的 '+predicted.toFixed(1)+'%。'
+        : 'At a predicted half-angle of ' + prediction.angle.toFixed(1) + '°, the cap covers ' +
         (100 * prediction.coverage).toFixed(1) + '% of a sphere. With the airflow correction, the model gives ' +
         predicted.toFixed(1) + '% of the sound-off burning constant.'
-      : 'The half-angle runs from the downstream axis to the edge of the cap.';
-    $('#lab-hint').textContent = 'Choose a distance on the plot or slider. ' + (reveal.checked ?
-      'Each measurement averages five runs. Only 16 mm was used for calibration. ' :
-      'Check “Show seven tests” to reveal the measurements. ') + what;
+      : tr('The half-angle runs from the downstream axis to the edge of the cap.', '半角是下游轴线与火焰帽边缘之间的夹角。');
+    $('#lab-hint').textContent = tr('Choose a distance on the plot or slider. ', '点选曲线图或拖动滑块，改变声源距离。') + (reveal.checked ?
+      tr('Each measurement averages five runs. Only 16 mm was used for calibration. ', '每个点取五次实验的平均值，只有 16 mm 用于标定。') :
+      tr('Check “Show seven tests” to reveal the measurements. ', '勾选“显示七个检验点”可对照实测值。')) + what;
     lab.setAttribute('data-comparison', 'mode='+mode+'&gap='+gap.value+(reveal.checked?'':'&tests=hide'));
   }
   function pick(event) {

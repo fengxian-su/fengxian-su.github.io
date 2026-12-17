@@ -1,6 +1,7 @@
 /* Native details work inline on small screens and without JavaScript. On a wide
    screen the selected entry moves intact to the adjacent evidence viewer. */
 (() => {
+  const ui = (en, cn) => document.documentElement?.lang === 'zh-Hans' ? cn : en;
   const layout = document.querySelector('.honor-layout');
   if (!layout || !layout.querySelector('.honor-preview')) return;
 
@@ -9,6 +10,7 @@
   const heading = preview.querySelector('h3');
   const previous = preview.querySelector('.honor-prev');
   const next = preview.querySelector('.honor-next');
+  const rotation = preview.querySelector('.honor-rotation');
   const status = preview.querySelector('.honor-status');
   const slot = preview.querySelector('.honor-slot');
   const more = layout.querySelector('.honor-more');
@@ -40,11 +42,11 @@
     message.setAttribute('role','status');
     const retry = document.createElement('button');
     retry.type = 'button';
-    retry.textContent = 'Retry';
+    retry.textContent = ui('Retry','重试');
     feedback.append(description,message,retry);
     link.after(feedback);
     function update(pending,failed) {
-      const text = pending ? 'Loading image…' : failed ? 'Image unavailable.' : '';
+      const text = pending ? ui('Loading image…','图片加载中…') : failed ? ui('Image unavailable.','图片未能加载。') : '';
       if (!failed && document.activeElement===retry) link.focus({preventScroll:true});
       link.setAttribute('aria-busy',String(pending));
       feedback.hidden = !text;
@@ -91,17 +93,15 @@
   const visibleRows = () => more?.open ? rows : featured;
   const summary = row => row.querySelector('summary');
   const cover = row => Number(row.dataset.cover || 0);
-  // The slideshow always runs on a wide screen and shows every photograph of a
-  // record before the next record. A click, or moving the mouse over the panel,
-  // holds the photograph for 12 seconds, then the slideshow goes on by itself.
-  // Reading the section by keyboard pauses it until focus leaves or the mouse
-  // or wheel is used again. Only saved-data and very slow connections keep it still.
-  const DWELL = 6000, HOLD = 12000;
+  // Let visitors finish a comparison at their own pace. Hover briefly holds
+  // rotation. An explicit choice pins it until Play is pressed.
+  const DWELL = 8500, HOLD = 12000;
   const stepPhoto = new Map();
   const upcoming = new Map();
   const coverPhoto = new Map();
   let selected = null;
-  let playing = !limited();
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !limited() && !motion.matches;
   let timer;
   let keyboard = false;
   let moved = 0;
@@ -110,6 +110,9 @@
 
   function schedule() {
     window.clearTimeout(timer);
+    rotation.classList.toggle('stopped', !playing);
+    rotation.title = playing ? ui('Pause slideshow','暂停轮播') : ui('Play slideshow','开始轮播');
+    rotation.setAttribute('aria-label', rotation.title);
     if (!playing || !wide.matches || !onScreen || keyboard || document.hidden) return;
     timer = window.setTimeout(() => {
       if (document.querySelector('dialog[open]')) return schedule();
@@ -161,6 +164,7 @@
   }
 
   function select(row, index) {
+    if (wide.matches) playing = false;
     hold();
     for (const other of rows) if (other !== row && other.open) other.open = false;
     row.open = true;
@@ -168,6 +172,7 @@
   }
 
   function pinCurrent() {
+    if (wide.matches) playing = false;
     hold();
     if (selected && wide.matches) selected.open = true;
     schedule();
@@ -197,18 +202,23 @@
     if (more?.contains(row)) more.open = true;
     select(row, photo?.index ?? cover(row));
     summary(row).focus({preventScroll:true});
-    requestAnimationFrame(() => {
+    function position() {
       if (selected !== row || !row.open || origin !== location.hash ||
           document.querySelector('dialog[open]')) return;
       if (!wide.matches) return row.scrollIntoView({block:'start', behavior:'instant'});
       const anchor = summary(row).getBoundingClientRect();
       const bounds = layout.getBoundingClientRect();
       const panel = preview.getBoundingClientRect().height;
+      const header = document.querySelector('.contents')?.offsetHeight || 0;
       const minimum = Math.max(anchor.bottom, bounds.top + panel) - document.documentElement.clientHeight + 16;
-      const maximum = Math.min(anchor.top, bounds.bottom - panel) - 16;
-      const desired = more?.contains(row) ? anchor.top - 48 : layout.closest('section').getBoundingClientRect().top - 24;
+      const maximum = Math.min(anchor.top, bounds.bottom - panel) - 16 - header;
+      const desired = (more?.contains(row) ? anchor.top - 48 : layout.closest('section').getBoundingClientRect().top - 24) - header;
       window.scrollBy({top: Math.max(minimum, Math.min(maximum, desired)), behavior:'instant'});
-    });
+    }
+    // Fragment navigation on the initial page load can occur after DOMContentLoaded.
+    if (document.readyState==='loading') {
+      window.addEventListener('load',()=>requestAnimationFrame(position),{once:true});
+    } else requestAnimationFrame(position);
     return true;
   }
 
@@ -235,12 +245,17 @@
     const controls = gallery.querySelector('.honor-controls');
     gallery.classList.add('is-ready');
     gallery.addEventListener('click', pinCurrent);
+    // Both legacy URLs of a stacked award open the same complete sheet.
+    figures.forEach((figure, index) => {
+      for (const id of [figure.id, ...(figure.dataset.aliases || '').split(' ')]) {
+        if (id) evidence.set('#' + id, {row, index});
+      }
+    });
     if (figures.length === 1) {
       const figure = figures[0];
       if (controls) controls.hidden = false;
       coverPhoto.set(row, () => figure);
       showPreview.set(row, () => requestPreview(figure));
-      evidence.set('#' + figure.id, {row, index:0});
       continue;
     }
     const count = controls.querySelector('output');
@@ -259,24 +274,24 @@
       count.setAttribute('aria-live', manual ? 'polite' : 'off');
       count.textContent = (index + 1) + ' / ' + figures.length;
       full.href = links[index].href;
-      full.textContent = figures[index].querySelector('picture') ? 'Play' : 'Enlarge';
+      full.textContent = figures[index].querySelector('picture') ? ui('Play','播放') : ui('Enlarge','放大');
       row.dataset.returnPhoto = index ? figures[index].id : '';
       if (selected === row) requestPreview(figures[index]);
     }
-    figures.forEach((figure, i) => {
-      if (figure.id) evidence.set('#' + figure.id, {row, index:i});
-    });
     showPreview.set(row, i => {
       if (i !== undefined) shown = 1;
       show(i, false);
     });
+    // A paired prize already presents the event and proof together. Keep extra
+    // material available on demand, without cycling away to a campus round.
+    const rotationLength = figures[cover(row)].dataset.sheetKind === 'stack' ? 1 : figures.length;
     stepPhoto.set(row, () => {
-      if (shown >= figures.length) return false;
+      if (shown >= rotationLength) return false;
       shown++;
       show(index + 1, false);
       return true;
     });
-    upcoming.set(row, () => shown < figures.length ? figures[(index + 1) % figures.length] : null);
+    upcoming.set(row, () => shown < rotationLength ? figures[(index + 1) % figures.length] : null);
     coverPhoto.set(row, () => figures[cover(row)]);
     choices.forEach((button, i) => button.addEventListener('click', () => show(i)));
     gallery.addEventListener('photochange', e => {
@@ -332,6 +347,13 @@
 
   previous.addEventListener('click', () => advance(-1));
   next.addEventListener('click', () => advance(1));
+  rotation.addEventListener('click', () => {
+    playing = !playing;
+    holdUntil = 0;
+    keyboard = false;
+    if (selected) selected.open = !playing;
+    schedule();
+  });
   slot.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || Date.now() - moved < 500) return;
     moved = Date.now();
@@ -365,7 +387,12 @@
       schedule();
     }).observe(preview);
   }
-  connection?.addEventListener?.('change', () => { playing = !limited(); schedule(); });
+  const respectPreference = () => {
+    if (limited() || motion.matches) playing = false;
+    schedule();
+  };
+  connection?.addEventListener?.('change', respectPreference);
+  motion.addEventListener('change', respectPreference);
   if (more) more.addEventListener('toggle', () => {
     if (!more.open && selected && more.contains(selected)) {
       selected.open = false;

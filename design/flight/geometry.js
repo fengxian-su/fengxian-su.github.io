@@ -1,6 +1,8 @@
 // Show the two bar directions from each photograph in two bases. Lengths
 // and the position of the hinge on the page carry no experimental meaning.
 (() => {
+  const zh = document.documentElement?.lang === 'zh-Hans';
+  const tr = (en, cn) => zh ? cn : en;
   const group = document.querySelector('.fold-study');
   const poses = [...document.querySelectorAll('.switcher [data-pins]')];
   if (!group || poses.length !== 3) return;
@@ -12,6 +14,10 @@
   };
   const caption = (angle, key) => {
     const deg = Math.round(angle * 180 / Math.PI);
+    if (zh) {
+      const direction = deg === 0 ? '' : deg > 0 ? '向下' : '向上';
+      return (key === '弯折' ? direction + key : key + direction) + ' ' + Math.abs(deg) + '°';
+    }
     return key + ' ' + Math.abs(deg) + '°' + (deg === 0 ? '' : deg > 0 ? ' down' : ' up');
   };
   const panels = poses.map(pose => {
@@ -35,7 +41,7 @@
         svg('line',{class:'near',x1:x,y1:y,x2:127,y2:95}),
         svg('line',{class:'far',x1:127,y1:95,x2:u,y2:v}),
         pin(x,y),pin(127,95),pin(u,v));
-      result.textContent=align ? caption(b-a,'Bend') : caption(b,'Tip');
+      result.textContent=align ? caption(b-a,tr('Bend', '弯折')) : caption(b,tr('Tip', '翼尖'));
     };
   });
   function draw() {

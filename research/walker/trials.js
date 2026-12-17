@@ -2,6 +2,8 @@
 // Keep the five measurements in trial order in the HTML, even without JS.
 (() => {
   'use strict';
+  const zh = document.documentElement?.lang === 'zh-Hans';
+  const tr = (en, cn) => zh ? cn : en;
   const table = document.getElementById('pass-table');
   const button = document.getElementById('passes-toggle');
   const ticks = Array.from(table.querySelectorAll('.trial-scale span'), node => Number(node.textContent));
@@ -21,7 +23,7 @@
       const count = end-start;
       sorted.slice(start,end).forEach(({speed,pass},i) => {
         const point = document.createElement('i');
-        point.title = 'Pass ' + pass + ' · ' + speed.toFixed(3) + ' cm/s';
+        point.title = (zh ? '第 ' + pass + ' 次' : 'Pass ' + pass) + ' · ' + speed.toFixed(3) + ' cm/s';
         point.style.setProperty('--at', percent(speed));
         point.style.setProperty('--row', 50+(i-(count-1)/2)*38 + '%');
         strip.append(point);
@@ -31,7 +33,7 @@
   const render = expanded => {
     table.classList.toggle('with-ranges', !expanded);
     button.setAttribute('aria-expanded',String(expanded));
-    button.textContent = expanded ? 'Compare the ranges' : 'Show individual speeds';
+    button.textContent = expanded ? tr('Compare the ranges', '对比速度范围') : tr('Show individual speeds', '查看每次速度');
   };
   button.addEventListener('click', () => render(button.getAttribute('aria-expanded') !== 'true'));
   render(false);

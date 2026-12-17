@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const zh = document.documentElement?.lang === 'zh-Hans';
+  const tr = (en, cn) => zh ? cn : en;
   const details = document.querySelector('#core-readings');
   const chart = details.querySelector('#core-plot');
   const toggle = details.querySelector('#core-correct');
@@ -45,10 +47,10 @@
   function show() {
     chart.innerHTML = measured + (toggle.checked ? fitted : '');
     caption.textContent = toggle.checked
-      ? 'After correction the increase stays between '+Math.min(...adjusted).toFixed(1)+' and '+
-        Math.max(...adjusted).toFixed(1)+' mH across all nine frequencies.'
-      : 'The measured increase grows from '+apparent[0].toFixed(1)+' mH at 1 kHz to '+
-        apparent.at(-1).toFixed(1)+' mH at 5 kHz.';
+      ? tr('After correction the increase stays between ', '校正后，九个频率下的电感增量都在 ')+Math.min(...adjusted).toFixed(1)+tr(' and ', ' 至 ')+
+        Math.max(...adjusted).toFixed(1)+tr(' mH across all nine frequencies.', ' mH 之间。')
+      : tr('The measured increase grows from ', '实测电感增量从 1 kHz 时的 ')+apparent[0].toFixed(1)+tr(' mH at 1 kHz to ', ' mH 增至 5 kHz 时的 ')+
+        apparent.at(-1).toFixed(1)+tr(' mH at 5 kHz.', ' mH。');
   }
   function reveal() {
     if (location.hash==='#core-readings') details.open=true;

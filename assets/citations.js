@@ -2,6 +2,7 @@
 // Titles come from their visible records. Keep submissions and drafts separate.
 (() => {
   'use strict';
+  const ui = (en, cn) => document.documentElement?.lang === 'zh-Hans' ? cn : en;
   const chapter='Computational and Experimental Simulations in Engineering: Proceedings of ICCES 2026';
   const symposium='1st International Symposium on Frontiers of Fire Science and Technology';
   const doi='10.1007/978-3-032-41740-4_36';
@@ -32,28 +33,29 @@
   for(const paper of document.querySelectorAll('.pub')){
     const record=records[paper.id];
     if(!record)continue;
-    const title=paper.querySelector('.pub-title').textContent.trim();
+    const titleNode=paper.querySelector('.pub-title');
+    const title=titleNode.dataset?.originalTitle || titleNode.textContent.trim();
     const fields={author:record.author,title:'{'+title+'}',...record.fields};
     const bib='@'+record.type+'{'+record.key+',\n'+Object.entries(fields)
       .map(([name,value])=>'  '+name+' = {'+value+'}').join(',\n')+'\n}';
     const text=record.text(title);
-    const cite=create('button','cite-work','Cite');
+    const cite=create('button','cite-work',ui('Cite','引用'));
     const panel=create('div','reference-box');
     const toolbar=create('div','reference-controls');
     const output=create('pre','reference-text');
-    const plain=create('button','reference-plain','Text');
+    const plain=create('button','reference-plain',ui('Text','文本'));
     const tex=create('button','reference-bib','BibTeX');
     const status=create('span','reference-status');
-    const copy=create('button','reference-copy','Copy');
+    const copy=create('button','reference-copy',ui('Copy','复制'));
     let revision=0;
     panel.id=paper.id+'-reference';
     panel.hidden=true;
     output.tabIndex=0;
-    output.setAttribute('aria-label','Citation for '+title);
+    output.setAttribute('aria-label',ui('Citation for ','引用格式 · ')+title);
     status.setAttribute('role','status');
     cite.setAttribute('aria-controls',panel.id);
     cite.setAttribute('aria-expanded','false');
-    cite.setAttribute('aria-label','Cite '+title);
+    cite.setAttribute('aria-label',ui('Cite ','引用 · ')+title);
     toolbar.replaceChildren(plain,tex,status,copy);
     panel.replaceChildren(toolbar,output);
     // Keep the citation button outside the native image disclosure.
@@ -87,7 +89,7 @@
       const ticket=++revision;
       try {
         await window.navigator.clipboard.writeText(output.textContent);
-        if(ticket===revision)status.textContent='Copied';
+        if(ticket===revision)status.textContent=ui('Copied','已复制');
       } catch {
         if(ticket!==revision)return;
         // Without clipboard permission the selectable reference stays usable.
@@ -95,8 +97,8 @@
         const selection=window.getSelection?.();
         if(selection?.selectAllChildren){
           selection.selectAllChildren(output);
-          status.textContent='Use Copy on the selection';
-        } else status.textContent='Select the text to copy';
+          status.textContent=ui('Use Copy on the selection','请复制选中的内容');
+        } else status.textContent=ui('Select the text to copy','请选中文字并复制');
       }
     });
   }

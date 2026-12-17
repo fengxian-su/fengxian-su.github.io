@@ -10,7 +10,8 @@
   function schedule() {
     clearTimeout(timer);
     toggle.textContent = playing ? 'Ⅱ' : '▶';
-    toggle.setAttribute('aria-label', playing ? 'Pause photos' : 'Play photos');
+    toggle.setAttribute('aria-label', document.documentElement?.lang==='zh-Hans'
+      ? (playing?'暂停轮播':'开始轮播') : (playing?'Pause photos':'Play photos'));
     if (playing && !hovering && onScreen && !document.hidden && !dialog.open) {
       timer = setTimeout(()=>{ if (!dialog.open) advance(1); }, 7000);
     }

@@ -2,6 +2,9 @@
 // A local demonstration of two sample wearers. Time advances only on command.
 (() => {
   const root = document.documentElement;
+  const zh=root?.lang==='zh-Hans';
+  const tr=(en,cn)=>zh?cn:en;
+  const interestsZh={biking:'骑行', robotics:'机器人', chess:'国际象棋'};
   const topics = [...document.querySelectorAll('[data-topic]')];
   const people = [...document.querySelectorAll('.person')];
   const bands = people.map(person => person.querySelector('.accept'));
@@ -65,8 +68,8 @@
     return state === 'match' && canPulse && !reduce.matches;
   }
   function resetLabel() {
-    if (canReplay()) return 'Replay lights';
-    return ['quiet','late','stopped','done'].includes(state) ? 'Try again' : 'Reset';
+    if (canReplay()) return tr('Replay lights','重播灯光');
+    return ['quiet','late','stopped','done'].includes(state) ? tr('Try again','再试一次') : tr('Reset','重置');
   }
   reduce.addEventListener?.('change', () => {
     reset.textContent = resetLabel();
@@ -119,7 +122,7 @@
     views.forEach((button,i) => button.setAttribute('aria-pressed',String(i === view)));
     card.querySelector('.contact-title i').textContent = other.slice(0,2).toUpperCase();
     card.querySelector('#contact-title').textContent = other;
-    card.querySelector('.contact-reason strong').textContent = 'You both enjoy ' + interests[topic] + '.';
+    card.querySelector('.contact-reason strong').textContent = zh ? '你们都喜欢'+interestsZh[topic]+'。' : 'You both enjoy ' + interests[topic] + '.';
     card.querySelector('.contact-details span').textContent = other.toLowerCase() + '@example.org';
   }
   function showCard(view=0) {
@@ -164,7 +167,9 @@
     person.classList.toggle('accepted', chat);
     person.classList.toggle('searching', search);
     const display = mode.toUpperCase();
-    badge.setAttribute('aria-label', own + '’s badge. ' + display + '. ' +
+    const matchLabel=search ? '正在寻找新搭档。' : '与 '+other+' 的共同兴趣是'+interestsZh[topic]+'。';
+    badge.setAttribute('aria-label', zh ? own+' 的胸牌显示 '+display+'。'+matchLabel+
+      (chat && alone()?'正在等待 '+other+' 同意。':'') : own + '’s badge. ' + display + '. ' +
       (search ? 'Searching for a new match.' : other + ', ' + label + '.') +
       (chat && alone() ? ' Waiting for ' + other + ' to accept.' : ''));
     person.querySelector('small').textContent = search ? 'Searching…' : chat ? 'chatting with' : 'Match';
@@ -177,13 +182,14 @@
       person.querySelector('.display').hidden = !image.hidden;
     }
     band.disabled = search;
-    const action = search ? own : own + (chat ? ' · Exit' : ' · Accept');
+    const action = search ? own : own + (chat ? tr(' · Exit',' · 退出') : tr(' · Accept',' · 接受'));
     band.querySelector('.owner').textContent = action;
     band.querySelector('.lcd b').textContent = display;
     band.querySelector('.lcd span').textContent = search ? 'Nearby' : other + ' · ' + label;
-    band.setAttribute('aria-label', action + '. Wristband reads ' + display + '. ' +
+    band.setAttribute('aria-label', zh ? action+'。手环显示 '+display+'。'+matchLabel : action + '. Wristband reads ' + display + '. ' +
       (search ? 'Searching for a new match.' : other + ', ' + label + '.'));
-    band.title = search ? 'Searching' : chat ? 'Exit chat' : 'Accept on ' + own + '’s wristband';
+    band.title = zh ? (search ? '正在搜索' : chat ? '退出对话' : '以 '+own+' 的身份接受配对') :
+      search ? 'Searching' : chat ? 'Exit chat' : 'Accept on ' + own + '’s wristband';
   }
 
   function update() {
@@ -192,9 +198,9 @@
     topics.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.topic === topic)));
     people.forEach(draw);
     skip.hidden = !(alone() || state === 'match');
-    skip.textContent = 'No reply · +' + seconds() + ' s';
-    skip.title = 'Skip ahead ' + seconds() + ' seconds';
-    skip.setAttribute('aria-label', 'No reply. Simulate ' + seconds() + ' seconds without a reply');
+    skip.textContent = zh ? '不回应 · '+seconds()+' 秒' : 'No reply · +' + seconds() + ' s';
+    skip.title = zh ? '快进 '+seconds()+' 秒' : 'Skip ahead ' + seconds() + ' seconds';
+    skip.setAttribute('aria-label', zh ? '模拟 '+seconds()+' 秒内未回应' : 'No reply. Simulate ' + seconds() + ' seconds without a reply');
     open.hidden = !confirmed() || !card.showModal;
     reset.textContent = resetLabel();
     if (state === 'match') {
@@ -202,7 +208,18 @@
     } else pulses.forEach((pulse,i) => {
       if (states[state][i] !== 'match') pulse?.cancel();
     });
-    status.textContent = {
+    status.textContent = zh ? {
+      match:'灯光同色表示找到搭档。点一只手环接受建议。',
+      alice:'Alice 已接受，等待 Bob 回应。尚未交换邮箱。',
+      bob:'Bob 已接受，等待 Alice 回应。尚未交换邮箱。',
+      both:open.hidden?'双方都已接受配对。':'双方都已接受。选“查看配对”可看到对方的邮箱。',
+      leftA:'Alice 已退出，配对仍保留在演示中。',
+      leftB:'Bob 已退出，配对仍保留在演示中。',
+      done:'已重新搜索，系统不会再次自动匹配这两个人。',
+      quiet:'60 秒内无人接受。未交换邮箱，5 分钟内不会再次匹配。',
+      late:'30 秒内未获回应。未交换邮箱，1 分钟内不会再次匹配。',
+      stopped:'双方都同意前对话已结束，未交换邮箱。'
+    }[state] : {
       match:'The lights identify a pair. Tap either wristband to accept.',
       alice:'Alice accepted. Waiting for Bob. No details shared.',
       bob:'Bob accepted. Waiting for Alice. No details shared.',

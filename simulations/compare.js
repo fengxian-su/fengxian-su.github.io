@@ -108,11 +108,11 @@
     });
   }
 
-  // The homepage uses crops of these exact films. Frame numbers are zero-based.
-  // The four-way layout montage has a different clock and stays independent.
+  // The original simulations have their own zero-based clocks, independent
+  // of the five demonstrations on the homepage.
   const originalCues = new Map([
-    ['#pore-split', (444 + .5) / 30], // reel frame 168
-    ['#layer-turn', (235 + .5) / 24]  // reel frame 717
+    ['#pore-split', (444 + .5) / 30],
+    ['#layer-turn', (235 + .5) / 24]
   ]);
   let releaseCue;
   function showOriginal() {

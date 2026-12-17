@@ -20,13 +20,13 @@
   align-items: start; align-content: start;
   grid-template-rows: auto 1fr;
 }
-.study + .study, .venture + .venture {
+.study + .study, .venture + .venture, .venture + .cycling {
   border-top: 1px solid var(--line);
   margin-top: 36px; padding-top: 36px;
 }
 .study-header { grid-area: title; }
 .field { font: 600 13.5px/1.4 var(--sans); letter-spacing: .02em; color: var(--link); margin-bottom: 7px; }
-.study h3, .venture h3 { font-size: clamp(26px,2.35vw,31px); line-height: 1.13; }
+.study h3, .venture h3, .cycling h3 { font-size: clamp(26px,2.35vw,31px); line-height: 1.13; }
 .study .meta, .venture .meta { margin-top: 7px; }
 .study-body { grid-area: body; min-width:0; }
 .study-copy h4 {
@@ -127,7 +127,19 @@
 .playback:hover, .cycle-photos:hover { background: #e2edf5; }
 .playback span, .cycle-photos span { border-left: 10px solid currentColor; border-top: 7px solid transparent; border-bottom: 7px solid transparent; transform: translateX(1px); }
 .playback.running span, .cycle-photos.running span { height: 13px; width: 10px; border: solid currentColor; border-width: 0 3px; transform: none; }
-.scenes { display: grid; flex: 1; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+.scenes { display: grid; flex: 1; min-width:0; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+@media screen {
+  #film-fracture .scenes { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  #film-fracture .chapter { min-width:0; display:grid; grid-template-rows:auto 1fr auto; }
+  #film-fracture .chapter span { white-space:normal; text-wrap:balance; }
+  #film-fracture .chapter img { object-fit:contain; aspect-ratio:2/1; height:auto; }
+  .scene-nav button { min-width:0; text-wrap:balance; }
+}
+@media screen and (max-width:360px) {
+  #film-fracture .scenes { gap:4px; }
+  #film-fracture .chapter { font-size:10px; }
+  .theater .scene-nav button { padding-inline:1px; font-size:11px; }
+}
 .chapter { text-align: left; color: var(--muted); font: 13px/1.35 var(--sans); }
 .chapter img { width: 100%; height: clamp(43px,4.5vw,58px); object-fit: cover; display: block; margin-bottom: 5px; border-radius: 4px; opacity: .76; }
 .chapter span { display: block; white-space: nowrap; }
@@ -168,7 +180,7 @@ html:has(.theater[open]) { overflow: hidden; }
   .story-controls { gap: 8px; }
   .scene-caption { font-size: 13px; }
   .study .meta { font-size: 13px; }
-  .study + .study, .venture + .venture { margin-top: 27px; padding-top: 27px; }
+  .study + .study, .venture + .venture, .venture + .cycling { margin-top: 27px; padding-top: 27px; }
   .theater header { padding: 12px; gap: 8px; }
   .theater video { height: auto; max-height: 70dvh; }
   .scene-nav button { font-size: 12px; }
@@ -257,7 +269,7 @@ html:has(.theater[open]) { overflow: hidden; }
  .speaker-tools{padding:3px 12px;gap:12px;font-size:12px}
  .speaker-tools button,.speaker-tools label{min-height:25px;display:flex;align-items:center}
 }
-/* A paused walkthrough shares the film area and the same four scene buttons. */
+/* A paused walkthrough shares the film area and the chapter controls. */
 .theater header .key-frames {
   width:auto; min-width: max-content; border:1px solid #abc6d78c; border-radius:5px;
   padding: 0 10px; font: 14px/1.4 var(--sans); color:#d4e5f3;
@@ -279,8 +291,7 @@ html:has(.theater[open]) { overflow: hidden; }
 }
 
 
-/* The optional comparison view shares the same clips, four scene
-   controls, project link and bibliography are the same elements in either view. */
+/* The comparison view reuses each project's player, controls and bibliography. */
 .study-header .field { display:flex; gap:11px; align-items:baseline; }
 .study-header .field > span {
   font:500 12px/1.35 ui-monospace, Consolas, monospace;
@@ -368,6 +379,8 @@ html:has(.theater[open]) { overflow: hidden; }
     #research:has(#research-compare:checked) .scenes { gap:6px; }
     #research:has(#research-compare:checked) .chapter { font-size:11.5px; }
     #research:has(#research-compare:checked) .chapter img { height:41px; margin-bottom:5px; }
+    #research:has(#research-compare:checked) #film-fracture .chapter { font-size:clamp(10px,1vw,11.5px); }
+    #research:has(#research-compare:checked) #film-fracture .scenes { gap:4px; }
     #research:has(#research-compare:checked) .chapter span {
       white-space:normal; min-height:2.7em; text-wrap:balance;
     }
@@ -376,4 +389,44 @@ html:has(.theater[open]) { overflow: hidden; }
       min-height:4.2em; margin-top:9px; text-wrap:pretty;
     }
   }
+}
+
+/* In the normal view, the film highlights the relevant row without reflow.
+   The three-column comparison keeps its short, changing scene caption. */
+#fracture .cutcell-guide { display:none; }
+@media screen {
+  #fracture .scene-caption { display:none; }
+  #fracture .cutcell-guide {
+    display:grid; grid-template-columns:max-content minmax(0,1fr);
+    gap:7px 13px; margin-top:14px; line-height:1.4;
+  }
+  #fracture .cutcell-guide h4 {
+    font:inherit; font-weight:600; color:var(--ink);
+    padding-left:9px; border-left:2px solid transparent;
+  }
+  #fracture .cutcell-guide h4.in-frame { color:var(--link); border-color:currentColor; }
+  #fracture .cutcell-guide h4.in-frame + p { color:var(--text); }
+}
+@container (max-width:420px) {
+  #fracture .cutcell-guide { display:block; }
+  #fracture .cutcell-guide h4 { display:inline; margin-right:.25em; padding-left:6px; }
+  #fracture .cutcell-guide p { display:inline; }
+  #fracture .cutcell-guide p:not(:last-child)::after { content:""; display:block; height:7px; }
+}
+@media screen and (min-width:1000px) {
+  @supports (grid-template-rows:subgrid) and selector(section:has(input:checked)) {
+    #research:has(#research-compare:checked) #fracture .cutcell-guide { display:none; }
+    #research:has(#research-compare:checked) #fracture .scene-caption { display:block; }
+  }
+}
+
+/* Both chapter images use the full screen recording's aspect ratio. */
+@media screen {
+  #film-walker .scenes { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  #film-walker .chapter { min-width:0; }
+  #film-walker .chapter img {
+    height:auto; aspect-ratio:1232/720; object-fit:contain; margin-bottom:6px;
+  }
+  #film-walker .chapter span { min-height:0; }
+  #research:has(#research-compare:checked) #film-walker .chapter img { height:auto; }
 }

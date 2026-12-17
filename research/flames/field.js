@@ -1,8 +1,10 @@
 (() => {
   'use strict';
+  const zh = document.documentElement?.lang === 'zh-Hans';
+  const tr = (en, cn) => zh ? cn : en;
   const tabs = document.querySelector('.field-switch');
   const text = document.querySelector('.field-explain');
-  const captions = [text.textContent, 'Faint bands trace the sound field in air.'];
+  const captions = [text.textContent, tr('Faint bands trace the sound field in air.', '空气中的浅色条纹显示出声场的分布。')];
   const buttons = Array.from(tabs.querySelectorAll('button'));
   tabs.hidden = false;
   for (const button of buttons) {

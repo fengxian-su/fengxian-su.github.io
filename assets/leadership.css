@@ -81,17 +81,22 @@
 .mode-switch button:hover { color: var(--link); }
 .badge-product video { background: #0c1923; }
 #badge-preview iframe { height: 550px; border-radius: 8px; background: #f3f4f5; }
-.ride-grid { display: grid; grid-template-columns: .93fr 1.64fr .93fr; gap: 12px; }
-.ride-grid figure:first-child img { object-position: 48% 50%; }
+.cycling > header { margin-bottom: 18px; }
+.ride-grid { display: grid; grid-template-columns: 1.17fr 1.5fr .89fr; gap: 12px; }
+.ride-grid figure { min-width:0; }
+.ride-grid figcaption { margin:8px 0 0; font:13px/1.4 var(--sans); color:var(--muted); }
+.ride-grid figure:first-child img { object-position: 40% 57%; }
 .ride-grid figure:last-child img { object-position: 50% 59%; }
-.ride-grid a, .ride-grid img { display: block; width: 100%; height: clamp(250px,25vw,316px); object-fit: cover; }
-/* Keep the middle photograph at 3:2 or wider so nobody at its edges is cut off. */
-@media screen and (min-width: 741px) and (max-width: 880px) {
-  .ride-grid a, .ride-grid img { height: clamp(200px,25vw,316px); }
+.ride-grid a, .ride-grid img { display: block; width: 100%; height: auto; object-fit: cover; }
+/* Match the column proportions to keep the full 3:2 team photo and align all three images. */
+@media screen and (min-width: 741px) {
+  .ride-grid figure:first-child img { aspect-ratio: 1.17; }
+  .ride-grid figure:nth-child(2) img { aspect-ratio: 3 / 2; }
+  .ride-grid figure:last-child img { aspect-ratio: .89; }
 }
-.ride-grid figure:nth-child(2) img { object-position: 50% 40%; }
+.ride-grid figure:nth-child(2) img { object-fit: contain; }
 .ride-roles { margin-top: 24px; display: grid; grid-template-columns: repeat(2,1fr); gap: 45px; }
-.ride-roles h3 { font-size: 26px; margin-bottom: 9px; }
+.ride-roles h4 { color:var(--ink); font:400 23px/1.15 var(--title); margin-bottom:9px; }
 .ride-roles > div { display: flex; flex-direction: column; }
 @media(prefers-reduced-motion: no-preference) {
   .album figure:not([hidden]), .badge-product > :not([hidden]):not(.mode-switch) { animation: appear .26s ease; }
@@ -111,12 +116,13 @@
 @media(max-width: 740px) {
   .ride-roles { grid-template-columns: 100%; gap: 28px; }
   #badge-preview iframe { height: 550px; }
-  .ride-roles h3 { font-size: 24px; }
+  .ride-roles h4 { font-size:21px; }
 }
 /* Phones: the group photo on its own row at 3:2, the other two below it. */
 @media screen and (max-width: 740px) {
   .ride-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(6px,1.5vw,8px); }
-  .ride-grid a, .ride-grid img { height: auto; aspect-ratio: 1; }
+  .ride-grid a, .ride-grid img { height: auto; aspect-ratio: 1 / 1.05; }
+  .ride-grid figcaption { font-size:12px; margin:5px 0 7px; }
   .ride-grid figure:nth-child(2) { grid-column: 1 / -1; grid-row: 1; }
   .ride-grid figure:nth-child(2) a, .ride-grid figure:nth-child(2) img { aspect-ratio: 3 / 2; }
 }
@@ -163,4 +169,55 @@
 }
 @media(min-width:803px) and (max-width:880px){
   .phone iframe {height:605px;}
+}
+
+/* Keep the names separate from the photo viewer. */
+.mentor-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:32px 14px;
+}
+.mentor-grid figure {
+  min-width:0;
+  text-align:center;
+}
+.mentor-grid a[data-view] { display:block; cursor:zoom-in; }
+.mentor-grid img { aspect-ratio:3/4; object-fit:cover; }
+.mentor-grid figcaption { margin-top:12px; font:14px/1.42 var(--sans); color:var(--text); }
+.mentor-grid figcaption a { font:600 17px/1.17 var(--title); }
+.mentor-grid figcaption a span { white-space:nowrap; }
+.mentor-grid figcaption a span::after { content:"\00a0↗"; font:12px var(--sans); }
+.mentor-school { display:block; color:var(--muted); margin:4px 0 8px; font-size:13px; }
+.mentor-grid p { text-wrap:balance; }
+/* Each portrait takes two tracks. Offset the second row by half a portrait. */
+@media print, screen and (min-width:650px) {
+  .mentor-grid { grid-template-columns:repeat(8,minmax(0,1fr)); }
+  .mentor-grid figure { grid-column:span 2; }
+  .mentor-grid figure:nth-child(5) { grid-column:2 / span 2; }
+}
+@media screen and (min-width:650px) and (max-width:1079px) {
+  .mentor-grid figcaption a { display:inline-block; }
+  .mentor-grid figcaption a span { display:block; }
+}
+@media screen and (min-width:1080px) {
+  .mentor-grid { gap:36px 20px; }
+  .mentor-grid figcaption a { font-size:18px; }
+}
+@media screen and (max-width:649px) {
+  .mentor-grid { gap:18px; }
+  .mentor-grid figure {
+    display:grid;
+    grid-template-columns:min(31vw,136px) minmax(0,1fr);
+    align-items:center;
+    gap:clamp(14px,4vw,24px);
+    text-align:left;
+  }
+  .mentor-grid figcaption { margin:0; }
+  .mentor-grid figcaption a { font-size:18px; }
+  .mentor-grid p { text-wrap:pretty; }
+  .mentor-school { margin:3px 0 6px; }
+}
+@media screen and (max-width:360px) {
+  .mentor-grid figcaption a { font-size:16px; }
+  .mentor-grid figcaption { font-size:13px; }
 }

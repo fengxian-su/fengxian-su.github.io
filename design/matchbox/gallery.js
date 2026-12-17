@@ -64,7 +64,8 @@
     if(e.target.closest('.thumbs'))thumbs[current].focus();
   });
   swipe(main,n=>show(current+n));
-  show(0);
+  const expe=location.search ? new URLSearchParams(location.search).get('expe') : null;
+  show(/^[1-9]$/.test(expe) && +expe<=thumbs.length ? +expe-1 : 0);
   find('.gallery-controls').hidden=false;
   function switchDevice(i) {
     product=modulo(i,devices.length);

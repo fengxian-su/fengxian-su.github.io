@@ -140,6 +140,12 @@ main.case-study .opening .meta { display:flex; gap:2px 17px; flex-wrap:wrap; mar
 @media(prefers-reduced-motion:no-preference){
  .device:not([hidden]){animation:appear .18s ease-out}
 }
+.course-team { display:grid; align-items:center; grid-template-columns:minmax(0,.83fr) minmax(0,1.22fr); gap:22px 32px; margin:24px 0 28px; }
+.case-study .course-team figure { margin:0; }
+@media(max-width:740px) {
+  .course-team { grid-template-columns:1fr; gap:16px; }
+  .course-team figure { grid-row:2; width:min(100%,430px); justify-self:center; }
+}
 .report-evidence { display:grid; grid-template-columns:minmax(0,1fr) minmax(168px,25%); align-items:start; gap:28px; }
 .case-study .report-evidence figure { margin:0; }
 .reports li { grid-template-columns:105px 1fr; }

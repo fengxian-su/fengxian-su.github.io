@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const zh = document.documentElement?.lang === 'zh-Hans';
+  const tr = (en, cn) => zh ? cn : en;
   const byId = id => document.getElementById(id);
   const trial = byId('trial');
   const choices = document.querySelector('.choices');
@@ -38,6 +40,9 @@
     if(location.hash==='#ramp-view')chooseBuild(builds.length-1,false);
   });
   shortcuts(builds,index=>builds[index].click(),true);
+  const reading=location.search ? new URLSearchParams(location.search) : null;
+  const initial=reading?.get('prototype');
+  if (/^[12]$/.test(initial) && (!location.hash || location.hash==='#prototypes')) chooseBuild(Number(initial)-1,false);
   choices.hidden=false;
 
   // Frames 251, 267, 282, 296, 312 (zero-based) from one front-view recording.
@@ -45,11 +50,11 @@
   const transfer=byId('transfer'), poses=byId('poses');
   const views=Array.from(poses.querySelectorAll('button'));
   const descriptions=[
-    'The blue bar tilts down to the left. The left feet carry the weight and the right pair swings clear.',
-    'The bar is nearly level. In the model, the inner edges of the right feet touch down first.',
-    'The bar now tilts down to the right. Look at the gap under the left feet as they swing forward.',
-    'The bar comes level again. In the model, the left feet touch down before the right pair lifts.',
-    'The left feet carry the weight again. The walker has taken two steps since the first photo.'
+    tr('The blue bar tilts down to the left. The left feet carry the weight and the right pair swings clear.', '蓝色横杆向左下方倾斜。左侧双脚承重，右侧双脚腾空向前摆。'),
+    tr('The bar is nearly level. In the model, the inner edges of the right feet touch down first.', '横杆接近水平。按模型预测，右侧双脚的内缘最先触地。'),
+    tr('The bar now tilts down to the right. Look at the gap under the left feet as they swing forward.', '横杆向右下方倾斜。留意左侧双脚向前摆动时与坡面之间的空隙。'),
+    tr('The bar comes level again. In the model, the left feet touch down before the right pair lifts.', '横杆再次恢复水平。按模型预测，左侧双脚先触地，右侧双脚随后离地。'),
+    tr('The left feet carry the weight again. The walker has taken two steps since the first photo.', '左侧双脚再次承重。从第一张照片到现在，机器人走了两步。')
   ];
   let position=0;
   function inspect(i) {
@@ -76,7 +81,8 @@
     inspect((position+(dx<0?1:-1)+views.length)%views.length);
   },{passive:false});
   poses.hidden=false;
-  inspect(0);
+  const pose=reading?.get('pose');
+  inspect(location.hash==='#transfer' && /^[1-5]$/.test(pose) ? Number(pose)-1 : 0);
 
   // The 25 fps CAD export has its own clock, independent of both
   // the homepage edit and the amount of separation in the 3D viewer.
@@ -89,11 +95,11 @@
   let pending=null,highlight=null;
   function reflectFrame(frame) {
     slider.value=frame;
-    slider.setAttribute('aria-valuetext','Frame '+frame+' of '+frames);
+    slider.setAttribute('aria-valuetext',zh ? '第 '+frame+' / '+frames+' 帧' : 'Frame '+frame+' of '+frames);
   }
   function reflectPlayback() {
-    const label=film.error?'Retry':!film.paused&&!film.ended?'Pause':
-      Number(slider.value)===frames?'Replay':'Play';
+    const label=film.error?tr('Retry', '重试'):!film.paused&&!film.ended?tr('Pause', '暂停'):
+      Number(slider.value)===frames?tr('Replay', '重播'):tr('Play', '播放');
     if (play.textContent!==label) play.textContent=label;
     const selected=film.paused || film.error ? cues.find(button=>button.dataset.sample===String(slider.value)) : null;
     if (film.error && selected && film.getAttribute('poster')!==selected.dataset.poster) {
@@ -228,33 +234,33 @@
     large.addEventListener('error',confirmFigure);
     const reading={
       ramp:[
-        ['First steps','7.3° measured, 8° predicted',
-          'The first black dot marks the shallowest slope that sustained walking. The red curve starts at the minimum slope in my model.',
+        [tr('First steps', '起步坡度'),tr('7.3° measured, 8° predicted', '实测 7.3°，预测 8°'),
+          tr('The first black dot marks the shallowest slope that sustained walking. The red curve starts at the minimum slope in my model.', '第一个黑点对应样机能够持续行走的最小坡度。红线的起点是模型预测的最小坡度。'),
           [170,373,24,24],[192,435,24,24]],
-        ['Steeper ramp','About 13 cm/s measured, 9 predicted',
-          'At roughly 20°, the black dot sits above the red curve. The model assumes the feet roll without slipping. Sliding could explain some of the extra speed.',
+        [tr('Steeper ramp', '陡坡'),tr('About 13 cm/s measured, 9 predicted', '实测约 13 cm/s，预测约 9 cm/s'),
+          tr('At roughly 20°, the black dot sits above the red curve. The model assumes the feet roll without slipping. Sliding could explain some of the extra speed.', '坡度接近 20° 时，黑点高于红线。模型假设足底只滚动、不打滑。实际发生的滑动可能解释一部分速度差。'),
           [592,113,24,24],[592,287,24,24]],
       ],
       height:[
-        ['80 mm','14.3 cm/s on average',
-          'The five runs ranged from 13.5 to 15.2 cm/s. The model predicts about 10 cm/s, below all five measurements.',
+        ['80 mm',tr('14.3 cm/s on average', '平均 14.3 cm/s'),
+          tr('The five runs ranged from 13.5 to 15.2 cm/s. The model predicts about 10 cm/s, below all five measurements.', '五次试走的速度为 13.5–15.2 cm/s。模型预测约为 10 cm/s，低于五次实测值。'),
           [503.5,62,25,25],[503.5,224,25,25]],
-        ['90 mm','13.5 cm/s on average',
-          'The model still predicts about 10 cm/s. The measured mean fell, but the five runs ranged from 12.0 to 14.7 cm/s, overlapping the 80 mm results.',
+        ['90 mm',tr('13.5 cm/s on average', '平均 13.5 cm/s'),
+          tr('The model still predicts about 10 cm/s. The measured mean fell, but the five runs ranged from 12.0 to 14.7 cm/s, overlapping the 80 mm results.', '模型预测仍约为 10 cm/s。五次实测的平均速度降低了，但 12.0–14.7 cm/s 的范围与 80 mm 组有重叠。'),
           [585,90,25,25],[585,221,25,25]],
-        ['100 mm','No steady speed to plot',
-          'The test table records no walking at 100 mm. The ring marks the height on the axis. Only the model curve continues here.',
+        ['100 mm',tr('No steady speed to plot', '无法行走'),
+          tr('The test table records no walking at 100 mm. The ring marks the height on the axis. Only the model curve continues here.', '记录表中，髋高 100 mm 时样机无法行走。圆圈只标示横轴上的位置，此处仅有模型预测值。'),
           [666,661,37,19]],
       ],
       drawing:[
-        ['Rods','6 and 7 · Side links',
-          'Each rod joins a front leg to a rear leg. Both legs on the same side swing together.',
+        [tr('Rods', '连杆'),tr('6 and 7 · Side links', '6、7 · 同侧连杆'),
+          tr('Each rod joins a front leg to a rear leg. Both legs on the same side swing together.', '每根连杆将同侧的前腿与后腿相连，让它们一起摆动。'),
           [253,131,168,23,-28],[366,211,169,24,-28]],
-        ['Axles','214 · Height adjustment',
-          'Moving the axles to another set of holes raises or lowers the frame. This is how we changed the height in the speed tests.',
+        [tr('Axles', '转轴'),tr('214 · Height adjustment', '214 · 调节高度'),
+          tr('Moving the axles to another set of holes raises or lowers the frame. This is how we changed the height in the speed tests.', '将转轴装入不同的孔位即可升降机架。测速时，我们用这种方式改变髋高。'),
           [827,149,23,87,-14]],
-        ['Sole','221 and 222 · Two levels',
-          'The lower arc touches down first. As the walker tips sideways, the second arc meets the ramp.',
+        [tr('Sole', '足底'),tr('221 and 222 · Two levels', '221、222 · 双层弧面'),
+          tr('The lower arc touches down first. As the walker tips sideways, the second arc meets the ramp.', '下层弧面先接触坡面。机身向一侧倾斜时，另一层弧面也随之触地。'),
           [887,330,101,45,-19]],
       ],
     };
@@ -286,10 +292,10 @@
       large.alt=img.alt;
       confirmFigure();
       box.querySelector('a').href=link.href;
-      byId('figure-name').textContent=['Speed vs. ramp angle','Speed vs. frame height'][index] || 'Walker and foot geometry';
-      byId('figure-key').textContent=index<0 ? 'Patent drawings · Figures 1 and 4'
-        : index===0 ? 'Black dots show measured speed in cm/s. Red shows the no-slip model. The horizontal axis gives ramp angle in degrees.'
-        : 'Black dots show speed in cm/s versus frame height in mm. Red shows the report’s no-slip model. The trial table uses a 105 mm foot radius.';
+      byId('figure-name').textContent=[tr('Speed vs. ramp angle', '速度与坡度'),tr('Speed vs. frame height', '速度与髋高')][index] || tr('Walker and foot geometry', '步行机构和足底结构');
+      byId('figure-key').textContent=index<0 ? tr('Patent drawings · Figures 1 and 4', '专利附图 · 图 1 和图 4')
+        : index===0 ? tr('Black dots show measured speed in cm/s. Red shows the no-slip model. The horizontal axis gives ramp angle in degrees.', '横轴表示坡度（°）。黑点是实测速度（cm/s），红线是足底无滑动时模型给出的速度。')
+        : tr('Black dots show speed in cm/s versus frame height in mm. Red shows the report’s no-slip model. The trial table uses a 105 mm foot radius.', '横轴表示髋高（mm），纵轴表示速度（cm/s）。黑点是实测值，红线是无滑动模型预测值。试验中足底半径为 105 mm。');
       buttons=reading[current].map((entry,i)=>{
         const b=document.createElement('button');
         b.type='button';
@@ -301,7 +307,7 @@
       options.replaceChildren(...buttons);
       inspectFeature(0);
       toggle.hidden=index<0;
-      toggle.textContent=index===0 ? 'Frame height →' : '← Ramp angle';
+      toggle.textContent=index===0 ? tr('Frame height →', '髋高 →') : tr('← Ramp angle', '← 坡度');
       if (!box.open) box.showModal();
       box.scrollTop=0;
     }

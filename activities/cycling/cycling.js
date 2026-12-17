@@ -14,11 +14,14 @@
   function picker(group, onChoose, swipeArea) {
     const buttons = list('button',group);
     let current = 0;
-    function select(index, save=true) {
-      if (!buttons[index]) return;
+    function mark(index) {
       current = index;
       buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(index === i)));
-      onChoose(buttons[index],index,save);
+    }
+    function select(index, save=true, detail) {
+      if (!buttons[index]) return;
+      mark(index);
+      onChoose(buttons[index],index,save,detail);
     }
     buttons.forEach((button,index)=>{
       button.addEventListener('click',()=>select(index));
@@ -59,7 +62,7 @@
     group.hidden=false;
     // The lead photograph can change without reordering the album or its links.
     select(Math.max(0, buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')),false);
-    return {buttons,select,index:()=>current};
+    return {buttons,select,mark,index:()=>current};
   }
 
   const racing=byId('racing');
@@ -112,7 +115,15 @@
   one('.route-line',map).after(trace);
   const coastPicks=one('.waypoints',hainan);
   const coastPhotos=list('button',coastPicks).map(b=>byId(idOf(b)));
-  const coast=picker(coastPicks,(_,index,save)=>{
+  const days=list('.shot',hainan);
+  const dayGroup=days.map(shot=>coastPhotos.indexOf(shot.closest('.route-photo')));
+  const dayPicks=one('.island-days',hainan);
+  let diary;
+  const coast=picker(coastPicks,(_,index,save,requested)=>{
+    const day=dayGroup[requested]===index ? requested : dayGroup.indexOf(index);
+    days.forEach((shot,i)=>{shot.hidden=i!==day;});
+    one('figcaption',coastPhotos[index]).textContent=days[day].dataset.caption;
+    diary?.mark(day);
     coastPhotos.forEach((photo,i)=>{photo.hidden=i!==index;});
     map.classList.toggle('focused',index!==0);
     anchors.forEach((dot,i)=>{
@@ -126,35 +137,26 @@
       trace.setAttribute('d','M'+vertices.concat(vertices[0]).slice(from,to+1).join('L'));
     }
     if (save) remember(index ? coastPhotos[index].id : hainan.id);
-  },hainan);
+  });
+  diary=picker(dayPicks,(_,day,save)=>coast.select(dayGroup[day],save,day),hainan);
 
-  // Focus one of five gates on the original collage. Use distinct anchors
-  // for the two universities in Shanghai even though they share a map dot.
+  // The overview and the five full-size campus photos share one album.
+  // The two universities in Shanghai have distinct links and one map dot.
   const frame=one('#campus-photo',shanghai);
-  const windowLink=one('.shot',frame);
+  const gates=list('.shot',shanghai);
   const campusMap=one('.route',shanghai);
   const stops=list('.stops circle',campusMap);
   const labels=list('.labels text',campusMap);
   const campusPicks=one('.waypoints',shanghai);
   const campus=picker(campusPicks,(button,index,save)=>{
-    const region=button.dataset.box, label=button.dataset.label;
-    windowLink.classList.toggle('cropped',Boolean(region));
-    if(region){
-      const [x,y,w,h]=region.split(' ').map(Number);
-      windowLink.style.setProperty('--ratio',String(w/h));
-      windowLink.style.setProperty('--w',123000/w+'%');
-      windowLink.style.setProperty('--left',-100*x/w+'%');
-      windowLink.style.setProperty('--top',-100*y/h+'%');
-    }
-    one('figcaption',frame).textContent=label;
-    windowLink.setAttribute('aria-label',label+' Open the full collage.');
-    windowLink.dataset.caption=region ? button.dataset.position+' · '+label : label;
+    gates.forEach((shot,i)=>{shot.hidden=i!==index;});
+    one('figcaption',frame).textContent=gates[index].dataset.caption;
     stops.forEach((dot,i)=>{
       const selected=String(i)===button.dataset.stop;
       dot.classList.toggle('marked',selected);
       labels[i].classList.toggle('marked',selected);
     });
-    campusMap.classList.toggle('focused',Boolean(region));
+    campusMap.classList.toggle('focused',index>0);
     if(save) remember(button.id || shanghai.id);
   },shanghai);
   const trip=picker(routeGroup,(button,index,save)=>{
@@ -194,7 +196,7 @@
     route.classList.add('pickable');
   }
   mapPicks(map,31,coastPicks,i=>{
-    coast.select(coastIndex(i));
+    diary.select([0,2,4,6,7][i]);
     return coastPhotos[coast.index()];
   });
   mapPicks(campusMap,54,campusPicks,i=>{
@@ -202,6 +204,7 @@
     return frame;
   });
 
+  let destination=null, activeHash;
   function reveal() {
     const id=location.hash.slice(1);
     if(!id)return;
@@ -215,7 +218,12 @@
     } else if(design>=0){
       kit.select(design,false); anchor=byId('summer'); photoControls=kitPicks;
     } else if(photo>=0 || id===hainan.id){
-      trip.select(0,false); coast.select(Math.max(0,photo),false); anchor=byId('rides');
+      trip.select(0,false);
+      const day=location.search ? new URLSearchParams(location.search).get('day') : null;
+      const expanded=!destination && /^[1-8]$/.test(day) && dayGroup[+day]===photo
+        ? Number(day) : days.indexOf(destination);
+      coast.select(Math.max(0,photo),false,expanded);
+      anchor=byId('rides');
       if (photo>=0) photoControls=coastPicks;
     } else if(gate>=0 || id===frame.id || id===shanghai.id) {
       trip.select(1,false); campus.select(Math.max(0,gate),false); anchor=byId('rides');
@@ -250,7 +258,7 @@
   // Only keys from this page are accepted, never a URL from the query.
   const photoLinks=new Map();
   const keyOf=shot=>shot.dataset.photo || shot.id;
-  let destination=null, activeHash;
+
   function address(shot,id){
     const url=new URL(location.href);
     if(shot){
@@ -280,12 +288,13 @@
         id=kit.buttons[index].id;
       } else if(collection===hainan){
         trip.select(0,false);
-        const point=coastPhotos.indexOf(shot.closest('.route-photo'));
-        coast.select(point,false);
+        const point=dayGroup[index];
+        diary.select(index,false);
         id=point?coastPhotos[point].id:hainan.id;
       } else if(collection===shanghai){
         trip.select(1,false);
-        id=campus.buttons[campus.index()].id || shanghai.id;
+        campus.select(index,false);
+        id=campus.buttons[index].id || shanghai.id;
       }
       address(shot,id);
       activeHash=location.hash;
@@ -310,18 +319,17 @@
   });
   function openLinkedPhoto(){
     const values=new URL(location.href).searchParams.getAll('photo');
-    const shot=values.length===1 && photoLinks.get(values[0]);
+    let shot=values.length===1 && photoLinks.get(values[0]);
+    // Older links identify a single photo by the overview key plus its gate.
+    if(shot===gates[0]){
+      const gate=campus.buttons.findIndex(b=>b.id===location.hash.slice(1));
+      if(gate>0)shot=gates[gate];
+    }
     if(viewer.open && shot===destination && activeHash===location.hash)return;
     if(viewer.open){
       // History navigation owns the landing position and the address.
       destination=null;
       viewer.close();
-    }
-    // The five gates are crops of one shared original. On history traversal
-    // the fragment can change before hashchange has updated its caption.
-    if(shot===windowLink){
-      const gate=campus.buttons.findIndex(button=>button.id===location.hash.slice(1));
-      campus.select(Math.max(0,gate),false);
     }
     if(shot)shot.click();
   }

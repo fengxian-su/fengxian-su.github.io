@@ -31,7 +31,9 @@
   list.className='chapter-list';
   trigger.append(label);
   menu.append(trigger,list);
-  bar.insertBefore(menu,bar.lastElementChild);
+  // Keep the return link first. The simulation gallery also links back to
+  // its project on the right, while regular articles have a single link.
+  bar.insertBefore(menu,bar.children[1] ?? null);
   const links = [[main.id,'Back to top'],...parts].map(([id,title])=>{
     const link=document.createElement('a');
     link.href='#'+id;
@@ -63,8 +65,9 @@
     selected?.link.removeAttribute('aria-current');
     chosen.link.setAttribute('aria-current','location');
     selected=chosen;
-    label.textContent=selected===links[0]?'On this page':selected.title;
-    trigger.setAttribute('aria-label',selected===links[0]?'On this page':'On this page · '+selected.title);
+    const title='On this page';
+    label.textContent=selected===links[0]?title:selected.title;
+    trigger.setAttribute('aria-label',selected===links[0]?title:title+' · '+selected.title);
   }
   function update(){
     if (!pending){pending=true;requestAnimationFrame(refresh);}

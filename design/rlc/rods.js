@@ -1,6 +1,8 @@
 // The two experiments share the slider and the signed results tables below.
 // Only the sweep is used here. The resonance dial has its own pilot readings.
 (() => {
+  const zh = document.documentElement?.lang === 'zh-Hans';
+  const tr = (en, cn) => zh ? cn : en;
   const root = document.querySelector('.rod-pair');
   const slider = document.querySelector('#frequency');
   const tables = Array.from(document.querySelectorAll('.tables table'));
@@ -23,7 +25,7 @@
     control.value=slider.value;
     const column=Number(root.querySelector('input:checked').value);
     root.querySelector('.rod-settings span').textContent = column===3
-      ? 'Estimated from both readings' : 'Compared with the empty coil';
+      ? tr('Estimated from both readings', '结合两项读数估计') : tr('Compared with the empty coil', '与空线圈相比');
     const units=['','mH','Ω','MS/m'];
     const digits=column===1 ? 2 : 1;
     const limit=[0,7,20,30][column];
@@ -33,10 +35,10 @@
       bar.querySelector('b').textContent=values[j].toFixed(digits)+' '+units[column];
     });
     note.textContent=column===3
-      ? 'The alloy’s estimated conductivity is '+(values[0]/values[1]).toFixed(2)+' times that of brass.'
+      ? tr('The alloy’s estimated conductivity is ', '铝合金的估算电导率是黄铜的 ')+(values[0]/values[1]).toFixed(2)+tr(' times that of brass.', ' 倍。')
       : column===2
-        ? 'Brass raises the coil’s resistance by '+(values[1]-values[0]).toFixed(1)+' Ω more.'
-        : 'The alloy reduces the coil’s inductance by '+(values[0]-values[1]).toFixed(2)+' mH more.';
+        ? tr('Brass raises the coil’s resistance by ', '黄铜引起的电阻增量比铝合金大 ')+(values[1]-values[0]).toFixed(1)+tr(' Ω more.', ' Ω。')
+        : tr('The alloy reduces the coil’s inductance by ', '铝合金引起的电感降幅比黄铜大 ')+(values[0]-values[1]).toFixed(2)+tr(' mH more.', ' mH。');
   }
   root.querySelector('fieldset').addEventListener('change',draw);
   control.addEventListener('change',()=>{

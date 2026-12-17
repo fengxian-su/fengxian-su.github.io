@@ -1,5 +1,6 @@
 // Gallery pictures keep their ordinary links when dialogs are unavailable.
 (() => {
+  const ui = (en, cn) => document.documentElement?.lang === 'zh-Hans' ? cn : en;
   const box = document.querySelector('.viewer');
   if (!box?.showModal) return;
   const get = selector => box.querySelector(selector);
@@ -35,8 +36,20 @@
     // The fallback object-fit layout may still deliver a click in a gutter,
     // as can an early tap that was queued before the photo dimensions arrived.
     if (x < left - .5 || x > w - left + .5 || y < top - .5 || y > h - top + .5) return null;
-    // At most 4× for a paper, where small labels benefit from native pixels.
-    const width = 2.5*fit;
+    // Zoom a two-page notice into the English entry instead of the gutter.
+    // Clicking a specific part of a document always keeps that point under the cursor.
+    const anchor = group[index]?.dataset?.pairFocus?.split(',').map(Number);
+    const width = anchor ? Math.max(2*fit, Math.min(2100, 5*fit)) : 2.5*fit;
+    if (anchor && point?.sheet) {
+      // A phone shows two full-width pages stacked on top of each other.
+      // Take the chosen part into the viewer without shrinking the text.
+      const [u,v] = point.sheet;
+      return {width, left:Math.max(0,u*width-w/2), top:Math.max(0,v*width/ratio-h/2)};
+    }
+    if (!point && anchor?.length === 2 && anchor.every(Number.isFinite)) {
+      return {width, left:Math.max(0,anchor[0]*width-w/2),
+                     top:Math.max(0,anchor[1]*width/ratio-h/2)};
+    }
     const scale = width / fit;
     return {width, left:Math.max(0, (x-left)*scale-x), top:Math.max(0, (y-top)*scale-y)};
   }
@@ -47,16 +60,16 @@
       // A tap on the control before the large image arrives should still work.
       if (!photo.complete) {
         pendingZoom = {point};
-        zoom.setAttribute('aria-label','Cancel zoom while loading');
-        zoom.title = 'Cancel zoom';
+        zoom.setAttribute('aria-label',ui('Cancel zoom while loading','加载时取消放大'));
+        zoom.title = ui('Cancel zoom','取消放大');
       }
       return;
     }
     const target = on ? zoomTarget(point) : null;
     zoomed = Boolean(target);
-    const fitLabel = 'Fit photo';
-    zoom.setAttribute('aria-label', zoomed ? fitLabel : 'Zoom in');
-    zoom.title = zoomed ? fitLabel+' (−)' : 'Zoom in (+)';
+    const fitLabel = ui('Fit photo','适应窗口');
+    zoom.setAttribute('aria-label', zoomed ? fitLabel : ui('Zoom in','放大'));
+    zoom.title = zoomed ? fitLabel+' (−)' : ui('Zoom in (+)','放大（+）');
     media.classList.toggle('magnified', zoomed);
     if (!zoomed) {
       surface.style.width = '';
@@ -77,12 +90,12 @@
   function setAnimation(on) {
     const item = group[index];
     animating = Boolean(still && on);
-    photo.src = on || !still ? item.href : still;
+    photo.src = on || !still ? (item.dataset?.src || item.href) : still;
     media.setAttribute('aria-busy',String(photo.complete===false));
     if (!still && document.activeElement===motion) next.focus({preventScroll:true});
     motion.hidden = !still;
-    motion.textContent = on ? 'Still' : 'Play';
-    motion.setAttribute('aria-label', on ? 'Show first frame' : 'Play animation');
+    motion.textContent = on ? ui('Still','静帧') : ui('Play','播放');
+    motion.setAttribute('aria-label', on ? ui('Show first frame','显示首帧') : ui('Play animation','播放动画'));
   }
   motion.addEventListener('click', () => {
     if (!still || !box.open) return;
@@ -128,7 +141,12 @@
     still = item.querySelector('picture source')?.getAttribute('srcset') || '';
     // A previous request can finish after the reader has already moved on.
     const current=photo;
-    const caption = item.dataset?.caption?.trim() || item.closest('figure')?.querySelector('figcaption')?.textContent || original.alt;
+    const plate = item.dataset?.figure;
+    if (plate) {
+      const tag = item.dataset.ids.includes(' ') ? 'Figs. ' : 'Fig. ';
+      get('#viewer-title').textContent = 'Combustion and Flame · ' + tag + item.dataset.label;
+    }
+    const caption = plate ? '' : item.dataset?.caption?.trim() || item.closest('figure')?.querySelector('figcaption')?.textContent || original.alt;
     current.addEventListener('load',()=>{
       if (current!==photo || !box.open) return;
       clearFailure();
@@ -150,12 +168,12 @@
       magnify(false);
       failed = true;
       media.setAttribute('aria-busy','false');
-      media.setAttribute('data-unavailable',original.alt && original.alt!==caption ? original.alt : 'Select to retry');
+      media.setAttribute('data-unavailable',original.alt && original.alt!==caption ? original.alt : ui('Select to retry','点按重试'));
       zoom.setAttribute('data-retry','');
       zoom.removeAttribute('aria-keyshortcuts');
-      zoom.title = 'Retry loading photo';
+      zoom.title = ui('Retry loading photo','重新加载照片');
       zoom.setAttribute('aria-label',zoom.title);
-      note.textContent='Photo unavailable. '+caption;
+      note.textContent=ui('Photo unavailable. ','照片未能加载。')+caption;
     });
     setAnimation(play ?? (!paused.has(item) && !preference.matches && !limited()));
     photo.loading = 'eager';
@@ -178,9 +196,13 @@
     ignoreClick = false;
     // Switching between the still and animation should not re-announce the caption.
     if (note.textContent!==caption) note.textContent=caption;
-    get('.original').href = item.href;
+    const source = item.dataset?.printSource;
+    const originalLink = get('.original');
+    originalLink.href = source || item.dataset?.src || item.href;
+    originalLink.textContent = source ? ui('Original ↗','原件 ↗') : ui('Full size ↗','原图 ↗');
+    originalLink.setAttribute('aria-label', source ? ui('Open the original Chinese document in a new tab','在新标签页中打开中文原件') : ui('Open full image in a new tab','在新标签页中打开原图'));
     count.textContent = (index + 1) + ' / ' + group.length;
-    media.setAttribute('aria-label','Photo '+(index+1)+' of '+group.length);
+    media.setAttribute('aria-label',ui('Photo ','照片 ')+(index+1)+ui(' of ',' / ')+group.length);
     previous.hidden = next.hidden = count.hidden = group.length < 2;
     if (document.hidden) return;
     if (box.open && document.activeElement && box.contains(document.activeElement)) {
@@ -194,7 +216,33 @@
     region.dispatchEvent(new CustomEvent('photochange', {detail: {index}}));
   }
 
+  // Keep the summary as a disclosure. Only the expanded paper figure opens the viewer.
+  for (const figure of document.querySelectorAll('.pub-preview figure')) {
+    const image = figure.querySelector('img[data-figure]');
+    if (!image) continue;
+    const link = document.createElement('a');
+    link.href = image.src;
+    link.className = 'paper-image';
+    link.setAttribute('data-view', '');
+    link.title = 'Enlarge figure';
+    figure.setAttribute('data-collection', image.dataset.figure);
+    image.replaceWith(link);
+    link.append(image);
+  }
   const links = Array.from(document.querySelectorAll('[data-zoom], .honor-media a, a[data-view], a[data-zoom-photo]'));
+  function stackedPoint(link,event) {
+    if (!link.dataset?.pairFocus || !event?.detail || !Number.isFinite(event.clientX) ||
+        !Number.isFinite(event.clientY)) return;
+    const paper = link.querySelector('.bilingual-sheet')?.getBoundingClientRect();
+    if (!paper?.width) return;
+    const spread = link.querySelector('img').getBoundingClientRect();
+    if (!spread.height || spread.width <= paper.width * 1.5) return;
+    const x = event.clientX - paper.left;
+    const lower = event.clientY >= paper.bottom - spread.height;
+    const y = event.clientY - (lower ? paper.bottom - spread.height : spread.top);
+    if (x < 0 || x > paper.width || y < 0 || y > spread.height) return;
+    return {sheet:[((lower ? spread.width-paper.width : 0)+x)/spread.width, y/spread.height]};
+  }
   function openPhoto(link, e) {
     const collection = link.closest('[data-collection]');
     const area = collection || link.closest('.honor-media, .album, .ride-grid');
@@ -204,6 +252,7 @@
     const selector = cover ? '.thumbs [data-caption]' : collection ? 'a[data-view], a[data-zoom-photo]' : 'figure a';
     const items = Array.from(area.querySelectorAll(selector)).filter(a => a.querySelector('img'));
     if (!items.includes(target)) return;
+    const focus = stackedPoint(target,e);
     e?.preventDefault();
     trigger = link;
     region = area;
@@ -213,7 +262,7 @@
     box.setAttribute('data-gallery',target.closest('.honor-media') ? 'award' : '');
     get('#viewer-title').textContent = collection?.dataset.collection
       || section?.querySelector('h3, .honor-title')?.textContent.trim()
-      || 'Cycling';
+      || ui('Cycling','骑行');
     show(true);
     // Touch activation need not focus its link. Explicitly pause just the
     // rotating album, without mutating a route fragment or a static gallery.
@@ -221,7 +270,21 @@
       area.dispatchEvent(new CustomEvent('photochange',{detail:{index}}));
     }
     box.showModal();
+    if (focus) magnify(true,focus);
   }
+  // The paper strip uses buttons to switch plates without navigating away.
+  // Share zoom, panning and keyboard navigation with the other full-size images.
+  document.addEventListener('cnfopen', event => {
+    if (box.open) return;
+    region = event.target;
+    group = Array.from(region.querySelectorAll('[data-figure]'));
+    index = event.detail.index;
+    trigger = event.detail.trigger;
+    box.setAttribute('data-gallery','cnf');
+    show(false);
+    box.showModal();
+    event.preventDefault();
+  });
   function followsHere(e) {
     return !(e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button > 0);
   }

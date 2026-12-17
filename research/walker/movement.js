@@ -2,6 +2,8 @@
 // coordinates. No footage from a different trial is synchronized to this plot.
 (() => {
   'use strict';
+  const zh = document.documentElement?.lang === 'zh-Hans';
+  const tr = (en, cn) => zh ? cn : en;
   const el=id=>document.getElementById(id);
   const plot=el('profile'), control=el('sample'), player=el('replay');
   const runButton=el('run-view'), cycleButton=el('cycle-view');
@@ -43,7 +45,7 @@
       pathBottom=topY+h;
       px=i=>tx(samples[i].t);
       py=i=>pathBottom-samples[i].x*h/65;
-      label(left,21,'Travel (cm)','start',blue);
+      label(left,21,tr('Travel (cm)', '前进距离 (cm)'),'start',blue);
       for(const tick of [0,20,40,60]) {
         const y=pathBottom-tick*h/65;
         line(left,y,right,y);
@@ -57,8 +59,8 @@
       pathBottom=topY+2.9*scale;
       px=i=>base+samples[i].x*scale;
       py=i=>pathBottom-samples[i].y*scale;
-      label(left,18,'Marker path (cm)','start',blue);
-      label(right,18,'⅛ speed','end');
+      label(left,18,tr('Marker path (cm)', '标记点轨迹 (cm)'),'start',blue);
+      label(right,18,tr('⅛ speed', '⅛ 倍速'),'end');
       for(const tick of [0,1,2]) {
         const y=pathBottom-tick*scale;
         line(base,y,base+3.8*scale,y);
@@ -94,7 +96,7 @@
     pv=v=>bottom-(v+8)*h/28;
     plot.setAttribute('viewBox','0 0 '+width+' '+(bottom+36));
     plot.setAttribute('height',bottom+36);
-    label(left,next-15,'Forward velocity (cm/s)','start',ochre);
+    label(left,next-15,tr('Forward velocity (cm/s)', '前进速度 (cm/s)'),'start',ochre);
     for(const tick of [-5,0,10,20]) {
       line(left,pv(tick),right,pv(tick),tick===0?'#91a4af':rule);
       label(left-7,pv(tick)+4,tick,'end');
@@ -123,11 +125,12 @@
     el('frame').textContent=(i+1)+' / '+samples.length;
     const within=cycle<0?'':'Cycle '+(cycle+1)+', frame '+(i+1)+' of '+samples.length+'. ';
     const speed=s.v===null?'velocity unavailable':'velocity '+velocity;
-    control.setAttribute('aria-valuetext',within+'Sample '+(first+i+1)+' of '+walkerTrace.length+', elapsed '+time+', travel '+distance+', '+speed);
+    const positionZh=cycle<0?'':'第 '+(cycle+1)+' 周期，第 '+(i+1)+' / '+samples.length+' 帧。';
+    control.setAttribute('aria-valuetext',zh ? positionZh+'第 '+(first+i+1)+' / '+walkerTrace.length+' 个采样点，经过 '+time+'，前进 '+distance+'，'+(s.v===null?'未测得速度':'速度 '+velocity) : within+'Sample '+(first+i+1)+' of '+walkerTrace.length+', elapsed '+time+', travel '+distance+', '+speed);
   }
   function pause() {
     playing=false;cancelAnimationFrame(request);
-    player.textContent=cycle<0?'Play trace':'Play cycle';
+    player.textContent=cycle<0?tr('Play trace', '播放轨迹'):tr('Play cycle', '播放本周期');
   }
   function choose(which,offset=0) {
     const original=(first||0)+Number(control.value);
@@ -149,12 +152,14 @@
     control.value=cycle<0?original:Math.min(last,offset);
     if(cycle>=0) {
       el('cycle-count').textContent=(cycle+1)+' / '+count;
-      const net=samples[last].x.toFixed(2)+' cm in '+duration.toFixed(2)+' s';
+      const net=zh ? duration.toFixed(2)+' 秒内前进 '+samples[last].x.toFixed(2)+' cm' : samples[last].x.toFixed(2)+' cm in '+duration.toFixed(2)+' s';
       const min=Math.min(...samples.map(s=>s.v));
-      const detail=min<-.1?' The lowest forward velocity was '+min.toFixed(2)+' cm/s.':'';
-      note.textContent='From one low point in the recorded y coordinate to the next, the marker advanced '+net+'.'+detail+
+      const detail=min<-.1&&zh?'最低前进速度为 '+min.toFixed(2)+' cm/s。':min<-.1?' The lowest forward velocity was '+min.toFixed(2)+' cm/s.':'';
+      note.textContent=zh?'从标记点的一个最低点到下一个最低点，标记点在 '+net+'。'+detail+'点选图中的圆点查看对应帧。虚线表示本周期的平均速度。':
+        'From one low point in the recorded y coordinate to the next, the marker advanced '+net+'.'+detail+
         ' Tap a dot to inspect that frame. The dashed line shows the cycle average.';
-      plot.setAttribute('aria-label','Recorded marker path and forward velocity. Cycle '+(cycle+1)+' of '+count+', '+net+'.'+detail);
+      plot.setAttribute('aria-label',zh?'标记点实测轨迹与前进速度，第 '+(cycle+1)+' / '+count+' 周期，'+net+'。'+detail:
+        'Recorded marker path and forward velocity. Cycle '+(cycle+1)+' of '+count+', '+net+'.'+detail);
     } else {
       note.textContent=runNote;
       plot.setAttribute('aria-label',description);
@@ -175,7 +180,7 @@
     if(playing){pause();return;}
     if(Number(control.value)===last){control.value=0;update();}
     start=performance.now()-samples[Number(control.value)].t*(cycle<0?1000:8000);
-    playing=true;player.textContent='Pause';
+    playing=true;player.textContent=tr('Pause', '暂停');
     request=requestAnimationFrame(advance);
   });
   function select(e) {
@@ -243,4 +248,14 @@
   });
   window.addEventListener('hashchange',reveal);
   reveal();
+  if (location.hash==='#motion-data' && location.search) {
+    const q=new URLSearchParams(location.search), c=q.get('cycle'), sample=q.get('sample');
+    if (/^\d{1,2}$/.test(c) && +c<=count && /^\d{1,3}$/.test(sample)) {
+      const end=+c===0 ? walkerTrace.length-1 : troughs[+c]-troughs[+c-1];
+      if (+sample<=end) {
+        if (+c===0) control.value=sample;
+        choose(+c-1,+sample);
+      }
+    }
+  }
 })();

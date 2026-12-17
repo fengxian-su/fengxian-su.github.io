@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const zh = document.documentElement?.lang === 'zh-Hans';
+  const tr = (en, cn) => zh ? cn : en;
   const $ = selector => document.querySelector(selector);
   const group = selector => Array.from(document.querySelectorAll(selector));
   function select(buttons, chosen) {
@@ -41,18 +43,18 @@
   const failureMessage = status.textContent;
   const frameCount = Number(duration) * fps;
   const moments = [
-    [[7, 'Level', 'Look for faint vertical bands just to the right of the source.'],
-     [68, 'Slight tilt', 'As the source tilts, the bands turn with it.'],
-     [108, 'Steeper tilt', 'Compare the angle of the bands with the face of the source on the left.']],
-    [[224, 'Approach', 'Follow the tip of the wick as the candle approaches the source.'],
-     [276, 'Bent flame', 'The flame bends to the right, away from the source.'],
-     [379, 'Bare wick', 'The wick is still visible, but the bright flame above it is gone.']],
-    [[390, 'At the rim', 'The base of the flame touches the burner rim.'],
-     [559, 'Lift-off', 'Watch the base of the flame pull away from the left side of the rim.'],
-     [574, 'Flame out', 'The flame has gone out. The burner has stayed in place.']],
-    [[608, 'Blue cap', 'Look for a blue glow on one side of the droplet.'],
-     [705, 'Fading cap', 'The glow fades while the drop stays in place.'],
-     [742, 'Fuel remains', 'The flame is gone, but liquid fuel remains on the support.']]
+    [[7, tr('Level', '水平放置'), tr('Look for faint vertical bands just to the right of the source.', '看左侧声源右方的竖直条纹。')],
+     [68, tr('Slight tilt', '小角度倾斜'), tr('As the source tilts, the bands turn with it.', '声源偏转时，条纹也随之转动。')],
+     [108, tr('Steeper tilt', '大角度倾斜'), tr('Compare the angle of the bands with the face of the source on the left.', '对比条纹方向和左侧声源端面的倾角。')]],
+    [[224, tr('Approach', '逐渐靠近'), tr('Follow the tip of the wick as the candle approaches the source.', '蜡烛靠近声源时，请留意烛芯尖端。')],
+     [276, tr('Bent flame', '火焰偏转'), tr('The flame bends to the right, away from the source.', '火焰向右弯曲，偏离声源。')],
+     [379, tr('Bare wick', '只剩烛芯'), tr('The wick is still visible, but the bright flame above it is gone.', '烛芯仍然可见，上方明亮的火焰已经消失。')]],
+    [[390, tr('At the rim', '贴近喷口'), tr('The base of the flame touches the burner rim.', '火焰底部紧贴燃烧器边缘。')],
+     [559, tr('Lift-off', '火焰抬升'), tr('Watch the base of the flame pull away from the left side of the rim.', '观察火焰根部如何脱离喷口左边缘。')],
+     [574, tr('Flame out', '火焰熄灭'), tr('The flame has gone out. The burner has stayed in place.', '火焰已经熄灭，燃烧器的位置没有变化。')]],
+    [[608, tr('Blue cap', '蓝色火焰帽'), tr('Look for a blue glow on one side of the droplet.', '留意液滴一侧的蓝色火焰。')],
+     [705, tr('Fading cap', '逐渐变暗'), tr('The glow fades while the drop stays in place.', '液滴保持原位，蓝光逐渐变暗。')],
+     [742, tr('Fuel remains', '燃料仍在'), tr('The flame is gone, but liquid fuel remains on the support.', '火焰消失后，支架上还有液态燃料。')]]
   ];
   const stillFrames = moments.flat().map(([frame]) => frame);
   const sceneAt = time => chapters.filter(button => Number(button.dataset.start) <= time).pop();
@@ -67,7 +69,7 @@
   const clipboard = ['http:', 'https:'].includes(location.protocol) && window.navigator?.clipboard;
   let canCopy = Boolean(clipboard?.writeText);
   function labelLink() {
-    const label = canCopy ? 'Copy frame link' : 'Open frame ' + (activeMoment[0] + 1) + ' ↗';
+    const label = canCopy ? tr('Copy frame link', '复制此帧链接') : zh ? '打开第 ' + (activeMoment[0] + 1) + ' 帧 ↗' : 'Open frame ' + (activeMoment[0] + 1) + ' ↗';
     if (frameLink.textContent !== label) frameLink.textContent = label;
   }
   function updateMoment(scene) {
@@ -93,7 +95,7 @@
     try {
       await clipboard.writeText(frameLink.href);
       if (selected !== activeMoment) return;
-      frameLink.textContent = 'Frame link copied';
+      frameLink.textContent = tr('Frame link copied', '已复制此帧链接');
       window.setTimeout(() => { if (selected === activeMoment) labelLink(); }, 1800);
     } catch {
       // Retain a normal link for long-press, context menus and a new tab.
@@ -118,7 +120,7 @@
     retrying = false;
     seek.max = on ? String(stillFrames.length - 1) : duration;
     seek.step = on ? '1' : timeStep;
-    seek.setAttribute('aria-label', on ? 'Available still' : timeLabel);
+    seek.setAttribute('aria-label', on ? tr('Available still', '可用关键帧') : timeLabel);
     status.hidden = !on;
     if (on) status.textContent = failureMessage;
     labelGuide();
@@ -169,8 +171,8 @@
   function labelGuide() {
     const firstFrame = !board.hidden || stillOnly;
     panel.setAttribute('data-view', firstFrame ? 'stills' : 'film');
-    guideLabel.textContent = !sheet.hidden ? 'Choose a still to enlarge' :
-      (firstFrame ? 'First still of each scene' : 'Choose a scene');
+    guideLabel.textContent = !sheet.hidden ? tr('Choose a still to enlarge', '选取关键帧放大查看') :
+      (firstFrame ? tr('First still of each scene', '各段首张关键帧') : tr('Choose a scene', '选择一段实验'));
   }
   function setBoardVisible(open) {
     board.hidden = !open;
@@ -204,14 +206,15 @@
   }
   function updateBoard(scene) {
     const frame = currentFrame();
-    const label = 'Film frame ' + (frame + 1) + ' / ' + frameCount;
+    const label = tr('Film frame ', '视频帧 ') + (frame + 1) + ' / ' + frameCount;
     if (counter.textContent !== label) counter.textContent = label;
-    const unit = stillOnly ? 'available still' : 'film frame';
-    if (next.getAttribute('aria-label') !== 'Next ' + unit) {
-      previous.setAttribute('aria-label', 'Previous ' + unit);
-      previous.setAttribute('title', 'Previous ' + unit + ' (,)');
-      next.setAttribute('aria-label', 'Next ' + unit);
-      next.setAttribute('title', 'Next ' + unit + ' (.)');
+    const unit = zh ? (stillOnly ? '张关键帧' : '帧') : (stillOnly ? 'available still' : 'film frame');
+    const prevLabel=(zh?'上一':'Previous ')+unit, nextLabel=(zh?'下一':'Next ')+unit;
+    if (next.getAttribute('aria-label') !== nextLabel) {
+      previous.setAttribute('aria-label', prevLabel);
+      previous.setAttribute('title', prevLabel + ' (,)');
+      next.setAttribute('aria-label', nextLabel);
+      next.setAttribute('title', nextLabel + ' (.)');
     }
     setBoundary(previous, frame <= (stillOnly ? stillFrames[0] : 0));
     setBoundary(next, frame >= (stillOnly ? stillFrames[stillFrames.length - 1] : frameCount - 1));
@@ -219,7 +222,7 @@
       const [target, label] = moments[scene][index];
       if (button.textContent !== label) {
         button.textContent = label;
-        button.setAttribute('aria-label', label + ', film frame ' + (target + 1));
+        button.setAttribute('aria-label', zh ? label+'，视频第 '+(target+1)+' 帧' : label + ', film frame ' + (target + 1));
         button.style.setProperty('--row', scene * 100 / (moments.length - 1) + '%');
       }
       button.setAttribute('aria-current', String(frame === target));
@@ -237,11 +240,11 @@
       if (index < 0) return;
       seek.value = String(index);
       const label = moments[Math.floor(index / stills.length)][index % stills.length][1];
-      seek.setAttribute('aria-valuetext', 'Still ' + (index + 1) + ' of ' + stillFrames.length +
+      seek.setAttribute('aria-valuetext', zh ? '第 '+(index+1)+' / '+stillFrames.length+' 张关键帧，'+label+'，视频第 '+(stillFrames[index]+1)+' 帧' : 'Still ' + (index + 1) + ' of ' + stillFrames.length +
         ', ' + label + ', film frame ' + (stillFrames[index] + 1));
     } else {
       seek.value = position();
-      seek.setAttribute('aria-valuetext', position().toFixed(2) + ' seconds of ' + duration + ' seconds');
+      seek.setAttribute('aria-valuetext', zh ? position().toFixed(2)+' 秒，共 '+duration+' 秒' : position().toFixed(2) + ' seconds of ' + duration + ' seconds');
     }
   }
   function playFrom(time) {
@@ -255,7 +258,7 @@
       time ??= position();
       retrying = true;
       film.defaultPlaybackRate = film.playbackRate;
-      status.textContent = 'Retrying video. You can keep browsing the 12 stills.';
+      status.textContent = tr('Retrying video. You can keep browsing the 12 stills.', '正在重新加载视频，你可以继续浏览 12 张关键帧。');
       try { film.load(); }
       catch { unavailable(); return; }
     }
@@ -276,7 +279,7 @@
   }
   function updateButton() {
     const paused = film.paused || film.ended || cannotSeek();
-    play.setAttribute('aria-label', cannotSeek() ? 'Retry film' : paused ? 'Play film' : 'Pause film');
+    play.setAttribute('aria-label', cannotSeek() ? tr('Retry film', '重新加载视频') : paused ? tr('Play film', '播放视频') : tr('Pause film', '暂停视频'));
     $('#play-icon').setAttribute('d', paused ? 'M6 3L21 12L6 21Z' : 'M5 4H10V20H5ZM14 4H19V20H14Z');
   }
   function updatePreview(scene) {
@@ -300,7 +303,7 @@
       preview.style.setProperty('--row', scene * 100 / (moments.length - 1) + '%');
     } else {
       preview.removeAttribute('data-source');
-      preview.textContent = film.error ? 'Press Play to retry.' : 'Loading frame ' + (frame + 1) + '…';
+      preview.textContent = film.error ? tr('Press Play to retry.', '点播放重试。') : zh ? '正在加载第 '+(frame+1)+' 帧…' : 'Loading frame ' + (frame + 1) + '…';
     }
   }
   function updateTrack() {
@@ -350,7 +353,7 @@
     sheet.hidden = !open;
     panel.hidden = open;
     sheetToggle.setAttribute('aria-expanded', String(open));
-    sheetToggle.textContent = open ? 'Scene guide' : 'Compare stills';
+    sheetToggle.textContent = open ? tr('Scene guide', '分段导览') : tr('Compare stills', '对比关键帧');
     if (open) {
       movie.setAttribute('data-comparing', '');
       openedForSheet = board.hidden && !stillOnly;
@@ -377,7 +380,7 @@
     const row = Math.floor(i / stills.length), col = i % stills.length;
     const [frame, label, observation] = moments[row][col];
     button.textContent = label;
-    button.setAttribute('aria-label', label + ', film frame ' + (frame + 1) + '. ' + observation);
+    button.setAttribute('aria-label', zh ? label+'，视频第 '+(frame+1)+' 帧。'+observation : label + ', film frame ' + (frame + 1) + '. ' + observation);
     button.style.setProperty('--col', col * 100 / (stills.length - 1) + '%');
     button.style.setProperty('--row', row * 100 / (moments.length - 1) + '%');
     button.addEventListener('click', event => {
@@ -450,7 +453,7 @@
   });
   film.addEventListener('ratechange', () => {
     speed.textContent = film.playbackRate + '×';
-    speed.setAttribute('aria-label', 'Change playback speed, currently ' + speed.textContent);
+    speed.setAttribute('aria-label', tr('Change playback speed, currently ', '调整播放速度，当前 ') + speed.textContent);
   });
   for (const event of ['pause', 'play', 'ended']) film.addEventListener(event, updatePlayer);
   film.addEventListener('loadedmetadata', () => {
@@ -481,7 +484,7 @@
       action.catch(() => { film.controls = true; });
     });
     document.addEventListener('fullscreenchange', () => {
-      expand.setAttribute('aria-label', document.fullscreenElement === player ? 'Exit full screen' : 'Enter full screen');
+      expand.setAttribute('aria-label', document.fullscreenElement === player ? tr('Exit full screen', '退出全屏') : tr('Enter full screen', '进入全屏'));
     });
   } else if (film.webkitEnterFullscreen) {
     expand.addEventListener('click', () => film.webkitEnterFullscreen());
@@ -558,7 +561,7 @@
     [0, 327, 650, 975, 1286, 1601],
     [0, 325, 648, 958, 1272, 1601]
   ];
-  const runNames = ['Sound off', 'Ignition fails', 'Partial cap', 'Full wrap'];
+  const runNames = [tr('Sound off', '关闭超声'), tr('Ignition fails', '未能点燃'), tr('Partial cap', '局部燃烧'), tr('Full wrap', '完全包覆')];
   let inspected;
   function inspect(index, focus = false) {
     const run = Math.floor(index / 5), point = index % 5;
@@ -567,7 +570,7 @@
     const caption = runNames[run] + ' · ' + times[index].textContent;
     frame.src = strip.getAttribute('src');
     frame.setAttribute('height', strip.getAttribute('height'));
-    frame.alt = 'Enlarged infrared frame. ' + caption;
+    frame.alt = tr('Enlarged infrared frame. ', '红外图像放大。') + caption;
     frame.style.setProperty('--size', 100 * 1601 / width + '%');
     frame.style.setProperty('--offset', -100 * x / width + '%');
     $('.ir-window').style.setProperty('--ratio', width + ' / ' + strip.getAttribute('height'));
@@ -599,7 +602,7 @@
     button.disabled = false;
     button.setAttribute('aria-controls', 'ir-closeup');
     button.setAttribute('aria-pressed', 'false');
-    button.setAttribute('aria-label', 'Inspect ' + runNames[Math.floor(i / 5)] + ' at ' + button.textContent);
+    button.setAttribute('aria-label', tr('Inspect ', '查看') + runNames[Math.floor(i / 5)] + tr(' at ', '，时间 ') + button.textContent);
     button.addEventListener('click', event => {
       if (!closeup.hidden && inspected === i) { dismiss(); return; }
       inspect(i);

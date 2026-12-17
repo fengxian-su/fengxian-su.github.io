@@ -1,4 +1,5 @@
 (() => {
+  const ui = (en, cn) => document.documentElement?.lang === 'zh-Hans' ? cn : en;
   const one = (s, node = document) => node.querySelector(s);
   const all = (s, node = document) => Array.from(node.querySelectorAll(s));
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -35,6 +36,9 @@
   // Side by side, only one experiment moves at a time. Switching projects
   // leaves each clip at its exact frame, including a paused presentation.
   const comparison = one('#research-compare');
+  const edition = location.search ? new URLSearchParams(location.search) : null;
+  const restoringComparison = location.hash==='#research' && edition?.get('compare')==='1';
+  if (restoringComparison) comparison.checked=true;
   const desktop = matchMedia('(min-width: 1000px)');
   const hasColumns = window.CSS?.supports?.('grid-template-rows','subgrid') &&
     window.CSS.supports('selector(section:has(input:checked))');
@@ -67,10 +71,33 @@
   let touring = false;
   const onLastProject = () => active?.closest('.reel') === reelList.at(-1);
   const wide = one('.wide',transport);
-  const timecode = t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-  const reelNames = ['Fracture','Ultrasound','Walking robot'];
+  // Keep seeks frame-accurate while rounding the displayed run time only at the end.
+  function timecode(time) {
+    const seconds = time >= totalTime() ? Math.round(totalTime()) : Math.floor(time);
+    return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+  }
+  const reelNames = [ui('Fracture','断裂'),ui('Ultrasound','超声'),ui('Walking robot','被动行走')];
   const reelNumber = () => reelList.indexOf(active?.closest('.reel'));
-  const totalTime = () => touring ? 32 * reelList.length : 32;
+  // Keep cut points in the movie's clock. A cut belongs to the incoming
+  // chapter, including when the previous project is reached from the tour.
+  const fps = 24;
+  let tourDuration = 0;
+  const films = reelList.map(reel => {
+    const chapters = all('.chapter', reel);
+    const frameCount = Number(reel.dataset.frames || chapters.length * 192);
+    const starts = chapters.map((button, i) => Number(button.dataset.start ?? i * 192) / fps);
+    const length = frameCount / fps;
+    const offset = tourDuration;
+    tourDuration += length;
+    const end = i => starts[i+1] ?? length;
+    const chapterAt = time => {
+      const next = starts.findIndex(start => start > time + 1e-7);
+      return next < 0 ? starts.length-1 : Math.max(0,next-1);
+    };
+    return {chapters, frameCount, starts, length, offset, end, chapterAt};
+  });
+  const currentFilm = () => films[reelNumber()] || films[0];
+  const totalTime = () => touring ? tourDuration : currentFilm().length;
   const hint = one('.seek-hint',transport);
   const hintImage=document.createElement('img'), hintText=document.createElement('span');
   hintImage.alt='';
@@ -81,11 +108,11 @@
   const frames = one('.key-frames', dialog);
   const frameNote = one('#frame-note', dialog);
   const stepLabel = stepMode.closest('label');
-  let rate=1, boundary=8, stalled=false, raf, cue=null;
+  let rate=1, boundary=0, stalled=false, raf, cue=null;
   let showingFrames=false, unavailable=false, previewOnly=false, posterCheck=null;
-  const frameTime = frame => (Number(frame)+.5)/24;
+  const frameTime = frame => (Number(frame)+.5)/fps;
   const position = () => showingFrames && cue ? frameTime(cue.dataset.frame) : big.currentTime;
-  const sceneIndex = () => Math.min(3,Math.floor(position()/8));
+  const sceneIndex = () => currentFilm().chapterAt(position());
   function talkRoute(){
     if (location.hash==='#research-tour') return {article:reelList[0].closest('article'),tour:true};
     const match=/^#present-(fracture|flames|walker)(?:-([a-z]+))?$/.exec(location.hash);
@@ -98,18 +125,18 @@
   function setRate(value) {
     rate = value;
     speed.textContent=rate+'×';
-    speed.setAttribute('aria-label','Playback speed, currently '+speed.textContent);
+    speed.setAttribute('aria-label',ui('Playback speed, currently ','当前播放速度 ')+speed.textContent);
     big.playbackRate=rate;
   }
   speed.addEventListener('click',()=>setRate(rate === 1 ? .5 : rate === .5 ? .25 : 1));
   function trackStop(){
     cancelAnimationFrame(raf);
     if(big.paused||!stepMode.checked)return;
-    if(!big.seeking && boundary<32 && big.currentTime>=boundary-0.053){
+    if(!big.seeking && boundary<currentFilm().length && big.currentTime>=boundary-0.053){
       big.pause();
       stalled=true;
-      // The four clips are exactly 192 frames each at 24 fps.
-      big.currentTime=boundary-.5/24;
+      // Stop on the last displayed frame, just before the next cut.
+      big.currentTime=boundary-.5/fps;
       syncPresentation();
       return;
     }
@@ -118,20 +145,20 @@
   big.addEventListener('play',trackStop);
   stepMode.addEventListener('change',()=>{
     // Checking this halfway through a film should stop at the next cut.
-    if (!stalled) boundary=Math.min(32,(Math.floor(big.currentTime/8)+1)*8);
+    if (!stalled) boundary=currentFilm().end(sceneIndex());
     trackStop();
   });
   function toggleBig(){
     if (showingFrames) attachMovie();
     if(big.ended){if (touring) nextProject(); else jump(0); return;}
-    if(stalled){jump(boundary/8);return;}
+    if(stalled){jump(currentFilm().chapterAt(boundary));return;}
     if(big.paused) big.play().catch(controlState);
     else big.pause();
   }
   function controlState() {
     pause.classList.toggle('running',!big.paused);
-    const playLabel=touring && big.ended ? (onLastProject()?'Replay all research films':'Play next project') : 'Play presentation';
-    pause.setAttribute('aria-label',big.paused ? playLabel : 'Pause presentation');
+    const playLabel=touring && big.ended ? (onLastProject()?ui('Replay all research films','重播所有研究短片'):ui('Play next project','播放下一个项目')) : ui('Play presentation','播放演示');
+    pause.setAttribute('aria-label',big.paused ? playLabel : ui('Pause presentation','暂停演示'));
     syncPresentation();
   }
   pause.addEventListener('click',toggleBig);
@@ -166,9 +193,10 @@
   // elapsed time across the whole talk. Never attach films passed in a drag.
   function destination(value) {
     const at=Math.max(0,Math.min(Number(value),totalTime()));
-    const index=touring?Math.min(reelList.length-1,Math.floor(at/32)):reelNumber();
-    const time=touring ? at-32*index : at;
-    const chapter=all('.chapter',reelList[index])[Math.min(3,Math.floor(time/8))];
+    const index = touring ? films.findLastIndex(film => at >= film.offset) : reelNumber();
+    const film = films[index];
+    const time = at >= totalTime() - 1e-7 ? film.length : touring ? at-film.offset : at;
+    const chapter = film.chapters[film.chapterAt(time)];
     return {at,index,time,chapter};
   }
   function seekFilm(value, resume) {
@@ -176,14 +204,14 @@
     const {index,time,chapter}=destination(value);
     if (reelNumber()!==index) present(reelList[index].closest('article'),false);
     else if (showingFrames) attachMovie();
-    if (time===32) big.pause();
+    if (time>=currentFilm().length) big.pause();
     stalled=false;
     if (big.readyState<2) big.poster=chapter.dataset.poster;
     if (!big.readyState) big.preload='auto';
     big.currentTime=time;
-    boundary=Math.min(32,(Math.floor(time/8)+1)*8);
+    boundary=currentFilm().end(currentFilm().chapterAt(time));
     controlState();
-    if (time<32 && resume && big.paused && !document.hidden) big.play().catch(controlState);
+    if (time<currentFilm().length && resume && big.paused && !document.hidden) big.play().catch(controlState);
   }
   function clearDrag(){
     drag=null;
@@ -215,7 +243,7 @@
     if (hintImage.getAttribute('src')!==source) hintImage.src=source;
     hintText.textContent=stamp+' · '+reelNames[index]+'\n'+chapter.textContent.trim();
     hint.hidden=false;
-    timeline.setAttribute('aria-valuetext',stamp+' of '+timecode(totalTime())+' · '+name);
+    timeline.setAttribute('aria-valuetext',stamp+ui(' of ',' / ')+timecode(totalTime())+' · '+name);
   });
   timeline.addEventListener('change',finishDrag);
   timeline.addEventListener('blur',finishDrag);
@@ -233,10 +261,10 @@
   }
   function moveChapter(by) {
     const next=sceneIndex()+by;
-    if (touring && active && (next<0 || next>3)) {
+    if (touring && active && (next<0 || next>=currentFilm().chapters.length)) {
       const adjacent=reelList[reelNumber()+by];
       if (!adjacent) return;
-      const index=next<0?3:0;
+      const index=next<0 ? films[reelNumber()+by].chapters.length-1 : 0;
       const article=adjacent.closest('article');
       if (showingFrames) present(article,false,all('.chapter',adjacent)[index],true);
       else {
@@ -247,10 +275,10 @@
       }
       return;
     }
-    jump(Math.min(3,Math.max(0,next)));
+    jump(Math.min(currentFilm().chapters.length-1,Math.max(0,next)));
   }
   function labelAdvance() {
-    advance.textContent = onLastProject() ? (touring && !showingFrames?'Replay all ↺':'First project ↺') : 'Next project →';
+    advance.textContent = onLastProject() ? (touring && !showingFrames?ui('Replay all ↺','全部重播 ↺'):ui('First project ↺','回到第一项 ↺')) : ui('Next project →','下一个项目 →');
   }
   advance.addEventListener('click',nextProject);
   // Play the existing three films once. Starting an individual presentation
@@ -275,7 +303,7 @@
       if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
       else document.documentElement.requestFullscreen().catch(()=>{});
     });
-    document.addEventListener('fullscreenchange',()=>wide.setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen'));
+    document.addEventListener('fullscreenchange',()=>wide.setAttribute('aria-label',document.fullscreenElement?ui('Exit fullscreen','退出全屏'):ui('Enter fullscreen','进入全屏')));
   }
 
   document.addEventListener('click', event => {
@@ -352,7 +380,7 @@
     if (printing) return;
     const more=one('.honor-more');
     const headers=['research-title','pub-title','leadership-title'].map(id=>document.getElementById(id));
-    const byline=one('h1').textContent.trim()+'  ·  '+one('.contact a').textContent.trim();
+    const byline=[one('h1').textContent.trim(),one('.profile-email')?.textContent.trim()].filter(Boolean).join('  ·  ');
     const images=[...all('.chapter').map(button=>one('img',button)),
       ...all('figure').filter(f=>f.getAttribute('data-print-photo')!==null).map(f=>one('img',f)),
       ...all('img',one('.ride-grid'))];
@@ -383,7 +411,7 @@
     suppressFrameTap=false;
     big.setAttribute('aria-describedby',on?'show-caption frame-note':'show-caption');
     frames.setAttribute('aria-pressed',String(on));
-    frames.title=on?'Play from this frame (S)':'Show one key frame per clip (S)';
+    frames.title=on?ui('Play from this frame (S)','从这一帧开始播放（S）'):ui('Show one key frame per clip (S)','每段显示一帧（S）');
     if (on && (document.activeElement===stepMode || document.activeElement===speed)) {
       frames.focus({preventScroll:true});
     }
@@ -391,7 +419,7 @@
     frameNote.hidden=!on;
     if (!on) { frameNote.textContent=''; unavailable=false; clearPosterCheck(); }
     all('button',nav).forEach((button,i)=>{
-      button.title=(on?'Show key frame for ':'Play ')+button.textContent+' ('+(i+1)+')';
+      button.title=(on?ui('Show key frame for ','显示关键帧 · '):ui('Play ','播放'))+button.textContent+' ('+(i+1)+')';
     });
   }
   function clearPosterCheck() {
@@ -410,13 +438,13 @@
       // A direct scene link can be paused before its first decoded frame.
       // Never replace live footage or a seek made since that link opened.
       if(!showingFrames){
-        if(!big.paused || big.readyState>=2 || Math.abs(position()-frameTime(chapter.dataset.frame))>=.5/24)return;
+        if(!big.paused || big.readyState>=2 || Math.abs(position()-frameTime(chapter.dataset.frame))>=.5/fps)return;
         showFrame(sceneIndex(),true);
       }
       previewOnly=true;
       dialog.classList.add('clip-preview');
       big.poster=one('img',chapter).getAttribute('src');
-      frameNote.textContent='Exact frame unavailable. Press Play to retry the film.';
+      frameNote.textContent=ui('Exact frame unavailable. Press Play to retry the film.','此帧未能加载。按播放键重试。');
       syncPresentation();
     });
     check.src=chapter.dataset.poster;
@@ -432,10 +460,10 @@
     cue=all('.chapter',active.closest('.reel'))[index];
     big.preload='none';
     big.poster=cue.dataset.poster;
-    boundary=(index+1)*8;
+    boundary=currentFilm().end(index);
     stalled=false;
     if (!showingFrames) frameControls(true);
-    frameNote.textContent=(unavailable?'Video unavailable. ':'')+cue.dataset.look;
+    frameNote.textContent=(unavailable?ui('Video unavailable. ','视频未能加载。'):'')+cue.dataset.look;
     if (!missingPoster) checkFramePoster(cue);
     controlState();
   }
@@ -460,9 +488,9 @@
     if (!active) return;
     if (showingFrames) { showFrame(index); return; }
     stalled=false;
-    boundary=(index+1)*8;
+    boundary=currentFilm().end(index);
     if (big.readyState < 2) big.poster=all('.chapter',active.closest('.reel'))[index].dataset.poster;
-    big.currentTime = 8 * index + .02;
+    big.currentTime = currentFilm().starts[index] + .02;
     syncPresentation();
     big.play().catch(controlState);
   }
@@ -489,14 +517,14 @@
     active = video;
     takeFocus(video.closest('.reel'));
     timeline.max=String(totalTime());
-    timeline.setAttribute('aria-label',touring?'Seek through all three research films':'Seek through presentation');
+    timeline.setAttribute('aria-label',touring?ui('Seek through all three research films','调整三个项目的连播进度'):ui('Seek through presentation','调整演示进度'));
     duration.textContent=' / '+timecode(totalTime());
     cue = moment;
-    boundary=8;stalled=false;
+    boundary=currentFilm().end(0);stalled=false;
     video.pause();
     const progress = touring ? (reelList.indexOf(video.closest('.reel'))+1)+' / '+reelList.length+' · ' : '';
     one('#show-title').textContent = progress + one('h3',article).textContent;
-    dialog.style.setProperty('--film-shape',article.id === 'fracture'?'2/1':'4/3');
+    dialog.style.setProperty('--film-shape',article.id === 'fracture'?'2/1':article.id === 'walker'?'1232/720':'4/3');
     big.preload='none';
     if (!useFrames) {
       if (!moment) cover(video);
@@ -508,7 +536,7 @@
     // specifies the starting position when the reader eventually presses Play.
     if (moment && !useFrames) {
       big.currentTime=frameTime(moment.dataset.frame);
-      boundary=(chapters.indexOf(moment)+1)*8;
+      boundary=currentFilm().end(chapters.indexOf(moment));
       checkFramePoster(moment);
     }
     big.defaultPlaybackRate=rate;
@@ -521,7 +549,7 @@
       button.textContent = chapter.textContent.trim();
       button.dataset.caption = chapter.dataset.caption;
       button.setAttribute('aria-keyshortcuts',String(i+1));
-      button.title = 'Play '+button.textContent+' ('+(i+1)+')';
+      button.title = ui('Play ','播放')+button.textContent+' ('+(i+1)+')';
       button.setAttribute('aria-pressed',String(i === 0));
       button.addEventListener('click',()=>jump(i));
       nav.append(button);
@@ -538,20 +566,20 @@
   function syncPresentation() {
     if(!active || drag?.value!=null)return;
     const time=position();
-    const elapsedTime=time+(touring?32*reelNumber():0);
+    const elapsedTime=time+(touring?currentFilm().offset:0);
     timeline.value = elapsedTime;
     const stamp = timecode(elapsedTime);
-    const frame = Math.min(768,Math.floor(time*24)+1);
+    const frame = Math.min(currentFilm().frameCount,Math.floor(time*fps)+1);
     if (clock.textContent!==stamp) clock.textContent=stamp;
     duration.hidden=big.paused;
-    const label=big.paused?(previewOnly?'Preview':'Frame '+frame):'';
+    const label=big.paused?(previewOnly?ui('Preview','预览'):ui('Frame ','帧 ')+frame):'';
     if (frameNumber.textContent!==label) frameNumber.textContent=label;
     elapsed.classList.toggle('held',big.paused);
     const current = sceneIndex();
     const buttons = all('button',nav);
     const project=touring?reelNames[reelNumber()]+' · ':'';
-    const detail=previewOnly?' · Clip preview':big.paused?' · Frame '+frame+' of 768':'';
-    timeline.setAttribute('aria-valuetext',stamp+' of '+timecode(totalTime())+' · '+project+(buttons[current]?.textContent||'')+detail);
+    const detail=previewOnly?' · Clip preview':big.paused?' · Frame '+frame+ui(' of ',' / ')+currentFilm().frameCount:'';
+    timeline.setAttribute('aria-valuetext',stamp+ui(' of ',' / ')+timecode(totalTime())+' · '+project+(buttons[current]?.textContent||'')+detail);
     const subtitle = buttons[current]?.dataset.caption;
     const target = one('.mobile-caption',dialog);
     if(subtitle && target.textContent !== subtitle) target.textContent = subtitle;
@@ -577,7 +605,7 @@
       return;
     }
     if(e.target === timeline) return;
-    if (/^[1-4]$/.test(e.key) && active) {
+    if (active && /^[1-9]$/.test(e.key) && Number(e.key)<=currentFilm().chapters.length) {
       e.preventDefault();
       if (!e.repeat) jump(Number(e.key)-1);
       return;
@@ -590,11 +618,12 @@
       }
       big.pause();
       stalled=false;
-      const current=Math.min(767,Math.floor(big.currentTime*24));
-      const frame=Math.max(0,Math.min(767,current+(e.key===','?-1:1)));
+      const last=currentFilm().frameCount-1;
+      const current=Math.min(last,Math.floor(big.currentTime*fps));
+      const frame=Math.max(0,Math.min(last,current+(e.key===','?-1:1)));
       if (!big.readyState) big.preload='auto';
       big.currentTime=frameTime(frame);
-      boundary=(Math.floor(frame/192)+1)*8;
+      boundary=currentFilm().end(currentFilm().chapterAt(frameTime(frame)));
       syncPresentation();
       return;
     }
@@ -620,7 +649,10 @@
     } else if (article && !leavingByHash) {
       // Native dialog focus restoration points at the first project, even after Next.
       if (returnToProject) article.scrollIntoView({block:'start',behavior:'instant'});
-      one('.present',article).focus({preventScroll:true});
+      const reel = one('.reel',article);
+      const trigger = reel.hidden ? one('.result-switch button',article)
+        : reel.dataset.trials==='true' && window.initFlameTrials ? one('.trial-film',reel) : one('.present',article);
+      trigger.focus({preventScroll:true});
       if (talkRoute()?.article === article) history.replaceState(history.state,'','#'+article.id);
     }
     touring=false;
@@ -633,12 +665,14 @@
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
   });
 
-  all('.reel').forEach(stage => {
+  reelList.forEach((stage,filmIndex) => {
+    const film = films[filmIndex];
     const screen = one('.film-frame',stage);
     const video = one('video',stage);
     const toggle = one('.playback',stage);
-    const buttons = all('.chapter',stage);
+    const buttons = film.chapters;
     const caption = one('.scene-caption',stage);
+    const topics = all('h4',stage.closest('article')).filter(h => h.dataset.clips);
     const expand = one('.present',stage);
     const presentLabel=expand.getAttribute('aria-label');
     const notice=document.createElement('span');
@@ -651,24 +685,30 @@
     let last = -1, starting;
     function sync() {
       const time = fallback>=0 ? frameTime(buttons[fallback].dataset.frame) : video.currentTime;
-      const index = Math.min(3,Math.floor(time / 8));
+      const index = film.chapterAt(time);
       if (index !== last) {
         last = index;
         caption.textContent = buttons[index].dataset.caption;
         buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i===index)));
+        for (const heading of topics) {
+          heading.classList.toggle('in-frame', heading.dataset.clips.split(' ').includes(buttons[index].dataset.clip));
+        }
       }
-      buttons.forEach((b,i) => b.style.setProperty('--at',Math.min(100,Math.max(0,(time-i*8)*12.5))+'%'));
+      buttons.forEach((b,i) => {
+        const progress=(time-film.starts[i])/(film.end(i)-film.starts[i]);
+        b.style.setProperty('--at',Math.min(100,Math.max(0,progress*100))+'%');
+      });
     }
     function state() {
       const blocked=fallback>=0;
-      const title=blocked?(recovery?'Cancel retry':'Retry video from this clip'):(video.paused?'Play clips':'Pause clips');
+      const title=blocked?(recovery?ui('Cancel retry','取消重试'):ui('Retry video from this clip','从当前片段重新加载视频')):(video.paused?ui('Play clips','播放片段'):ui('Pause clips','暂停播放'));
       toggle.setAttribute('aria-label',title);
       toggle.title=title;
       toggle.classList.toggle('running',blocked?recovery:!video.paused);
     }
     // A failing decoder can freeze on the wrong frame or replace the poster.
     // Keep the original src for Present, use an independent still until playback
-    // really resumes, and leave all four scene selectors available offline.
+    // really resumes, and leave all scene selectors available offline.
     function showStill(i) {
       hold();
       fallback=i;
@@ -683,20 +723,20 @@
           const thumb=one('img',buttons[fallback]).getAttribute('src');
           if(image.getAttribute('src')!==thumb) {
             image.src=thumb;
-            notice.textContent='Clip preview. Press Play to retry.';
+            notice.textContent=ui('Clip preview. Press Play to retry.','正在显示片段预览。按播放键重试。');
           }
           else {
             image.hidden=true;
-            notice.textContent='Media unavailable. Press Play to retry.';
+            notice.textContent=ui('Media unavailable. Press Play to retry.','媒体未能加载。按播放键重试。');
           }
         });
       }
       image.hidden=false;
       screen.classList.add('showing-still');
       if(image.getAttribute('src')!==chapter.dataset.poster)image.src=chapter.dataset.poster;
-      expand.setAttribute('aria-label','Present stills from '+chapter.textContent.trim());
+      expand.setAttribute('aria-label',ui('Present stills from ','演示关键帧 · ')+chapter.textContent.trim());
       notice.hidden=false;
-      notice.textContent='Showing stills. Press Play to retry.';
+      notice.textContent=ui('Showing stills. Press Play to retry.','当前为静帧，按播放键重试。');
       sync();
       state();
     }
@@ -706,7 +746,7 @@
       const ticket=++attempt;
       const chapter=buttons[fallback];
       recovery=true;
-      notice.textContent='Retrying video…';
+      notice.textContent=ui('Retrying video…','正在重新载入视频…');
       state();
       video.load();
       video.currentTime=frameTime(chapter.dataset.frame);
@@ -716,7 +756,7 @@
     }
     video.addEventListener('error',()=>{
       if(!video.error || video.error.code===1 || (fallback>=0 && !recovery))return;
-      const failedAt=video.currentTime>0?Math.min(3,Math.floor(video.currentTime/8)):Math.max(0,last);
+      const failedAt=video.currentTime>0?film.chapterAt(video.currentTime):Math.max(0,last);
       showStill(fallback>=0?fallback:failedAt);
     });
     video.addEventListener('playing',()=>{
@@ -736,7 +776,7 @@
       if (fallback>=0) return;
       takeFocus(stage);
       cover(video);
-      if (video.ended || video.currentTime>=32-1/24) {
+      if (video.ended || video.currentTime>=film.length-1/fps) {
         video.currentTime = 0;
         sync();
       }
@@ -748,17 +788,19 @@
       });
     }
     function playPause() {
+      stage.dataset.picked='';
       if (fallback>=0) {retry();return;}
       held = !video.paused;
       if (held) video.pause();
       else start();
     }
     buttons.forEach((b,i) => b.addEventListener('click', () => {
+      stage.dataset.picked='';
       if (fallback>=0) {showStill(i);return;}
       // Keep the selected experiment visible even before metadata or at a
       // rejected play request. Never fetch extra frames for ordinary playback.
       if (video.readyState < 2) cover(video, b.dataset.poster);
-      video.currentTime = i*8 + .025;
+      video.currentTime = film.starts[i] + .025;
       held = false;
       sync();
       start();
@@ -785,11 +827,12 @@
     onReduce(()=>{if(recovery)showStill(fallback);else hold();});
     // Leave each visited project on the frame that was just discussed.
     stills.set(video, (time,poster)=>{
-      if (fallback>=0) {showStill(Math.min(3,Math.floor(time/8)));return;}
+      stage.dataset.picked='';
+      if (fallback>=0) {showStill(film.chapterAt(time));return;}
       hold();
       if (poster) cover(video, poster);
       else if (!video.readyState) video.preload='auto';
-      video.currentTime=Math.min(32-.5/24,time);
+      video.currentTime=Math.min(film.length-.5/fps,time);
       sync();
       state();
     });
@@ -804,6 +847,21 @@
     video.controls = false;
     expand.hidden = false;
     one('.story-controls',stage).hidden = false;
+    // A direct clip link opens on its calibrated poster with playback paused.
+    const study=stage.closest('article').id;
+    const requested=restoringComparison ? edition.get(study)
+      : location.hash==='#'+study ? edition?.get('clip') : null;
+    const show=requested && buttons.find(b=>b.dataset.clip===requested);
+    if (stage.dataset.trials && window.initFlameTrials) {
+      const stopFilm = stopPreview.get(stage);
+      const pauseTrials = window.initFlameTrials(stage, {
+        onScreen, onReduce, preferStill:()=>preferStill() || !io, chapterLink:Boolean(show),
+        focus:()=>takeFocus(stage), foreground:()=>!comparing() || stage===foreground
+      });
+      stopPreview.set(stage,()=>{ stopFilm(); pauseTrials(); });
+    }
+    if (show) stills.get(video)(frameTime(show.dataset.frame),show.dataset.poster);
+    else if (topics.length) sync();
     onScreen(screen, now => {
       if (now) cover(video);
       if (visible === now && (now || video.paused)) return;
@@ -812,7 +870,7 @@
       if (!visible && recovery) showStill(fallback);
       else if (!visible) video.pause();
       else if (!held) starting=setTimeout(()=>{
-        if (visible && !held && video.paused && (!comparing() || stage===foreground)) start();
+        if (visible && !stage.hidden && !held && video.paused && (!comparing() || stage===foreground)) start();
       },300);
     });
   });
@@ -885,7 +943,7 @@
         });
         const back = document.createElement('button');
         back.type = 'button';
-        back.textContent = 'Close';
+        back.textContent = ui('Close','关闭');
         back.addEventListener('click',()=>closeSheet(true));
         sheet.append(back);
         options.push(back);
@@ -931,7 +989,7 @@
       clearTimeout(timer);
       waiting = null;
       toggle.classList.toggle('running',playing);
-      toggle.setAttribute('aria-label',playing?'Pause photos':'Play photos');
+      toggle.setAttribute('aria-label',playing?ui('Pause photos','暂停轮播'):ui('Play photos','开始轮播'));
       count.setAttribute('aria-live',playing?'off':'polite');
       if (!playing || !visible || hover || touch) return;
       const next = images[(index+1)%images.length];

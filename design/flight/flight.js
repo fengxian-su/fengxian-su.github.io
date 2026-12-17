@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const zh = document.documentElement?.lang === 'zh-Hans';
+  const tr = (en, cn) => zh ? cn : en;
   function nextIndex(key,i,count) {
     if(key==='Home')return 0;
     if(key==='End')return count-1;
@@ -85,8 +87,10 @@
     // Positive y points down in the original photographs.
     const degrees = Math.round((b-a)*180/Math.PI);
     const direction = Math.round(b*180/Math.PI);
-    tip.textContent = 'Tip ≈ '+Math.abs(direction)+'° '+(direction>0?'down':'up');
-    bend.textContent = 'Bend ≈ '+Math.abs(degrees)+'° '+(degrees>0?'down':'up');
+    tip.textContent = zh ? '翼尖'+(direction>0?'向下':'向上')+'约 '+Math.abs(direction)+'°' :
+      'Tip ≈ '+Math.abs(direction)+'° '+(direction>0?'down':'up');
+    bend.textContent = zh ? (degrees>0?'向下':'向上')+'弯折约 '+Math.abs(degrees)+'°' :
+      'Bend ≈ '+Math.abs(degrees)+'° '+(degrees>0?'down':'up');
     if (!toggle.checked) return;
     const w = pose.naturalWidth;
     const at = (angle,d) => [x1+d*w*Math.cos(angle), y1+d*w*Math.sin(angle)];
@@ -126,6 +130,11 @@
   document.querySelector('.trace-tools').hidden = false;
   document.querySelector('.trace-note').hidden = false;
   const requestedPose=()=>poseIndex(new URL(window.location.href).searchParams.get('pose'));
+  const prefs=new URL(window.location.href).searchParams;
+  const part=prefs.get('part');
+  if (/^[1-5]$/.test(part)) scales.show(Number(part)-1,false);
+  if (prefs.get('pins')==='off') toggle.checked=false;
+  if (prefs.get('basis')==='bar') document.querySelector('input[name="pin-basis"][value="bar"]').checked=true;
   const initial=requestedPose();
   if(initial>=0)wing.show(initial,false);
   else draw();
@@ -182,14 +191,14 @@
     stage.scrollLeft=on?x*2.5-(point?point.clientX-box.left:box.width/2):0;
     stage.scrollTop=on?y*2.5-(point?point.clientY-box.top:box.height/2):0;
     zoomButton.textContent=on?'−':'+';
-    zoomButton.setAttribute('aria-label',on?'Fit photograph':'Zoom in');
+    zoomButton.setAttribute('aria-label',on?tr('Fit photograph', '适应窗口'):tr('Zoom in', '放大'));
   }
   function describe() {
     const {index,links,full,note}=active;
     const selected=links[index];
     get('#bench-name').textContent=note
       ?selected.querySelector('span').textContent+' · '+selected.querySelector('b').textContent
-      :'Wing · '+selected.textContent.trim();
+      :tr('Wing · ', '翼姿 · ')+selected.textContent.trim();
     if(note)status.textContent=note.textContent;
     get('.original').href=full.href;
     get('.viewer-count').textContent=(index+1)+' / '+links.length;

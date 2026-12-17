@@ -2,6 +2,8 @@
 html.with-section-picker {scroll-padding-top:76px;}
 main .project-bar {position:sticky;top:0;z-index:12;display:flex;align-items:center;flex-wrap:nowrap;gap:22px;padding:5px 0;margin-top:-13px;border-bottom:1px solid var(--line);background:#fff;font:14px/1.5 var(--sans);}
 .project-bar>a {flex:none;white-space:nowrap;line-height:44px}
+/* Flames has a compact list of chapter links when scripting is unavailable. */
+.home-link.project-bar>.field-links {display:none}
 .project-bar>details.section-picker {border:0;position:relative;margin:0 0 0 auto;padding:0;min-width:0;font:inherit}
 .project-bar .section-picker summary {display:flex;align-items:center;justify-content:flex-end;gap:9px;min-height:44px;padding:0;margin:0;color:var(--link);font:inherit;white-space:nowrap;}
 .project-bar .section-picker summary::before{display:none}

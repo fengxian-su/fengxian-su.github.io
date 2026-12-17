@@ -2,6 +2,8 @@
 // the model interactive on browsers without WebGL. Draw only on user input.
 (() => {
   'use strict';
+  const zh = document.documentElement?.lang === 'zh-Hans';
+  const tr = (en, cn) => zh ? cn : en;
   // The patent drawing remains available if the mesh fails to load or
   // this browser cannot open a canvas.
   const canvas = document.querySelector('#cad');
@@ -97,7 +99,7 @@
   let yaw=-32, pitch=19, frame=0, drag=null;
   function describeParts() {
     const amount=Number(slider.value);
-    slider.setAttribute('aria-valuetext',amount===0?'Assembled':amount===100?'Fully separated':amount+'% separated');
+    slider.setAttribute('aria-valuetext',amount===0?tr('Assembled', '已装配'):amount===100?tr('Fully separated', '完全展开'):amount+tr('% separated', '% 展开'));
   }
   function reflect() {
     views.forEach(b=>b.setAttribute('aria-pressed',Math.abs(yaw-Number(b.dataset.yaw))<.01 && Math.abs(pitch-Number(b.dataset.pitch))<.01));
