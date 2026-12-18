@@ -672,7 +672,6 @@
     const toggle = one('.playback',stage);
     const buttons = film.chapters;
     const caption = one('.scene-caption',stage);
-    const topics = all('h4',stage.closest('article')).filter(h => h.dataset.clips);
     const expand = one('.present',stage);
     const presentLabel=expand.getAttribute('aria-label');
     const notice=document.createElement('span');
@@ -690,9 +689,6 @@
         last = index;
         caption.textContent = buttons[index].dataset.caption;
         buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i===index)));
-        for (const heading of topics) {
-          heading.classList.toggle('in-frame', heading.dataset.clips.split(' ').includes(buttons[index].dataset.clip));
-        }
       }
       buttons.forEach((b,i) => {
         const progress=(time-film.starts[i])/(film.end(i)-film.starts[i]);
@@ -861,7 +857,6 @@
       stopPreview.set(stage,()=>{ stopFilm(); pauseTrials(); });
     }
     if (show) stills.get(video)(frameTime(show.dataset.frame),show.dataset.poster);
-    else if (topics.length) sync();
     onScreen(screen, now => {
       if (now) cover(video);
       if (visible === now && (now || video.paused)) return;

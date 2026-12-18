@@ -41,9 +41,34 @@
 .identity h1 { color: #152735; font-size: clamp(42px, 4.4vw, 56px); }
 .identity h1 span { display: inline-block; margin-left: .08em; font-size: .55em; letter-spacing: .015em; color: #526372; white-space: nowrap; }
 .identity p { text-wrap: pretty; margin-top: 14px; font-size: 18px; line-height: 1.53; }
-/* One sentence to a line: where the first sentence wraps, the second still starts on its own line. */
-.intro-lines > span { display: block; }
-@media (min-width: 961px) { .intro-lines > span { text-wrap: balance; } }
+/* Research Interests shares the section heading and divider with Education. */
+@media screen {
+  #interests > h2 { margin-bottom: 17px; }
+  .home #interests + #research { margin-top: clamp(32px, 4.5vh, 44px); }
+}
+.profile-interests dl {
+  margin: 0; display: grid; align-items: baseline;
+  grid-template-columns: max-content minmax(0, 1fr); gap: 8px 22px;
+}
+.profile-interests dt { font-weight: 600; color: #164e77; font-size: clamp(18px, 1.6vw, 19px); line-height: 1.45; }
+.profile-interests dt a { color: inherit; text-underline-offset: .18em; }
+.profile-interests dd {
+  --gap: 14px; margin: 0; display: flex; flex-wrap: wrap; column-gap: var(--gap);
+  font: clamp(16px, 1.46vw, 17.5px)/1.5 var(--sans); color: #354d5d; overflow: clip;
+}
+/* The divider sits in the gap and falls outside the row when a topic wraps. */
+.profile-interests dd span { position: relative; }
+.profile-interests dd span + span::before {
+  content: "·"; position: absolute; right: 100%; width: var(--gap); text-align: center; color: var(--muted);
+}
+@media screen and (min-width: 741px) {
+  .intro { padding-block: 24px 34px; }
+}
+@media screen and (max-width: 1099px) {
+  .profile-interests dl { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .profile-interests dt:not(:first-child) { margin-top: 8px; }
+  .profile-interests dd { row-gap: 1px; }
+}
 .identity .application { margin-top: 12px; font: 14.5px/1.5 var(--sans); color: var(--muted); }
 .identity .profile-email { gap:8px; margin-top:7px; font:14.5px/1.45 var(--sans); color:#354d5d; }
 .profile-email span:last-child { user-select:all; cursor:text; }
@@ -133,7 +158,7 @@
   .identity p { margin: 0; grid-column: 1/-1; font-size: 17px; }
   .identity .application { margin-top: -9px; font-size: 14px; }
   .identity .profile-email { margin-top:-10px; font-size:14px; }
-  .landscape { grid-column: 1/-1; width: min(100%,390px); margin: 0 auto; grid-row: 2; }
+  .landscape { grid-column: 1/-1; width: min(100%,390px); margin: 0 auto; grid-row: 4; }
   .portrait { max-width: 109px; }
   .education-table tr { padding-block: 17px; }
   .education-table td strong { font-size: 15px; }
@@ -146,7 +171,7 @@
   .identity h1 span { display: inline-block; margin-left: .2em; }
   .identity p { grid-column: 2; font-size: 16px; margin-top: -8px; }
   .identity p.application { grid-column: 2; font-size: 14px; }
-  .landscape { grid-row: 5; width: min(95%,440px); }
+  .landscape { width: min(95%,440px); }
 }
 @media (min-width:571px) and (max-width:960px) {
   .rank-note p { left: 0; right: auto; }

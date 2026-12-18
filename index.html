@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="format-detection" content="email=no">
   <title>Fengxian Su · 苏凤贤</title>
-  <meta name="description" content="Fengxian Su, visiting student researcher at UC Berkeley and mechanics undergraduate at USTC. His work spans computational solid mechanics, fluid mechanics, combustion and robotics.">
+  <meta name="description" content="Fengxian Su’s research interests include solid mechanics and fracture, fluid mechanics and combustion, and robotics and dynamics. Explore his research, publications and projects at UC Berkeley and USTC.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/fs.svg">
   <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/profile-honors.css">
+  <link rel="stylesheet" href="assets/profile-honors.css?v=38ae8e039">
   <link rel="stylesheet" href="assets/awards.css">
-  <link rel="stylesheet" href="assets/research.css">
+  <link rel="stylesheet" href="assets/research.css?v=ca39f6d90">
   <link rel="stylesheet" href="assets/publications.css">
   <link rel="stylesheet" href="assets/photos.css">
   <link rel="stylesheet" href="assets/leadership.css">
-  <link rel="stylesheet" href="assets/homepage.css">
+  <link rel="stylesheet" href="assets/homepage.css?v=bcc05a04b">
   <link rel="stylesheet" href="assets/cnf-figures.css">
   <link rel="stylesheet" href="assets/flame-trials.css">
   <link rel="stylesheet" href="assets/handout.css" media="print">
@@ -50,6 +50,7 @@
     <div class="sections" id="section-links">
       <a href="#education">Education</a>
       <a href="#honors">Honors</a>
+      <a href="#interests">Research Interests</a>
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#innovation">Leadership</a>
@@ -62,7 +63,6 @@
       fetchpriority="high" alt="Fengxian Su"></span>
     <div class="identity">
       <h1>Fengxian Su <span lang="zh-CN">苏凤贤</span></h1>
-      <p class="intro-lines"><span>I’m a visiting student researcher at <strong>UC Berkeley</strong> and a mechanics undergraduate at <strong>USTC</strong>.</span> <span>My work spans computational solid mechanics, fluid mechanics, combustion and robotics.</span></p>
       <p class="application">Applying to PhD programs for fall 2027.</p>
       <p class="profile-email"><span class="envelope" aria-hidden="true"></span><span>fengxian@berkeley.edu</span></p>
     </div>
@@ -422,6 +422,18 @@
   </div>
 </section>
 
+<section id="interests" class="profile-interests" aria-labelledby="interests-title">
+  <h2 id="interests-title">Research Interests</h2>
+  <dl aria-labelledby="interests-title">
+    <dt><a href="#fracture">Solid Mechanics &amp; Fracture</a></dt>
+    <dd><span>Computational mechanics</span> <span>Phase-field fracture</span> <span>Soft materials</span> <span>Hydraulic fracturing</span> <span>Metamaterials</span></dd>
+    <dt><a href="#flames">Fluid Mechanics &amp; Combustion</a></dt>
+    <dd><span>Acoustic–combustion coupling</span> <span>Droplet combustion</span> <span>Flame extinction</span></dd>
+    <dt><a href="#walker">Robotics &amp; Dynamics</a></dt>
+    <dd><span>Passive dynamic walking</span> <span>Gait analysis</span> <span>Mechanism design</span></dd>
+  </dl>
+</section>
+
 <section id="research" aria-labelledby="research-title">
   <div class="section-line">
     <h2 id="research-title">Research</h2>
@@ -434,9 +446,7 @@
   </div>
   <article id="fracture" class="study" aria-labelledby="fracture-name">
     <header class="study-header">
-      <div class="field"><span aria-hidden="true">01</span>Computational solid mechanics</div>
       <h3 id="fracture-name">A cut-cell finite element method for phase-field fracture</h3>
-      <p class="meta">With Prof. Panayiotis Papadopoulos · UC Berkeley · Since Feb&nbsp;2026</p>
     </header>
     <div class="study-stage" id="stage-fracture">
       <div class="result-switch" role="group" aria-label="Study view" hidden>
@@ -465,16 +475,6 @@
         </div>
         <figcaption>
           <p class="scene-caption">As the crack advances, the grid refines around its tip and stays coarse farther away.</p>
-          <div class="cutcell-guide">
-            <h4 data-clips="mesh">Adaptive refinement</h4>
-            <p>Cells get smaller around the advancing crack tip.</p>
-            <h4 data-clips="branching lattice">Complex geometry</h4>
-            <p>Cut cells trace the holes in a porous plate and the thin struts of a lattice.</p>
-            <h4 data-clips="oscillation pressure">New crack surfaces</h4>
-            <p>Splitting cells creates faces that open wide in soft solids or carry fluid pressure in hydraulic fractures.</p>
-            <h4>Design optimization</h4>
-            <p>Reusing one grid across designs avoids remeshing noise in data for machine learning.</p>
-          </div>
         </figcaption>
       </figure>
       <div class="result-panel" id="data-fracture" role="group" aria-label="Three-hole plate" data-study="fracture" data-observations="[[0.005,10.5282,10.5309,16818],[0.01,21.0559,21.0612,16818],[0.015,31.5826,31.5905,16818],[0.02,42.1077,42.1182,16818],[0.025,52.6308,52.6438,16818],[0.03,63.1512,63.1669,16818],[0.035,73.6686,73.6868,16818],[0.04,84.1823,84.2031,16818],[0.045,94.6919,94.7152,16818],[0.05,105.197,105.223,16818],[0.055,115.696,115.725,16818],[0.06,126.19,126.221,16818],[0.065,136.678,136.711,16818],[0.07,147.159,147.194,16818],[0.075,157.63,157.67,17208],[0.08,168.095,168.138,17208],[0.085,178.552,178.597,17208],[0.09,189.0,189.048,17208],[0.095,199.438,199.489,17308],[0.1,209.867,209.919,17308],[0.105,220.286,220.339,17019],[0.11,230.693,230.748,17019],[0.115,241.087,241.144,17019],[0.12,251.47,251.528,17019],[0.125,261.843,261.9,16818],[0.13,272.199,272.257,16818],[0.135,282.54,282.6,16818],[0.14,292.796,292.928,18765],[0.145,303.105,303.241,19638],[0.15,313.399,313.537,19638],[0.155,323.676,323.816,19638],[0.16,333.936,334.078,19638],[0.165,344.178,344.321,19638],[0.17,354.419,354.545,18012],[0.175,364.627,364.75,17306],[0.18,374.812,374.933,17306],[0.185,384.973,385.095,17512],[0.19,395.112,395.235,17512],[0.195,405.228,405.351,17512],[0.2,415.32,415.443,17570],[0.205,425.387,425.509,17338],[0.21,435.428,435.549,17338],[0.215,445.443,445.561,17179],[0.22,455.421,455.543,17396],[0.225,465.373,465.496,17396],[0.23,475.292,475.415,17453],[0.235,485.178,485.301,17586],[0.24,495.028,495.15,17586],[0.245,504.838,504.96,17760],[0.25,514.608,514.727,17602],[0.255,524.332,524.448,17639],[0.26,534.005,534.119,17554],[0.265,543.58,543.731,18404],[0.27,553.128,553.276,18488],[0.275,562.597,562.741,18435],[0.28,571.963,572.103,18477],[0.285,581.183,581.322,18719],[0.29,590.177,590.318,18787],[0.295,598.769,598.914,18314],[0.3,606.511,606.67,18754],[0.305,612.469,612.655,19207],[0.31,616.896,617.061,19974],[0.315,620.657,620.785,20778],[0.32,623.583,623.676,21317],[0.325,625.509,625.582,22150],[0.33,626.289,626.36,23082],[0.335,625.799,625.877,23608],[0.34,623.849,623.995,25051],[0.345,620.373,620.526,25894],[0.35,615.269,615.405,26882],[0.355,608.391,608.542,28167],[0.36,599.762,599.882,29285],[0.365,589.318,589.412,30708],[0.37,577.076,577.143,32092],[0.375,563.009,563.122,33817],[0.38,547.31,547.402,35227],[0.385,530.125,530.187,36324],[0.39,511.614,511.677,37564],[0.395,492.073,492.112,38735],[0.4,471.745,471.757,39339],[0.405,450.857,450.884,40787],[0.41,429.707,429.724,41681],[0.415,408.587,408.576,42843],[0.42,387.661,387.654,43741],[0.425,367.197,367.154,44528],[0.43,347.299,347.25,45415],[0.435,328.109,328.063,46355],[0.44,309.714,309.667,46550],[0.445,292.166,292.111,46313],[0.45,275.462,275.425,47278],[0.455,259.629,259.602,47377],[0.46,244.63,244.608,47255],[0.465,230.431,230.417,47275],[0.47,216.976,216.981,47708],[0.475,204.226,204.246,47826],[0.48,192.099,192.137,47742],[0.485,180.531,180.594,47661],[0.49,169.446,169.541,47885],[0.495,158.769,158.894,48194],[0.5,148.386,148.559,48151],[0.505,138.198,138.408,48387],[0.51,128.014,128.27,48605],[0.515,117.564,117.92,50246],[0.52,106.422,106.881,50549],[0.525,93.1568,93.8692,50796],[0.53,69.8956,71.7483,52262],[0.535,44.522,44.7855,51244],[0.54,44.917,45.181,49239],[0.545,45.327,45.5897,46845],[0.55,45.7366,45.9989,45085],[0.555,46.1457,46.4079,43351],[0.56,46.5544,46.8168,40264],[0.565,46.9628,47.2253,37762],[0.57,47.3709,47.6335,37762],[0.575,47.7786,48.0412,37762],[0.58,48.1859,48.4487,37762],[0.585,48.5928,48.8557,37762],[0.59,48.9993,49.2625,37762],[0.595,49.4055,49.6689,37762],[0.6,49.8114,50.0749,37762],[0.605,50.2168,50.4806,37762],[0.61,50.6219,50.886,37762],[0.615,51.0267,51.291,37762],[0.62,51.431,51.6956,37762],[0.625,51.8349,52.0998,37762],[0.63,52.2385,52.5037,37762],[0.635,52.6417,52.9072,37762],[0.64,53.0446,53.3103,37762],[0.645,53.447,53.713,37762],[0.65,53.8491,54.1154,37762],[0.655,54.2508,54.5174,37762],[0.66,54.6521,54.919,37762],[0.665,55.053,55.3202,37762],[0.67,55.4535,55.7211,37762],[0.675,55.8536,56.1216,37762],[0.68,56.2534,56.5217,37762],[0.685,56.6528,56.9214,37762],[0.69,57.0518,57.3208,37762],[0.695,57.4504,57.7197,37762],[0.7,57.8486,58.1183,37762],[0.705,58.2464,58.5166,37762],[0.71,58.6438,58.9145,37762],[0.715,59.0408,59.312,37762],[0.72,59.4374,59.709,37762],[0.725,59.8336,60.1057,37762],[0.73,60.2294,60.5021,37762],[0.735,60.6248,60.8981,37762],[0.74,61.0198,61.2937,37762],[0.745,61.4143,61.6888,37762],[0.75,61.8085,62.0836,37762],[0.755,62.2023,62.4779,37762],[0.76,62.5957,62.8716,37762],[0.765,62.9886,63.265,37762],[0.77,63.3811,63.6581,37762],[0.775,63.7732,64.0508,37762],[0.78,64.1648,64.443,37762],[0.785,64.5561,64.8349,37762],[0.79,64.9469,65.2264,37762],[0.795,65.3374,65.6174,37762],[0.8,65.7273,66.0079,37762],[0.805,66.1169,66.398,37762],[0.81,66.506,66.7878,37762],[0.815,66.8947,67.1773,37762],[0.82,67.2829,67.5663,37762],[0.825,67.6707,67.9549,37762],[0.83,68.0581,68.3431,37762],[0.835,68.445,68.7308,37762],[0.84,68.8314,69.118,37762],[0.845,69.2175,69.5046,37762],[0.85,69.603,69.8909,37762],[0.855,69.9881,70.2768,37762],[0.86,70.3727,70.6622,37762],[0.865,70.7569,71.0471,37762],[0.87,71.1407,71.4314,37762],[0.875,71.5239,71.8155,37762],[0.88,71.9067,72.1991,37762],[0.885,72.2891,72.5823,37762],[0.89,72.6709,72.9651,37762],[0.895,73.0523,73.3474,37762],[0.9,73.4333,73.7292,37762],[0.905,73.8137,74.1105,37762],[0.91,74.1936,74.4914,37762],[0.915,74.5731,74.8717,37762],[0.92,74.9521,75.2516,37762],[0.925,75.3306,75.6309,37762],[0.93,75.7086,76.0097,37762],[0.935,76.0861,76.3881,37762],[0.94,76.4631,76.766,37762],[0.945,76.8396,77.1435,37762],[0.95,77.2156,77.5203,37762],[0.955,77.5911,77.8966,37762],[0.96,77.9661,78.2724,37762],[0.965,78.3406,78.6478,37762],[0.97,78.7146,79.0228,37762],[0.975,79.0881,79.3973,37762],[0.98,79.461,79.7713,37762],[0.985,79.8334,80.1448,37762],[0.99,80.2053,80.5177,37762],[0.995,80.5767,80.8901,37762],[1.0,80.9476,81.2619,37762],[1.005,81.3179,81.6333,37762],[1.01,81.6876,82.0041,37762],[1.015,82.0569,82.3744,37762],[1.02,82.4256,82.7442,37762],[1.025,82.7938,83.1134,37762],[1.03,83.1614,83.4821,37762],[1.035,83.5284,83.8502,37762],[1.04,83.8949,84.2177,37762],[1.045,84.2609,84.5847,37762],[1.05,84.6263,84.951,37762],[1.055,84.9911,85.3169,37762],[1.06,85.3554,85.6822,37762],[1.065,85.7191,86.047,37762],[1.07,86.0823,86.4111,37762],[1.075,86.4448,86.7746,37762],[1.08,86.8068,87.1376,37762],[1.085,87.1682,87.5001,37762],[1.09,87.529,87.8621,37762],[1.095,87.8893,88.2234,37762],[1.1,88.2489,88.5842,37762],[1.105,88.608,88.9444,37762],[1.11,88.9665,89.304,37762],[1.115,89.3243,89.663,37762],[1.12,89.6816,90.0213,37762],[1.125,90.0383,90.379,37762],[1.13,90.3943,90.7362,37762],[1.135,90.7498,91.0928,37762],[1.14,91.1046,91.4486,37762],[1.145,91.4588,91.804,37762],[1.15,91.8124,92.1586,37762],[1.155,92.1654,92.5127,37762],[1.16,92.5178,92.8661,37762],[1.165,92.8695,93.2189,37762],[1.17,93.2206,93.5709,37762],[1.175,93.571,93.9224,37762],[1.18,93.9208,94.2732,37762],[1.185,94.27,94.6234,37762],[1.19,94.6185,94.9729,37762],[1.195,94.9664,95.3218,37762],[1.2,95.3136,95.6701,37762],[1.205,95.6601,96.0177,37762],[1.21,96.006,96.3647,37762],[1.215,96.3513,96.711,37762],[1.22,96.6958,97.0567,37762],[1.225,97.0397,97.4017,37762],[1.23,97.3829,97.7461,37762],[1.235,97.7255,98.0898,37762],[1.24,98.0673,98.4328,37762],[1.245,98.4085,98.7752,37762],[1.25,98.749,99.1169,37762],[1.255,99.0888,99.4579,37762],[1.26,99.4279,99.7982,37762],[1.265,99.7663,100.138,37762],[1.27,100.104,100.477,37762],[1.275,100.441,100.815,37762],[1.28,100.766,101.152,39360],[1.285,101.102,101.489,39360],[1.29,101.438,101.825,39360],[1.295,101.772,102.16,39360],[1.3,102.105,102.495,39472],[1.305,102.438,102.829,39472],[1.31,102.76,103.162,38608],[1.315,103.095,103.494,38608],[1.32,103.427,103.826,38776],[1.325,103.758,104.156,38776],[1.33,104.087,104.486,38776],[1.335,104.412,104.815,38990],[1.34,104.74,105.144,38990],[1.345,105.067,105.472,38943],[1.35,105.392,105.799,38951],[1.355,105.717,106.125,39030],[1.36,106.042,106.45,39109],[1.365,106.363,106.775,39512],[1.37,106.686,107.099,39512],[1.375,107.009,107.422,39502],[1.38,107.33,107.745,39502],[1.385,107.65,108.066,39618],[1.39,107.97,108.387,39628],[1.395,108.288,108.707,39623],[1.4,108.606,109.026,39698],[1.405,108.923,109.344,39772],[1.41,109.238,109.662,39778],[1.415,109.554,109.978,39872],[1.42,109.868,110.294,39898],[1.425,110.181,110.609,40436],[1.43,110.494,110.923,40437],[1.435,110.805,111.236,40505],[1.44,111.116,111.549,40558],[1.445,111.427,111.86,40467],[1.45,111.736,112.171,40546],[1.455,112.044,112.481,40692],[1.46,112.346,112.789,40571],[1.465,112.656,113.097,40506],[1.47,112.964,113.404,40511],[1.475,113.27,113.711,40527],[1.48,113.572,114.016,40753],[1.485,113.875,114.32,40595],[1.49,114.178,114.624,41118],[1.495,114.479,114.926,41286],[1.5,114.78,115.228,41428],[1.505,115.079,115.529,41486],[1.51,115.378,115.828,41272],[1.515,115.675,116.127,41208],[1.52,115.972,116.425,41329],[1.525,116.267,116.722,41432],[1.53,116.562,117.017,41394],[1.535,116.855,117.312,41466],[1.54,117.148,117.606,41604],[1.545,117.439,117.899,41604],[1.55,117.729,118.19,41710],[1.555,118.019,118.481,41721],[1.56,118.306,118.771,42105],[1.565,118.593,119.059,42327],[1.57,118.879,119.347,42431],[1.575,119.165,119.633,42431],[1.58,119.449,119.919,42304],[1.585,119.732,120.203,42381],[1.59,120.013,120.486,42295],[1.595,120.294,120.768,42169],[1.6,120.574,121.048,42189],[1.605,120.852,121.328,42263],[1.61,121.128,121.606,42675],[1.615,121.402,121.883,42799],[1.62,121.675,122.159,42937],[1.625,121.948,122.433,42947],[1.63,122.218,122.706,43315],[1.635,122.489,122.977,43283],[1.64,122.75,123.247,43046],[1.645,123.02,123.515,43072],[1.65,123.284,123.781,42901],[1.655,123.549,124.045,43206],[1.66,123.811,124.307,43488],[1.665,124.069,124.567,43988],[1.67,124.325,124.823,43972],[1.675,124.576,125.074,43993],[1.68,124.818,125.317,44094],[1.685,125.051,125.55,43940],[1.69,125.267,125.764,43691],[1.695,125.449,125.947,43764],[1.7,125.575,126.063,45116],[1.705,125.548,126.01,45838],[1.71,124.95,125.286,46346],[1.715,120.457,119.971,47118],[1.72,107.909,106.889,50202],[1.725,92.8176,91.7979,56104],[1.73,78.8643,78.0172,60922],[1.735,66.9696,66.3301,65834],[1.74,57.1089,56.6484,69737],[1.745,48.9738,48.6738,72983],[1.75,42.2754,42.0991,73810],[1.755,36.74,36.6611,71333],[1.76,32.13,32.1444,69024],[1.765,28.2939,28.3767,66834],[1.77,25.081,25.2202,65066],[1.775,22.3797,22.5641,63175],[1.78,20.0969,20.3193,61983],[1.785,18.1472,18.4139,60811],[1.79,16.4936,16.7897,59400],[1.795,15.079,15.3993,58894],[1.8,13.8626,14.2041,58249],[1.805,12.8128,13.1724,57621],[1.81,11.9032,12.2782,57023],[1.815,11.1131,11.5001,56400],[1.82,10.4157,10.8204,56346],[1.825,9.80724,10.2244,55851],[1.83,9.26222,9.69973,55555],[1.835,8.78669,9.23641,55342],[1.84,8.36509,8.82569,55193],[1.845,7.98999,8.46036,54795],[1.85,7.65448,8.13429,54317],[1.855,7.35385,7.84242,54015],[1.86,7.08516,7.58033,53920],[1.865,6.84047,7.34418,53851],[1.87,6.62101,7.13079,53656],[1.875,6.42212,6.93754,53505],[1.88,6.23889,6.76193,53410],[1.885,6.07176,6.60187,53181],[1.89,5.91985,6.45558,53318],[1.895,5.7794,6.32156,53252],[1.9,5.65541,6.1984,52909],[1.905,5.53726,6.08487,53105],[1.91,5.42712,5.97995,53056],[1.915,5.3235,5.88295,53010],[1.92,5.23361,5.79284,52687],[1.925,5.14487,5.70899,52885],[1.93,5.06035,5.63067,52650],[1.935,4.98711,5.55746,52634],[1.94,4.91193,5.48872,52452],[1.945,4.84757,5.42413,52657],[1.95,4.78027,5.36313,52616],[1.955,4.72239,5.3055,52401],[1.96,4.66895,5.25077,52525],[1.965,4.61184,5.19879,52449],[1.97,4.5619,5.14922,52605],[1.975,4.50704,5.10191,52304],[1.98,4.46122,5.05672,52346],[1.985,4.41839,5.01327,52349],[1.99,4.3706,4.97155,52310],[1.995,4.32838,4.93143,52526],[2.0,4.28996,4.8926,52551]]" hidden>
@@ -494,17 +494,20 @@
         <p class="plot-note">Across 400 load steps, my solver used <strong>6.3%</strong> as many degrees of freedom on average as the body-fitted COMSOL model. The two force curves differed by <strong>0.17%</strong> in relative L² norm.</p>
         <p class="plot-foot">The lower plot shows the force difference (cut-cell minus COMSOL) for this quasi-static test. The dynamic simulations remain qualitative.</p>
       </div>
+      <p class="study-advisor"><strong>Advisor:</strong> Panayiotis Papadopoulos</p>
     </div>
     <div class="study-body">
       <div class="study-copy">
         <h4>The challenge</h4>
-        <p>In a phase-field model, a crack is a narrow band of damage. A fine mesh must resolve it, but the crack path is unknown.</p>
-        <h4>Adaptive cut cells</h4>
-        <p>We extended our lab’s cut-cell method to fracture. The solid’s boundary cuts through a regular grid, and the solver refines cells wherever damage grows.</p>
-        <h4>A benchmark</h4>
-        <p>On a plate with three holes, our solver used far fewer unknowns than the reference model and produced nearly the same force–displacement curve.</p>
-        <h4>Next steps</h4>
-        <p>Cutting along the damage band creates two crack faces. We’ll compare the predicted opening under fluid pressure with analytical solutions.</p>
+        <p>Accurate simulations require a high-quality mesh.</p>
+        <h4>What is a cut cell?</h4>
+        <p>A grid cell crossed by a material boundary.</p>
+        <h4>What is a phase field?</h4>
+        <p>It represents a crack as a narrow band of damage.</p>
+        <h4>Advantages of the combination</h4>
+        <p>Adaptive refinement, complex geometry, new crack surfaces, and design optimization.</p>
+        <h4>Applications</h4>
+        <p>Porous plates, metamaterials, soft material fracture, and hydraulic fracturing.</p>
       </div>
       <div class="study-actions">
         <details class="study-output" open><summary>Key papers (2)</summary><ul><li><details class="pub-preview"><summary><img class="pub-thumb" src="research/fracture/lab/cut_crack.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[1]</span> A cut-cell finite element method for quasi-static phase-field fracture<small>IJNME · Manuscript in preparation</small></span></summary><figure>
@@ -521,9 +524,7 @@
 
   <article id="flames" class="study" aria-labelledby="flames-name">
     <header class="study-header">
-      <div class="field"><span aria-hidden="true">02</span>Fluid mechanics &amp; combustion</div>
       <h3 id="flames-name">Ultrasonic extinction of small flames</h3>
-      <p class="meta">With Xishi Wang and Xinyan Huang · USTC · Started Oct&nbsp;2024</p>
     </header>
     <div class="study-stage" id="stage-flames">
       <div class="result-switch" role="group" aria-label="Study view" hidden>
@@ -597,17 +598,20 @@
         </div>
         <div class="cnf-strip"><div class="cnf-set" role="group" aria-label="Main text"><span>Main text</span><button type="button" data-figure="1" data-src="research/flames/cnf/1.webp" data-ids="1" data-label="1" data-thumb="research/flames/cnf/1-thumb.webp" data-alt="Droplet combustion rig, ultrasound transducer, cameras and schlieren optics." aria-label="Figure 1" title="Fig. 1"></button><button type="button" data-figure="2" data-src="research/flames/cnf/2.webp" data-ids="2" data-label="2" data-thumb="research/flames/cnf/2-thumb.webp" data-alt="Top and front views of four ethanol flame regimes with droplet size and burning rate measurements." aria-label="Figure 2" title="Fig. 2"></button><button type="button" data-figure="3" data-src="research/flames/cnf/3.webp" data-ids="3" data-label="3" data-thumb="research/flames/cnf/3-thumb.webp" data-alt="Infrared sequences and temperature profiles for the four ethanol flame regimes." aria-label="Figure 3" title="Fig. 3"></button><button type="button" data-figure="4" data-src="research/flames/cnf/4-5-6.svg" data-ids="4 5 6" data-label="4–6" data-thumb="research/flames/cnf/4-5-6-thumb.svg" data-alt="Schlieren images and acoustic forcing above measured and predicted flame-cap angles and burning rates." aria-label="Figure 4–6" title="Fig. 4–6"></button></div><div class="cnf-set" role="group" aria-label="Supplement"><span>Supplement</span><button type="button" data-figure="S1" data-src="research/flames/cnf/S1.webp" data-ids="S1" data-label="SM1–1" data-thumb="research/flames/cnf/S1-thumb.webp" data-alt="Fifteen schlieren frames show a candle flame bending and going out under ultrasound." aria-label="Figure SM1–1" title="Fig. SM1–1"></button><button type="button" data-figure="S2" data-src="research/flames/cnf/S2.webp" data-ids="S2" data-label="SM2–1" data-thumb="research/flames/cnf/S2-thumb.webp" data-alt="Fifteen schlieren frames show a Bunsen burner flame stretching, breaking up and going out." aria-label="Figure SM2–1" title="Fig. SM2–1"></button><button type="button" data-figure="S3" data-src="research/flames/cnf/S3-S4.svg" data-ids="S3 S4" data-label="SM3–1 &amp; SM3–2" data-thumb="research/flames/cnf/S3-S4-thumb.svg" data-alt="High-speed droplet images above records of angular and radial motion with and without ultrasound." aria-label="Figure SM3–1 &amp; SM3–2" title="Fig. SM3–1 &amp; SM3–2"></button></div></div>
       </div>
+      <p class="study-advisor"><strong>Advisors:</strong> Xishi Wang and Xinyan Huang</p>
     </div>
     <div class="study-body">
       <div class="study-copy">
-        <h4>The puzzle</h4>
-        <p>Low-frequency sound can push a flame away from its fuel. How can ultrasound put it out when the air moves so little each cycle?</p>
+        <h4>The challenge</h4>
+        <p>How can tiny air motions at 38 kHz put out a flame?</p>
         <h4>One-sided extinction</h4>
-        <p>Our 38 kHz source extinguished candle, burner and droplet flames. At intermediate distances, the flame around an ethanol drop went out first on the side facing the source. A blue cap briefly remained on the far side.</p>
+        <p>A blue cap remained on the droplet’s far side.</p>
+        <h4>Proposed mechanism</h4>
+        <p>Acoustic streaming may stretch the flame.</p>
         <h4>Our model</h4>
-        <p>We proposed that ultrasound drives a steady airflow that stretches the flame. Calibrated at one distance, our model captured how cap size and burning rate changed at other distances.</p>
+        <p>We predicted flame cap size and burning rate.</p>
         <h4>Open question</h4>
-        <p>Does this mechanism apply to other fuels and frequencies?</p>
+        <p>Does this hold for other fuels and frequencies?</p>
       </div>
       <div class="study-actions">
         <details class="study-output" open><summary>Key papers (3)</summary><ul><li><details class="pub-preview"><summary><img class="pub-thumb" src="research/flames/cnf-droplet-regimes.svg" width="943" height="776" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[3]</span> Extinction of small flames by high-frequency ultrasound: experiments and a reduced-order framework for single-droplet combustion<small>Combustion and Flame · Second round of revision</small></span></summary><figure>
@@ -627,9 +631,7 @@
 
   <article id="walker" class="study" aria-labelledby="walker-name">
     <header class="study-header">
-      <div class="field"><span aria-hidden="true">03</span>Robotics &amp; dynamics</div>
       <h3 id="walker-name">A four-legged passive dynamic walker</h3>
-      <p class="meta">Advised by Jianxun Ren, Tsinghua University · Sep&nbsp;2023 – Sep&nbsp;2024</p>
     </header>
     <div class="study-stage" id="stage-walker">
       <div class="result-switch" role="group" aria-label="Study view" hidden>
@@ -670,24 +672,27 @@
         <p class="plot-note">Each dot is a timed 40 cm descent. The 80 mm setting was faster on average, but the speeds overlapped. At 100 mm the walker could no longer take a step.</p>
         <p class="plot-foot">Sole radius 105 mm. Five trials at each height.</p>
       </div>
+      <p class="study-advisor"><strong>Advisor:</strong> Jianxun Ren</p>
     </div>
     <div class="study-body">
       <div class="study-copy">
         <h4>The challenge</h4>
-        <p>How can a four-legged robot walk downhill on gravity alone? Our early prototypes stalled because each landing weakened the sideways rocking needed to lift the feet.</p>
+        <p>How can a robot walk downhill on gravity alone?</p>
         <h4>Foot design</h4>
-        <p>We built each foot with two curved surfaces at different heights. As the foot rolls forward, it raises the hip relative to the ramp, sustaining the sideways swing.</p>
-        <h4>Hip height and speed</h4>
-        <p>As we raised the hip joints, the walker first sped up and then slowed down, just as our model predicted.</p>
+        <p>I gave each foot two curved surfaces at different heights.</p>
+        <h4>How it works</h4>
+        <p>Rolling lifts the hips and keeps the body rocking.</p>
+        <h4>Walking speed</h4>
+        <p>Speed peaked at an intermediate hip height.</p>
         <h4>Open question</h4>
-        <p>Could slipping explain why the walker moved faster than predicted on steeper slopes?</p>
+        <p>Why was it faster than predicted on steep slopes?</p>
       </div>
       <figure class="gait-note">
         <div class="gait-pair">
           <img width="1048" height="401" src="research/walker/weight-transfer.jpg" alt="My five sketches of the walker rocking left, level, right, level and left again." loading="lazy" decoding="async">
           <img width="920" height="248" src="research/walker/support-frames.webp" alt="Five corresponding poses from a continuous front-view trial." loading="lazy" decoding="async">
         </div>
-        <figcaption><strong>One gait cycle</strong>Compare my sketches with the test footage. The blue bar tilts toward the feet carrying the load.</figcaption>
+        <figcaption><strong>One gait cycle</strong>The blue bar tilts toward the supporting feet.</figcaption>
       </figure>
       <div class="study-actions">
         <details class="study-output" open><summary>Patent</summary><ul><li><details class="pub-preview"><summary><img class="pub-thumb" src="research/walker/patent-geometry.webp" width="1033" height="564" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[6]</span> A four-legged passive dynamic walking robot<small>2025 · Chinese invention patent ZL202510372088.8 · First inventor</small></span></summary><figure>

@@ -25,9 +25,13 @@
   margin-top: 36px; padding-top: 36px;
 }
 .study-header { grid-area: title; }
-.field { font: 600 13.5px/1.4 var(--sans); letter-spacing: .02em; color: var(--link); margin-bottom: 7px; }
+.study-advisor {
+  margin-top: 18px; color: var(--ink);
+  font: clamp(19px, 1.6vw, 22px)/1.35 var(--serif); text-wrap: pretty;
+}
+.study-advisor strong { color: #164e77; font-weight: 600; }
 .study h3, .venture h3, .cycling h3 { font-size: clamp(26px,2.35vw,31px); line-height: 1.13; }
-.study .meta, .venture .meta { margin-top: 7px; }
+.venture .meta { margin-top: 7px; }
 .study-body { grid-area: body; min-width:0; }
 .study-copy h4 {
   margin:0 0 4px;
@@ -44,14 +48,6 @@
     gap:19px clamp(30px,4vw,50px);
     align-items:start;
   }
-  .study-header {
-    display:grid; min-width:0;
-    grid-template-columns:minmax(0,1fr) auto;
-    gap:6px 20px; align-items:baseline;
-  }
-  .study-header .field { grid-area:1/1; margin:0; }
-  .study-header h3 { grid-area:2/1/3/-1; text-wrap:balance; }
-  .study-header .meta { grid-area:1/2; margin:0; font-size:13.5px; text-align:right; }
   .study .reel, .study-body { align-self:start; }
   .study:has(.study-output .pub-preview[open]) .reel { align-self:start; }
   .study .story-controls { margin-top:11px; }
@@ -179,7 +175,6 @@ html:has(.theater[open]) { overflow: hidden; }
   .playback { width: 27px; height: 27px; }
   .story-controls { gap: 8px; }
   .scene-caption { font-size: 13px; }
-  .study .meta { font-size: 13px; }
   .study + .study, .venture + .venture, .venture + .cycling { margin-top: 27px; padding-top: 27px; }
   .theater header { padding: 12px; gap: 8px; }
   .theater video { height: auto; max-height: 70dvh; }
@@ -241,7 +236,6 @@ html:has(.theater[open]) { overflow: hidden; }
 }
 
 @media (max-width: 560px) {
-  .study .meta {text-wrap: pretty;}
   .chapter {display: grid; grid-template-rows: auto 1fr auto;}
   .chapter span { text-wrap: balance; }
 }
@@ -292,11 +286,6 @@ html:has(.theater[open]) { overflow: hidden; }
 
 
 /* The comparison view reuses each project's player, controls and bibliography. */
-.study-header .field { display:flex; gap:11px; align-items:baseline; }
-.study-header .field > span {
-  font:500 12px/1.35 ui-monospace, Consolas, monospace;
-  color:#637781; letter-spacing:.035em;
-}
 .study-view { display:none; }
 @media screen and (min-width:1000px) {
   @supports (grid-template-rows:subgrid) and selector(section:has(input:checked)) {
@@ -328,23 +317,22 @@ html:has(.theater[open]) { overflow: hidden; }
       grid-template-columns:minmax(0,1fr);
       grid-template-rows:subgrid;
       grid-template-areas:none;
-      grid-row:2/span 6;
+      grid-row:2/span 4;
       align-self:stretch;
       padding:0; margin:0; border:0; gap:0;
       min-width:0;
     }
     #research:has(#research-compare:checked) .study-header,
     #research:has(#research-compare:checked) .study-body { display:contents; }
-    #research:has(#research-compare:checked) .field {
-      grid-area:1/1; margin:0 0 12px; font-size:13px;
+    #research:has(#research-compare:checked) .study-advisor {
+      margin-top:auto; padding-top:12px; font-size:17px; line-height:1.35;
     }
-    #research:has(#research-compare:checked) .reel { grid-area:2/1; min-width:0; align-self:start; }
     #research:has(#research-compare:checked) .study h3 {
-      grid-area:3/1; align-self:center;
+      grid-area:2/1; align-self:center;
       font-size:clamp(24px,2.14vw,27px); line-height:1.1; padding:12px 0 9px;
     }
     #research:has(#research-compare:checked) .study-copy {
-      grid-area:4/1; min-width:0; font-size:16.5px; padding-bottom:13px;
+      grid-area:3/1; min-width:0; font-size:16.5px; padding-bottom:13px;
     }
     #research:has(#research-compare:checked) .study-copy p { line-height:1.45; }
     #research:has(#research-compare:checked) .study-copy h4 { display:inline; margin:0 .25em 0 0; }
@@ -352,11 +340,8 @@ html:has(.theater[open]) { overflow: hidden; }
     #research:has(#research-compare:checked) .study-copy p:not(:last-child)::after {
       content:""; display:block; height:9px;
     }
-    #research:has(#research-compare:checked) .study .meta { text-align:left;
-      grid-area:5/1; font-size:13px; margin:0 0 11px; text-wrap:pretty;
-    }
     #research:has(#research-compare:checked) .study-actions {
-      grid-area:6/1; min-width:0; margin:0; padding-top:3px; font-size:13px;
+      grid-area:4/1; min-width:0; margin:0; padding-top:3px; font-size:13px;
     }
     #research:has(#research-compare:checked) .study-actions > .read-story { font-size:13px; }
     #research:has(#research-compare:checked) .study-output > summary { max-width:calc(100% - 92px); gap:5px; }
@@ -391,31 +376,12 @@ html:has(.theater[open]) { overflow: hidden; }
   }
 }
 
-/* In the normal view, the film highlights the relevant row without reflow.
-   The three-column comparison keeps its short, changing scene caption. */
-#fracture .cutcell-guide { display:none; }
+/* The short clip caption is only shown in the comparison view. */
 @media screen {
   #fracture .scene-caption { display:none; }
-  #fracture .cutcell-guide {
-    display:grid; grid-template-columns:max-content minmax(0,1fr);
-    gap:7px 13px; margin-top:14px; line-height:1.4;
-  }
-  #fracture .cutcell-guide h4 {
-    font:inherit; font-weight:600; color:var(--ink);
-    padding-left:9px; border-left:2px solid transparent;
-  }
-  #fracture .cutcell-guide h4.in-frame { color:var(--link); border-color:currentColor; }
-  #fracture .cutcell-guide h4.in-frame + p { color:var(--text); }
-}
-@container (max-width:420px) {
-  #fracture .cutcell-guide { display:block; }
-  #fracture .cutcell-guide h4 { display:inline; margin-right:.25em; padding-left:6px; }
-  #fracture .cutcell-guide p { display:inline; }
-  #fracture .cutcell-guide p:not(:last-child)::after { content:""; display:block; height:7px; }
 }
 @media screen and (min-width:1000px) {
   @supports (grid-template-rows:subgrid) and selector(section:has(input:checked)) {
-    #research:has(#research-compare:checked) #fracture .cutcell-guide { display:none; }
     #research:has(#research-compare:checked) #fracture .scene-caption { display:block; }
   }
 }

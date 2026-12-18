@@ -23,9 +23,6 @@
     background:currentColor; transform:scaleX(0); transform-origin:left;
   }
   .sections a[aria-current]::after, .sections a:hover::after { transform:scaleX(1); }
-  .intro-lines > span { display:block; }
-  .intro-lines > span + span { margin-top:5px; }
-  .intro .identity strong { color:#164e77; }
   .rank-note p { z-index:5; }
   #honors .is-split .honor-preview { top:calc(var(--header-h) + 15px); }
   /* A fixed award can be addressed by its original photo ID.
@@ -38,7 +35,7 @@
   .study-actions .read-story::after, .project-links .read-story::after { content:"\00a0→"; }
   #fracture .study-actions .read-story::after { content:"\00a0↗"; }
   #fracture .study-actions .read-story { display:inline-flex; align-items:center; }
-  .study-header .field, .pub-group > h3 { letter-spacing:.01em; }
+  .pub-group > h3 { letter-spacing:.01em; }
   .study .study-copy h4 { display:inline; margin:0 .42em 0 0; color:var(--ink); }
   .study .study-copy p { display:inline; }
   .study .study-copy p:not(:last-child)::after { content:""; display:block; height:11px; }
@@ -50,7 +47,7 @@
 }
 @media screen and (min-width:1000px) {
   @supports (grid-template-rows:subgrid) and selector(section:has(input:checked)) {
-    #research:has(#research-compare:checked) .study-stage { grid-area:2/1; }
+    #research:has(#research-compare:checked) .study-stage { grid-area:1/1; align-self:stretch; display:flex; flex-direction:column; }
   }
 }
 @media screen and (min-width:741px) and (max-width:849px) {
@@ -81,7 +78,6 @@
   .home .has-sections.expanded .sections { display:flex; }
   .home .sections a { flex:0 0 30%; padding-block:12px; text-align:center; }
   .study .study-copy h4 { font-size:14px; }
-  .intro-lines > span + span { margin-top:7px; }
 }
 @media screen and (max-width:370px) {
   .home .contents .sections { font-size:13px; }

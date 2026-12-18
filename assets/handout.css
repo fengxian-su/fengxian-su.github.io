@@ -38,6 +38,9 @@
   .intro .identity h1 span { font-size:13pt; margin:0 0 0 .1em; display:inline-block; }
   .identity p { font:10pt/1.25 var(--serif); margin-top:4pt; }
   .identity p.application { font:9pt/1.3 var(--sans); margin-top:4pt; }
+  .profile-interests { break-inside: avoid; }
+  .profile-interests dl { margin-top:2pt; gap:2pt 9pt; }
+  .profile-interests :is(dt,dd) { font-size:9pt; line-height:1.25; }
   #education > h2 { margin-bottom:1pt; }
   .education-table tr { grid-template-columns:40% minmax(0,1fr) 100pt; gap:9pt; padding:6pt 0; }
   .education-table th { grid-template-columns:27pt 1fr; column-gap:7pt; }
@@ -71,9 +74,9 @@
   }
   .home .study { grid-template-areas:'film title' 'film body'; }
   .home .study + .study, .home .venture + .venture, .home .venture + .cycling { margin-top:12pt; padding-top:11pt; }
-  .home .field { font-size:8pt; line-height:1.25; margin:0 0 2pt; }
+  .home .study-advisor { font-size:10pt; line-height:1.25; margin:5pt 0 0; }
   .home .study h3, .home .venture h3, .home .cycling h3 { font-size:15pt; line-height:1.1; }
-  .home .study .meta, .home .venture .meta { font:8.7pt/1.3 var(--sans); margin-top:3pt; }
+  .home .venture .meta { font:8.7pt/1.3 var(--sans); margin-top:3pt; }
   .home .study-body p, .home .venture-story p:not(.meta), .home .ride-roles p { font:10pt/1.27 var(--serif); }
   .home .study-copy h4, .home .venture-point h4 { display:inline; margin:0 .4em 0 0; font:600 9pt/1.27 var(--sans); }
   .home .study-copy p { display:inline; }
