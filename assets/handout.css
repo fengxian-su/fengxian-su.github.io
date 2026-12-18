@@ -75,7 +75,10 @@
   .home .study h3, .home .venture h3, .home .cycling h3 { font-size:15pt; line-height:1.1; }
   .home .study .meta, .home .venture .meta { font:8.7pt/1.3 var(--sans); margin-top:3pt; }
   .home .study-body p, .home .venture-story p:not(.meta), .home .ride-roles p { font:10pt/1.27 var(--serif); }
-  .home .study-body p + p, .home .venture-story p + p { margin-top:4pt; }
+  .home .study-copy h4, .home .venture-point h4 { display:inline; margin:0 .4em 0 0; font:600 9pt/1.27 var(--sans); }
+  .home .study-copy p { display:inline; }
+  .home .study-copy p:not(:last-child)::after { content:""; display:block; height:3pt; }
+  .home .venture-point { margin-top:4pt; font:10pt/1.27 var(--serif); }
   .reel { align-self:center; }
   .reel .story-controls { display:block !important; margin:0; }
   .reel .scenes { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6pt 5pt; }
@@ -94,8 +97,7 @@
   .home .album figure[data-print-photo] { display:block !important; }
   .home .album figure a { visibility:visible; }
   .home .album figure img { width:100%; height:75pt; object-fit:cover; border-radius:2pt; }
-  #photo-scimeet-eccsm img { object-position:50% 24%; }
-  #photo-scimeet-pitch img { object-position:50% 31%; }
+  .home .meeting .album figure img { object-fit:contain; background:none; }
   #photo-matchbox-wristbands img { object-position:50% 70%; }
   #photo-matchbox-expe img { object-position:50% 54%; }
   .home .ride-grid { grid-template-columns:1fr 1.6fr 1fr; gap:5pt; }

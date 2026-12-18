@@ -902,7 +902,15 @@
     const count = one('output',album);
     const browse = one('.browse-photos',album);
     const sheet = one('.album-sheet',album);
+    const columns = Number(sheet.dataset.columns) || 4;
     const options = [];
+    function setBrowsing(open) {
+      sheet.hidden = !open;
+      browse.setAttribute('aria-expanded', String(open));
+      browse.title = open ? ui('Close photos','关闭照片') : ui('Browse all photos','浏览全部照片');
+      browse.setAttribute('aria-label', browse.title);
+      album.classList.toggle('browsing',open);
+    }
     let index = 0, playing = !preferStill() && !!io, visible = false, timer;
     let hover = false, touch = null, suppressTap = false, waiting = null;
     function focusPhotoControl(control) {
@@ -915,9 +923,7 @@
     // until the reader requests them, or rotate away from a chosen photograph.
     function closeSheet(focusButton = false) {
       if (sheet.hidden) return;
-      sheet.hidden = true;
-      browse.setAttribute('aria-expanded','false');
-      album.classList.toggle('browsing',false);
+      setBrowsing(false);
       if (focusButton) focusPhotoControl(browse);
     }
     function openSheet() {
@@ -941,17 +947,19 @@
           sheet.append(button);
           options.push(button);
         });
-        const back = document.createElement('button');
-        back.type = 'button';
-        back.textContent = ui('Close','关闭');
-        back.addEventListener('click',()=>closeSheet(true));
-        sheet.append(back);
-        options.push(back);
+        // A full grid closes with the toolbar toggle or Escape.
+        if (photos.length % columns) {
+          const back = document.createElement('button');
+          back.type = 'button';
+          back.className = 'close-sheet';
+          back.textContent = ui('Close','关闭');
+          back.addEventListener('click',()=>closeSheet(true));
+          sheet.append(back);
+          options.push(back);
+        }
       }
       photos.forEach((_,i)=>options[i].setAttribute('aria-current',String(i===index)));
-      sheet.hidden = false;
-      album.classList.toggle('browsing',true);
-      browse.setAttribute('aria-expanded','true');
+      setBrowsing(true);
       focusPhotoControl(options[index]);
     }
     browse.addEventListener('click',()=>sheet.hidden ? openSheet() : closeSheet(true));
@@ -1020,8 +1028,8 @@
       }
       const current = options.indexOf(e.target);
       if (!sheet.hidden && current>=0) {
-        const next = {ArrowLeft:current-1,ArrowRight:current+1,ArrowUp:current-4,
-          ArrowDown:current+4,Home:0,End:photos.length-1}[e.key];
+        const next = {ArrowLeft:current-1,ArrowRight:current+1,ArrowUp:current-columns,
+          ArrowDown:current+columns,Home:0,End:photos.length-1}[e.key];
         if (!Number.isInteger(next)) return;
         e.preventDefault();
         focusPhotoControl(options[(next+options.length)%options.length]);

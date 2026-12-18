@@ -24,7 +24,7 @@ main.scimeet .story .meta { margin-top: 7px; }
   /* Keep the dock within reach below the project bar, including the phone rim. */
   max-height: calc(100svh - 96px); scroll-margin-block: 8px;
 }
-.demo-links { display: flex; gap: 25px; justify-content: center; margin-top: 13px; font: 14px/1.45 var(--sans); }
+.demo-links { display: flex; flex-wrap:wrap; gap: 6px 18px; justify-content: center; margin-top: 13px; font: 14px/1.45 var(--sans); }
 .tour { grid-area: guide; border-top: 1px solid var(--line); font: 14px/1.48 var(--sans); }
 .tour p { margin-top: 13px; }
 #tour-prompt { min-height: 2lh; text-wrap: pretty; }
@@ -33,8 +33,7 @@ main.scimeet .story .meta { margin-top: 7px; }
 .disclosure { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .gallery { grid-area: pictures; position: relative; align-self: start; }
 .scimeet .gallery figure { margin: 0; }
-.gallery img { aspect-ratio: 2.03; object-fit: cover; object-position: 52% 42%; }
-.gallery figure:first-child img { object-position: center 56%; }
+.gallery img { aspect-ratio: 1.47; object-fit: contain; background: #f5f7f8; }
 .gallery figcaption { font-size: 13px; min-height: 3em; margin-right: 134px; }
 .gallery-controls { display: flex; align-items: center; justify-content: flex-end; position: absolute; right: 0; bottom: 5px; }
 .gallery-controls button { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; font: 17px/1 var(--sans); }
@@ -113,7 +112,6 @@ main.scimeet .story .meta { margin-top: 7px; }
   .tour { display: flex; flex-direction: column; }
   .tour .disclosure { margin-top: 5px; }
   .phone iframe { height: clamp(536px, 148vw, 610px); }
-  .gallery img { aspect-ratio: 1.67; }
   .handoff { column-gap: 10px; }
   .scimeet #eccsm { row-gap: 20px; }
   .scimeet .reflection h3 { font-size: 24px; }

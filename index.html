@@ -497,14 +497,14 @@
     </div>
     <div class="study-body">
       <div class="study-copy">
-        <h4>The problem</h4>
-        <p>In phase-field fracture, a crack appears as a narrow band of damage. How can we resolve that band without refining the entire mesh?</p>
-        <h4>What I did</h4>
-        <p>I extended our group’s cut-cell finite element method to quasi-static fracture. My solver cuts cells where the solid’s boundary crosses a Cartesian grid and refines cells where damage grows.</p>
-        <h4>Why it matters</h4>
-        <p>For a three-hole plate, my solver used just <strong>6.3%</strong> of the degrees of freedom of a body-fitted COMSOL model on average. The relative L² difference between the force curves was <strong>0.17%</strong>.</p>
-        <h4>What’s next</h4>
-        <p>The dynamic results are still qualitative. I’ll vary the grid spacing and time step separately to see which features of the crack path persist.</p>
+        <h4>The challenge</h4>
+        <p>In a phase-field model, a crack is a narrow band of damage. A fine mesh must resolve it, but the crack path is unknown.</p>
+        <h4>Adaptive cut cells</h4>
+        <p>We extended our lab’s cut-cell method to fracture. The solid’s boundary cuts through a regular grid, and the solver refines cells wherever damage grows.</p>
+        <h4>A benchmark</h4>
+        <p>On a plate with three holes, our solver used far fewer unknowns than the reference model and produced nearly the same force–displacement curve.</p>
+        <h4>Next steps</h4>
+        <p>Cutting along the damage band creates two crack faces. We’ll compare the predicted opening under fluid pressure with analytical solutions.</p>
       </div>
       <div class="study-actions">
         <details class="study-output" open><summary>Key papers (2)</summary><ul><li><details class="pub-preview"><summary><img class="pub-thumb" src="research/fracture/lab/cut_crack.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[1]</span> A cut-cell finite element method for quasi-static phase-field fracture<small>IJNME · Manuscript in preparation</small></span></summary><figure>
@@ -600,12 +600,14 @@
     </div>
     <div class="study-body">
       <div class="study-copy">
-        <h4>The experiment</h4>
-        <p>I used schlieren imaging to visualize a 38 kHz sound field. We filmed flames going out on a candle, a Bunsen burner and an ethanol droplet.</p>
-        <h4>A surviving cap</h4>
-        <p>I found that a small flame cap could survive on the far side of the droplet. At 17 mm from the source, the burning-rate constant fell to <strong>16.8%</strong> of its value without ultrasound.</p>
-        <h4>Prediction</h4>
-        <p>I calibrated my model of the flame cap at 16 mm. At seven other distances, the root-mean-square error in its predicted half-angle was <strong>0.9°</strong>.</p>
+        <h4>The puzzle</h4>
+        <p>Low-frequency sound can push a flame away from its fuel. How can ultrasound put it out when the air moves so little each cycle?</p>
+        <h4>One-sided extinction</h4>
+        <p>Our 38 kHz source extinguished candle, burner and droplet flames. At intermediate distances, the flame around an ethanol drop went out first on the side facing the source. A blue cap briefly remained on the far side.</p>
+        <h4>Our model</h4>
+        <p>We proposed that ultrasound drives a steady airflow that stretches the flame. Calibrated at one distance, our model captured how cap size and burning rate changed at other distances.</p>
+        <h4>Open question</h4>
+        <p>Does this mechanism apply to other fuels and frequencies?</p>
       </div>
       <div class="study-actions">
         <details class="study-output" open><summary>Key papers (3)</summary><ul><li><details class="pub-preview"><summary><img class="pub-thumb" src="research/flames/cnf-droplet-regimes.svg" width="943" height="776" alt="" loading="lazy" decoding="async"><span class="ref-text"><span class="ref-index">[3]</span> Extinction of small flames by high-frequency ultrasound: experiments and a reduced-order framework for single-droplet combustion<small>Combustion and Flame · Second round of revision</small></span></summary><figure>
@@ -672,11 +674,13 @@
     <div class="study-body">
       <div class="study-copy">
         <h4>The challenge</h4>
-        <p>My first prototype stalled on the ramp. How could gravity lift a pair of feet clear of the ground on every step?</p>
-        <h4>My design</h4>
-        <p>I gave each foot two curved surfaces at different heights. As the body rocks sideways, one pair of legs bears the weight and the other swings forward. No motors or batteries are needed.</p>
-        <h4>Ramp tests</h4>
-        <p>My model predicted a minimum slope of <strong>8°</strong>. The walker kept moving down slopes as shallow as <strong>7.3°</strong>. I’m the first inventor on the granted patent for the walker.</p>
+        <p>How can a four-legged robot walk downhill on gravity alone? Our early prototypes stalled because each landing weakened the sideways rocking needed to lift the feet.</p>
+        <h4>Foot design</h4>
+        <p>We built each foot with two curved surfaces at different heights. As the foot rolls forward, it raises the hip relative to the ramp, sustaining the sideways swing.</p>
+        <h4>Hip height and speed</h4>
+        <p>As we raised the hip joints, the walker first sped up and then slowed down, just as our model predicted.</p>
+        <h4>Open question</h4>
+        <p>Could slipping explain why the walker moved faster than predicted on steeper slopes?</p>
       </div>
       <figure class="gait-note">
         <div class="gait-pair">
@@ -842,9 +846,18 @@
     <div class="venture-story">
       <h3>MatchBox</h3>
       <p class="meta"><strong>Stanford ME310</strong> with Prof. Mark Cutkosky, Sep&nbsp;2025&nbsp;– Jun&nbsp;2026</p>
-      <p>At <strong>Stanford EXPE</strong>, two strangers could spot each other when their badges flashed the same color. Their wristbands suggested a shared interest to start a conversation.</p>
-      <p>I interviewed three attendees and two organizers. One organizer worried about repeated requests from strangers, so we made contact sharing a two-way decision.</p>
-      <p>I led a five-person ME310 team building MindPen, a smart pen. I then joined Team Wearables and helped test MatchBox with groups of <span class="keep">20–30</span> at Stanford.</p>
+      <div class="venture-point">
+        <h4>Who to approach</h4>
+        <p>MatchBox is a wearable system that helps strangers start conversations at crowded events. When AI spots a shared interest between two people nearby, their badges flash the same color.</p>
+      </div>
+      <div class="venture-point">
+        <h4>What to say</h4>
+        <p>In our study, some pairs treated suggested questions like a checklist. The final wristbands show a single topic, such as cycling, and leave the opening line to the wearers.</p>
+      </div>
+      <div class="venture-point">
+        <h4>My role</h4>
+        <p>I led an early ME310 prototyping team in China. For MatchBox, I interviewed attendees and organizers, then ran live demos with our Stanford teammates at EXPE.</p>
+      </div>
       <div class="project-links"><a class="read-story" href="design/matchbox/" data-demo-article="matchbox" aria-label="MatchBox project page">Project page</a></div>
     </div>
     <div class="badge-product">
@@ -904,10 +917,26 @@
     <div class="venture-story">
       <h3>SciMeet <span lang="zh-CN">科遇</span></h3>
       <p class="meta">Founder and CEO, Jun&nbsp;2026&nbsp;– present</p>
-      <p>At my first symposium, I nearly missed a talk on acoustic fire suppression, the very subject of my own talk. Mine was in the graduate forum. The other was filed under forest fires.</p>
-      <p>I brought three USTC teammates together to build SciMeet. It uses AI to find related talks across sessions and suggest people to meet.</p>
-      <p>Nine months later, I returned to the symposium with SciMeet. Its 237 users made <strong>6,927 visits</strong>. By October, we had served as the official app for <strong>three conferences</strong>. The third, ECCSM-23, was our first profitable event.</p>
-      <div class="project-links"><a class="read-story" href="design/scimeet/" aria-label="SciMeet project page">Project page</a></div>
+      <div class="venture-point">
+        <h4>A talk I almost missed</h4>
+        <p>At my first symposium, I spoke about putting out flames with ultrasound. Another talk on the same subject was listed under forest fires.</p>
+      </div>
+      <div class="venture-point">
+        <h4>From badge to app</h4>
+        <p>Inspired by MatchBox, I recruited a team at USTC and led the design of SciMeet. The app uses AI to recommend talks and people based on each attendee’s research.</p>
+      </div>
+      <div class="venture-point">
+        <h4>Leading from Berkeley</h4>
+        <p>Attendees asked for an easier way to search. I proposed one search box for speakers, talks and topics, then coordinated the release with my teammates in Hefei.</p>
+      </div>
+      <div class="venture-point">
+        <h4>Back at the symposium</h4>
+        <p>Three conferences adopted SciMeet as their official app, including the one where I gave that talk.</p>
+      </div>
+      <div class="project-links">
+        <a class="read-story" href="design/scimeet/" aria-label="SciMeet project page">Project page</a>
+        <a class="product-video" href="https://www.youtube.com/watch?v=-SMRKO2T22M" target="_blank" rel="noopener noreferrer" aria-label="Watch the SciMeet video on YouTube">Watch on YouTube <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
     <div class="mobile-product">
       <noscript>
@@ -921,39 +950,47 @@
       </div>
       <p class="try-it">Sample ECCSM-23 program, in English and Chinese</p>
     </div>
-    <div class="album" role="group" aria-label="SciMeet at conferences">
-        <figure id="photo-scimeet-eccsm" data-label="ECCSM" data-thumb="images/contact/scimeet-eccsm.webp" data-print-photo>
-          <a href="images/scimeet_conference.webp" data-zoom><img width="1200" height="800" src="images/scimeet_conference.webp" loading="lazy" alt="Two SciMeet team members helping a conference visitor."></a>
-          <figcaption>I was at Berkeley during ECCSM-23. My teammates ran the desk in Hefei.</figcaption>
-        </figure>
-        <figure id="photo-scimeet-pitch" data-label="Pitch" data-thumb="images/contact/scimeet-pitch.webp" data-print-photo hidden>
-          <a href="design/scimeet/media/pitch.jpg" data-zoom><img width="1706" height="1279" src="design/scimeet/media/pitch.jpg" loading="lazy" alt="Presenting SciMeet to the incubator panel at USTC."></a>
-          <figcaption>Pitching SciMeet at USTC’s Institute of Advanced Technology.</figcaption>
-        </figure>
-        <figure id="photo-scimeet-check-in" data-label="Check-in" data-thumb="images/contact/scimeet-check-in.webp" hidden>
-          <a href="images/field/scimeet-checkin.webp" data-zoom><img width="1800" height="1350" src="images/field/scimeet-checkin.webp" loading="lazy" alt="A conference attendee getting started on a phone."></a>
-          <figcaption>Trying the app at registration, INESST, July 2026.</figcaption>
-        </figure>
-        <figure id="photo-scimeet-team" data-label="Team" data-thumb="images/contact/scimeet-team.webp" hidden>
-          <a href="images/scimeet-inesst.jpg" data-zoom><img width="920" height="690" src="images/scimeet-inesst.jpg" loading="lazy" alt="The team in white SciMeet shirts with the INESST sign."></a>
-          <figcaption>Our four-person team at INESST, July 2026.</figcaption>
-        </figure>
-        <figure id="photo-scimeet-poster" data-label="Poster" data-thumb="images/contact/scimeet-poster.webp" hidden>
-          <a href="images/scimeet-intro.jpg" data-zoom><img width="1140" height="855" src="images/scimeet-intro.jpg" loading="lazy" alt="A team member and an attendee shaking hands beside the SciMeet poster."></a>
-          <figcaption>Introducing SciMeet at our first conference, July 2026.</figcaption>
+    <div class="album" role="group" aria-label="SciMeet team and events">
+        <figure id="photo-scimeet-team" data-label="INESST" data-thumb="images/contact/scimeet-team.webp" data-print-photo>
+          <a href="design/scimeet/media/field/01-team.png" data-zoom><img width="660" height="448" src="design/scimeet/media/field/01-team.png" loading="lazy" decoding="async" alt="The four of us in matching SciMeet shirts at the New Energy Safety symposium."></a>
+          <figcaption>Our first conference as the SciMeet team, July 2026.</figcaption>
         </figure>
         <figure id="photo-scimeet-isffst" data-label="ISFFST" data-thumb="images/contact/scimeet-isffst.webp" hidden>
-          <a href="images/field/scimeet-hefei.webp" data-zoom><img width="1536" height="1152" src="images/field/scimeet-hefei.webp" loading="lazy" alt="Four team members standing in front of the ISFFST program."></a>
-          <figcaption>Back at ISFFST as the conference app team, August 2026.</figcaption>
+          <a href="design/scimeet/media/field/02-isffst.png" data-zoom><img width="633" height="448" src="design/scimeet/media/field/02-isffst.png" loading="lazy" decoding="async" alt="Our team stands between two SciMeet signs at the fire science symposium."></a>
+          <figcaption>Back at ISFFST with our conference app, August 2026.</figcaption>
+        </figure>
+        <figure id="photo-scimeet-pitch" data-label="On stage" data-thumb="images/contact/scimeet-pitch.webp" hidden>
+          <a href="design/scimeet/media/field/03-pitch.png" data-zoom><img width="625" height="448" src="design/scimeet/media/field/03-pitch.png" loading="lazy" decoding="async" alt="A speaker introduces SciMeet beside a QR code and a photo of the team."></a>
+          <figcaption>SciMeet on the main screen at ECCSM-23.</figcaption>
+        </figure>
+        <figure id="photo-scimeet-booth" data-label="Demo" data-thumb="images/contact/scimeet-booth.webp" hidden>
+          <a href="design/scimeet/media/field/04-booth.png" data-zoom><img width="680" height="453" src="design/scimeet/media/field/04-booth.png" loading="lazy" decoding="async" alt="A team member demonstrates the app to visitors gathered at our booth."></a>
+          <figcaption>Showing visitors how to use SciMeet at ECCSM-23.</figcaption>
+        </figure>
+        <figure id="photo-scimeet-eccsm" data-label="Visitors" data-thumb="images/contact/scimeet-eccsm.webp" data-print-photo hidden>
+          <a href="design/scimeet/media/field/05-eccsm.png" data-zoom><img width="687" height="457" src="design/scimeet/media/field/05-eccsm.png" loading="lazy" decoding="async" alt="Two SciMeet team members talk with a conference attendee at ECCSM-23."></a>
+          <figcaption>While I was at Berkeley, my teammates ran the booth in Hefei.</figcaption>
+        </figure>
+        <figure id="photo-scimeet-poster" data-label="Booth" data-thumb="images/contact/scimeet-poster.webp" hidden>
+          <a href="design/scimeet/media/field/06-poster.png" data-zoom><img width="686" height="457" src="design/scimeet/media/field/06-poster.png" loading="lazy" decoding="async" alt="A teammate sits between two SciMeet displays with cards laid out for attendees."></a>
+          <figcaption>Our help desk at ECCSM-23, October 2026.</figcaption>
+        </figure>
+        <figure id="photo-scimeet-check-in" data-label="Check-in" data-thumb="images/contact/scimeet-check-in.webp" hidden>
+          <a href="design/scimeet/media/field/07-check-in.png" data-zoom><img width="680" height="457" src="design/scimeet/media/field/07-check-in.png" loading="lazy" decoding="async" alt="A team member helps a participant use SciMeet on a phone at the registration desk."></a>
+          <figcaption>Helping an attendee try SciMeet at check-in.</figcaption>
         </figure>
         <figure id="photo-scimeet-bay-area" data-label="Bay Area" data-thumb="images/contact/scimeet-bay-area.webp" hidden>
-          <a href="design/scimeet/media/silicon-valley.jpg" data-zoom><img width="1702" height="1276" src="design/scimeet/media/silicon-valley.jpg" loading="lazy" alt="Speaking outdoors at the Silicon Valley alumni gathering in a SciMeet shirt."></a>
+          <a href="design/scimeet/media/field/08-bay-area.png" data-zoom><img width="927" height="695" src="design/scimeet/media/field/08-bay-area.png" loading="lazy" decoding="async" alt="Fengxian Su speaks into a microphone at an outdoor alumni gathering."></a>
           <figcaption>Speaking to USTC alumni in Silicon Valley.</figcaption>
         </figure>
-        <div class="album-sheet" role="group" aria-label="Choose a photograph" id="scimeet-photos" hidden></div>
+        <figure id="photo-scimeet-ustc" data-label="USTC" data-thumb="images/contact/scimeet-ustc.webp" hidden>
+          <a href="design/scimeet/media/field/09-ustc.png" data-zoom><img width="891" height="695" src="design/scimeet/media/field/09-ustc.png" loading="lazy" decoding="async" alt="Three people stand beside a screen showing the joint SciMeet and USTC meeting on October 12, 2026."></a>
+          <figcaption>Discussing a collaboration with USTC’s undergraduate research platform.</figcaption>
+        </figure>
+        <div class="album-sheet" role="group" aria-label="Choose a photograph" id="scimeet-photos" data-columns="3" hidden></div>
         <div class="album-nav" hidden>
           <button type="button" data-advance="-1" aria-label="Previous photo">←</button>
-          <output>1 / 7</output>
+          <output>1 / 9</output>
           <button type="button" data-advance="1" aria-label="Next photo">→</button>
           <button type="button" class="browse-photos" aria-controls="scimeet-photos" aria-expanded="false" aria-label="Browse all photos" title="Browse all photos"></button>
           <button type="button" class="cycle-photos" aria-label="Pause photos"><span></span></button>
@@ -985,12 +1022,12 @@
     </div>
     <div class="ride-roles">
       <div>
-        <h4>Racing for USTC</h4>
-        <p>I won the indoor cycling challenge at the China International Bicycle Fair in Shanghai. My team took silver in the pursuit at USTC. I also raced in five provincial events and rode <strong>998 km</strong> around Hainan in nine days.</p>
+        <h4>Leading the club</h4>
+        <p>As president of the USTC Cycling Association, I opened our Quanjiao race weekend to students without bikes. I arranged free loaners and led Saturday’s 60 km ride, with volunteers at the back to keep everyone together.</p>
       </div>
       <div>
-        <h4>Leading the cycling association</h4>
-        <p>As president and later vice president, I organized <strong>over 20 events</strong>. When 12 of us planned a race trip to Quanjiao, I opened it to the club and arranged 20 free loaner bikes. Forty of us went.</p>
+        <h4>Racing for USTC</h4>
+        <p>The next morning, I raced those same roads for USTC, with Saturday’s riders cheering me on. I also won an indoor cycling challenge in Shanghai and rode around Hainan Island with my teammates.</p>
       </div>
     </div>
     <div class="project-links"><a class="read-story" href="activities/cycling/">Cycling and club activities</a></div>
